@@ -1,0 +1,1536 @@
+                                                             TECHNICAL PROPOSAL
+
+
+
+
+                                 Jalanetra
+  Bathing-Water Quality & Public-Health Early
+                                    Warning
+
+
+                                                                                 Prepared for
+                                  Rajamahendravaram Municipal Corporation (RMC)
+                                                      Ratan Tata Innovation Hub (RTIH)
+                                                        Government of Andhra Pradesh
+Godavari Pushkaralu 2027 Innovation Challenge • PS-08 Water Quality & Public Health Monitoring
+
+
+
+
+                                            Submitted by: PeopleWave Solutions LLP
+                                     D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram,
+                                                    East Godavari, Andhra Pradesh – 533124
+         Bhargav Nanekalva, Founder & CEO • bhargav@peoplewave.org • +91-9113536167
+                                              Website: peoplewave.org • Date: October 2026
+                                                                                         PeopleWave | Jalanetra Proposal
+
+
+
+
+              SECTION 0
+
+    0         Contents
+
+1       Why PeopleWave                                                                                                    2
+
+2       Executive Summary                                                                                                 3
+
+3       Problem Statement                                                                                                 4
+
+4       Solution Overview                                                                                                 6
+        4.1    River stations: five-minute readings at the ghats . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.2    Field testing: every tap, every day . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.3    Laboratory link with chain of custody . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.4    Health watch: counts, not patients. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.5    Advisory desk: one approved voice . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.6    Open water data and transparency . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5       Technical Architecture                                                                                            9
+        5.1    Sovereign deployment and graceful degradation . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+6       Sensing, Quality Control & Advisory Logic                                                                       11
+        6.1    Sensor quality control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+        6.2    Faecal-risk nowcast . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+        6.3    Advisory ladder and drinking-water rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+        6.4    Health watch: detecting unusual counts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+7       Field Operations, Users & Accessibility                                                                         14
+
+8       Privacy, Security & Compliance                                                                                  16
+        8.1    Compliance with concept-note §10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+9       Integration, Interoperability & Sustainability                                                                  18
+
+10 Implementation Plan & Timeline                                                                                       20
+        10.1 Pitch-day demonstration plan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+11 Pilot Plan & Success Metrics                                                                                         21
+
+12 Indicative Cost & Commercial Model                                                                                   22
+
+13 Risks & Mitigations                                                                                                  24
+
+14 Alignment to Evaluation Criteria                                                                                     25
+
+        Sources                                                                                                         27
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                     1
+                                                                              PeopleWave | Jalanetra Proposal
+
+
+
+
+         SECTION 1
+
+  1      Why PeopleWave
+
+
+PeopleWave Solutions LLP is a newly incorporated start-up and registered MSME headquar-
+tered in Bommuru, Rajamahendravaram, the city that hosts Godavari Pushkaralu 2027. This is
+our single entry for PS-08, Jalanetra. PeopleWave submits one self-contained entry per problem
+statement, as §13(d) of the concept note allows; each can be awarded and deployed on its own,
+and all of them follow the open Pushkara Interop Profile, so they work equally with other teams’
+winning solutions. A shared platform team builds the common core once (identity, events,
+maps, notifications) and each track has its own lead; Rajamahendravaram-based hiring and
+partner integrators scale the field work.
+Proven in the Andhra Pradesh government ecosystem. The PeopleWave team won the Design
+Spark Challenge 2026, the 48-hour design-led innovation programme run by the Ratan Tata
+Innovation Hub (RTIH) with APIS and the School of Design Thinking for the State of Andhra
+Pradesh, with LW-Connect, a privacy-first learning, mentorship and ecosystem platform. We
+then built that concept into StartupOS (startuposv2.peoplewave.org), a role-aware innovation
+and learning platform for RTIH spanning founders, mentors, hub and spoke staff and a state
+(CM Office) oversight view. StartupOS is built to production grade and deployed; final govern-
+ment sign-off is pending amid governance transitions, so we describe it honestly as built and
+deployed, not yet formally approved. It already exercises the engineering Jalanetra needs:
+
+ Demonstrated in StartupOS            What it becomes in Jalanetra
+
+ Role- and jurisdiction-aware         Testers see their beat; the health officer approves; the ICCC sees
+ access                               status
+ Hub-and-spoke                        Stations, testers, laboratories and camps as spokes that work alone
+ multi-tenancy
+ Privacy-safe aggregate views         Syndrome counts from camps, with no patient identifiers
+ AI copilot in real workflows         A nowcast that requests a sample or drafts an advisory; a person
+                                      decides
+
+The home advantage. Based in Rajamahendravaram, we can walk the ghats with RMC and
+the departments, fix sensor mounts before the monsoon, train testers in Telugu and run a 24x7
+cell through all twelve days without travel overheads. After the event we remain in the city, so
+Jalanetra can stay with RMC as a permanent river-and-tap quality service.
+
+   Scope and stance. PS-08 only; other tracks are integration points. Jalanetra does not replace the
+   Pollution Control Board’s statutory monitoring or the health officer’s judgement. No claims of revenue
+   or team size; every figure is a target.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       2
+                                                                                      PeopleWave | Jalanetra Proposal
+
+
+
+
+           SECTION 2
+
+  2        Executive Summary
+
+
+Jalanetra (జలనేత్ర , Telugu for “eye on the water”) is an open-source, sovereign-deployable
+system that shows the health officer, within minutes and with evidence, whether each bathing
+ghat and drinking-water point is fit for use, and turns the officer’s decision into one advisory
+on every channel:
+ ■ Sense. River stations: pH, DO, turbidity, conductivity, temperature every 5 minutes.
+ ■ Test. Phone forms for chlorine and faecal strip tests at every tap and ghat.
+
+ ■ Confirm. Laboratory coliform and BOD with chain of custody, against CPCB Class B.
+
+ ■ Watch health. Daily syndrome counts from medical camps; no patient data.
+
+ ■ Advise. Explainable nowcast; the health officer approves every CAP 1.2 advisory.
+
+Pilot: shadow pilot at the Kotilingala ghat around Maha Shivaratri (6 March 2027), subject to
+RMC approval, then a March–June baseline campaign; scale-up: 16 ghat stations, 2 reference
+stations, 40 field kits, 30 medical camps, 26 June to 7 July 2027; then a permanent RMC service.
+Cost: |34.8 lakh pilot, |1.58 crore Pushkaralu, 16–20 paise per pilgrim (Section 12).
+
+
+        ≥ 95%                     ≤ 30 min                       100%                                    0
+      station data quality-        trigger to approved        drinking-water points
+                                                                                               patient identifiers held
+       passed TARGET               advisory TARGET          tested daily TARGET
+
+
+
+
+ Entity Details                      Information
+
+ Entity                              PeopleWave Solutions LLP
+ Entity type (application)           Startup (newly incorporated LLP) + MSME
+ MSME / Udyam Reg. No.               UDYAM-TN-02-0433641 (Micro enterprise, Services)
+ Date of incorporation               20 August 2026 (LLPIN ADB-4518)
+ Primary contact                     Bhargav Nanekalva, Founder & CEO
+ Email / Mobile                      bhargav@peoplewave.org • +91-9113536167
+ Website                             https://peoplewave.org
+ Operating address                   D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East
+                                     Godavari, Andhra Pradesh – 533124
+ Problem statement                   PS-08, Godavari Pushkaralu 2027 Innovation Challenge (single entry
+                                     for this track)
+ DPIIT recognition                   To be furnished before any work order, if required
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                     3
+                                                                               PeopleWave | Jalanetra Proposal
+
+
+
+
+         SECTION 3
+
+  3      Problem Statement
+
+
+The scale. Godavari Pushkaralu returns to Rajamahendravaram from 26 June to 7 July 2027
+(district administration). The State expects 8–10 crore pilgrims and has planned 4,932 works
+worth about |4,026 crore (The Hindu; TOI). Plans describe 373 ghats, 139 of them new, and
+tent cities (TOI), later 525 ghats across six districts on the river’s 212 km in the State (TOI). The
+ritual at the heart of the event is immersion in the river, so the quality of that water, and of
+the drinking water served to the same crowds, is a direct public-health exposure for crores of
+people in twelve days.
+The standard is clear; the evidence is thin. The CPCB’s primary criteria for organised outdoor
+bathing (Class B) are total coliforms of 500 MPN/100 ml or less, pH 6.5–8.5, dissolved oxygen
+of 5 mg/l or more and a five-day BOD of 3 mg/l or less (CPCB). Coliform and BOD results need
+a laboratory and a day or more, so they describe yesterday’s river. Maha Kumbh 2025 showed
+what follows. A CPCB report to the National Green Tribunal said river water did not conform
+to the bathing criteria for faecal coliform at all monitored locations on various occasions, linking
+the rise to the number of bathers on auspicious days; CPCB data were released for 13 of the
+24 days from 12 January to 4 February (The Hindu). A later CPCB report judged the water
+fit for bathing on median values, noting that grab samples reflect the exact time and place of
+sampling and may not represent the river as a whole (The Hindu). Both statements can be true.
+The lesson for Pushkaralu is that sparse, delayed samples leave officers without a timely basis
+for action and leave the public with contested numbers.
+From gaps to design. Exhibit A shows how water and health information moves today. Each
+gap, plus the concept note’s cross-cutting requirement of reliability under local conditions,
+maps to a Jalanetra capability:
+
+ Gap today                           What Jalanetra does (section)
+
+ 1. A few grab samples a day         Five-minute readings at every station ghat, with automatic quality
+                                     flags (4.1, 6.1)
+ 2. Lab results arrive a day         A nowcast between samples that targets extra sampling; lab results
+ late                                logged in hours (4.3, 6.2)
+ 3. Taps not checked, paper         Daily chlorine test at every drinking-water point, by QR and Place ID,
+ logs                               with a fix-and-retest loop (4.2)
+ 4. Camp registers never             Daily syndrome counts against expected levels, by Nagara (4.4, 6.4)
+ compared
+ 5. Rain and releases unseen         Rainfall and river level joined to the readings, raising the watch level
+                                     early (6.2)
+ 6. Notices differ; rumours fill     One approved advisory on every channel; methods and data
+ gaps                                published (4.5, 4.6)
+ Networks and power fail at         Stations buffer and send over two links; offline forms; paper fallback
+ peak                               (5.1)
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                           4
+                                                                                                              PeopleWave | Jalanetra Proposal
+
+
+
+
+   Planning load (assumption, not a forecast). 18 stations reporting five parameters every five
+   minutes give about 26,000 values a day; up to 600 drinking-water points tested daily by 40 testers
+   (15 points each); about 40 laboratory samples a day at peak; 30 medical camps reporting twice a
+   day. We size the system for five times this load. The number of drinking-water points and camps
+   will be fixed with RMC, the Rural Water Supply department and the District Medical and Health
+   Office.
+
+
+
+      Exhibit A | The Problem Today (one river, four registers, six gaps)
+
+                                                                                                    Four registers today
+                                                     Chlorine at this tap last
+                            5                        checked: unknown
+                                        సూచన                                                         Laboratory
+
+                                                                                                2     sample received 11:30, day 1
+                                                                                                      coliform result: day 2, afternoon
+
+                                                                                           ?
+                                                                          3                           result sent by letter and phone
+       Night rain and a drain up-
+       stream change the river by
+       morning; nobody joins the
+       data
+                                                                                                     Medical camps 4 and 7                  వైద్య శిబిరం
+
+                                                                                                      camp 4: loose motions ||||||||
+                                                      1              One bottle at 07:00        4
+                                                                                                      camp 7: loose motions |||||||
+                                                                     stands for the whole day
+                                                                     and the whole ghat
+                                                                                                      ✗ same rise, two registers, never compared
+
+                                                            07:00
+
+
+                                                                                                     Pilgrims’ phones
+
+                                                                                                      Forwarded many times: “Do not bathe at ghat
+                                                                                                6     X today, the water is poisoned”
+           drain plume
+
+                                                                          River Godavari              No official status to point to; three notice boards
+                                                                                                      say three things
+                                                                                   flow
+
+
+
+                            Schematic of today’s typical workflow; synthetic scene, no real persons, places or data.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                       5
+                                                                                                                      PeopleWave | Jalanetra Proposal
+
+
+
+
+            SECTION 4
+
+  4         Solution Overview
+
+
+Jalanetra is one evidence record for the river and the taps, with one approved voice. Readings
+from river stations, field tests, laboratory results and medical-camp counts land in the same
+record within minutes of being taken, each tagged with its place, time, method and quality flag.
+A simple, explainable nowcast fills the hours between samples and asks for the right sample at
+the right ghat. When the evidence crosses a threshold, Jalanetra drafts an advisory with the
+reasons attached; the health officer approves, edits or rejects it, and the approved text goes
+out once, identically, to every channel. Exhibit B shows the health officer’s console; Exhibit C
+follows one synthetic night.
+
+   Three design rules. No software issues a public advisory, closes a ghat or blames a source; a
+   named officer does, and every decision is logged with its evidence. Health data are counts, never
+   patients: Jalanetra holds no patient names, phone numbers or identifiers. Methods, thresholds and
+   quality-controlled data are published, so any figure can be checked.
+
+
+
+
+      Exhibit B | The Jalanetra Health Officer Console (target state; 04:48 in Exhibit C)
+
+
+       Jalanetra              జలనేత్ర                                            Health officer • all Nagaras • Day 5 • 04:48                   TE | EN
+
+
+                                                                                                         QC PASS
+       River stations • live                                        Station S07 • Ghat 12                                   Advisory draft
+                                                                                                                            L2 CAUTION
+                                                                    pH 7.6 DO 5.4 mg/l EC 318 µS/cm
+                                                                    Turbidity 86 NTU ↑ 3.1× baseline
+                                                         S10   RD
+                                                S08                                                                         Ghats 11–13
+                                         S07
+                                   S06                                                                                      06:00–12:00 today
+                             S05                                    trigger
+                     S03                                                                                                    Avoid swallowing river water;
+               S01                                                                                                          keep children’s heads above
+                                                                                                                            water.
+       RU
+                                                  flow
+                                                                    turbidity, last 24 h                                    జాగ్రత్త: నీరు మింగవద్దు
+                                                                                                                            + Hindi, English, Odia, Tamil
+                                                                    Faecal-risk nowcast                 HIGH 0.78
+            normal   watch     trigger                                                                                      drafted 04:31 • waiting 17 min
+                                                                    • turbidity 3.1× the 7-day baseline
+                                                                    • 38 mm rain upstream in the last 6 h                    Approve            Edit
+                                                                    • 4,200 bathers an hour forecast (PS-01)
+       Drinking-water points today
+                                                                    • last lab sample here: 340 MPN, day 4
+       Tested 412 of 586 • day starts 04:00
+                                                                                                                            Health watch
+                                                                                                                            Diarrhoea, last 24 h
+       Low chlorine: 2 open tickets                                                                                                     N4: 2× expected
+        DW-N4-117 • 0.1 mg/l • Ghat 12
+                                                                    Evidence ladder • Ghat 12
+                                               FIX DUE 06:00
+                                                                       Sensors             trigger at 04:30
+        DW-N4-121 • 0.1 mg/l • Ghat 12         FIX DUE 06:00           Field strip         started 04:41; read at 24 h
+
+                                                                       Laboratory          bottles 04:41; due day 6
+        DW-N2-044 • retest 0.5 mg/l                   CLOSED
+                                                                       Medical camps       within expected                 N1    N2     N3    N4       N5
+       Tickets go to the water-supply engineer on duty
+
+
+
+
+   Target future-state mock with synthetic placeholders only; bars show observed counts, lines the expected level.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                        6
+                                                                      PeopleWave | Jalanetra Proposal
+
+
+
+
+River stations: five-minute readings at the ghats
+Each station ghat gets a multiparameter sonde on a floating, tethered mount just outside the
+bathing barricade, so it rises with the river and is out of reach of bathers. It measures pH,
+dissolved oxygen (optical), turbidity (with an automatic wiper), conductivity and temperature
+every five minutes; the two reference stations, one upstream of the city and one downstream,
+also carry ammonium. A solar-powered logger buffers 30 days of data and sends over 4G with
+a LoRaWAN fallback. Every value carries a quality flag before anyone sees it (Section 6.1).
+Sondes are commercial instruments from established OEMs; Jalanetra reads them over open
+protocols (Modbus, SDI-12) so that any brand can be swapped in. (Serves Technical Feasibility;
+Problem-Solution Alignment.)
+
+Field testing: every tap, every day
+Every drinking-water point and every station ghat carries a QR tag with its Pushkara Place
+ID. Testers from the health and water-supply departments scan it with an offline phone form
+(ODK Collect), measure residual chlorine, pH and turbidity with a handheld meter, start a
+faecal-contamination strip test (H2 S vial) where scheduled, and photograph the reading. A
+low-chlorine result opens a ticket for the water-supply engineer on duty, with a fix-by time
+and a mandatory retest. A daily “tested today” board shows which points are still due. (Serves
+Problem-Solution Alignment; Expected Impact.)
+
+Laboratory link with chain of custody
+Grab samples for total and faecal coliforms and BOD go to the laboratory the department
+designates, in bottles with a QR custody label: who sampled, where, when, at what temperature,
+who received. Results are entered on a simple laboratory form or uploaded as a file, signed off
+by the analyst and judged automatically against the CPCB Class B criteria. Sampling is targeted:
+a fixed daily round at every station, plus extra samples wherever the nowcast or a field test
+raises the watch level. (Serves Technical Feasibility; Legal compliance.)
+
+Health watch: counts, not patients
+Each medical camp submits a two-tap tally twice a day: counts of acute diarrhoea, vomiting,
+fever, heat illness, skin or eye irritation and injuries, by age band. Jalanetra compares them with
+the level expected for that day’s footfall (Section 6.4) and flags unusual rises by Nagara for the
+District Surveillance Officer, who decides whether to investigate and how to report through the
+national surveillance system. (Serves Expected Impact; Privacy.)
+
+Advisory desk: one approved voice
+A four-step ladder (Normal, Watch, Caution, Advisory) turns evidence into proposed actions.
+Watch is internal and only adds sampling; Caution and Advisory are public and need the
+health officer’s approval. The approved advisory is issued once as a CAP 1.2 alert and fans out
+to ghat status boards, PA scripts in Telugu, Hindi and English, the pilgrim-information track
+(PS-04) and the ICCC (PS-10), each with the same text, validity window and reference number.
+Advisories expire by default, so a stale warning cannot linger. (Serves Innovation & Originality;
+Expected Impact.)
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                              7
+                                                                                                PeopleWave | Jalanetra Proposal
+
+
+
+
+Open water data and transparency
+A public page shows quality-controlled hourly values for every station, the daily share of
+drinking-water points tested, every advisory issued and the published method and thresholds,
+with raw data downloadable after the department’s review. Because the method is fixed and
+published before the event, a reading cannot be selected after the fact, and a forwarded rumour
+can be answered with a link. (Serves Expected Impact; Scalability & Interoperability.)
+
+
+      Exhibit C | Rain on the Eve of a Dip Day (synthetic night at Ghats 11–13)
+
+                   The upstream rain gauge records 38 mm in three hours; Jalanetra raises the
+    23:40                                                                                                 Rainfall
+                   watch level on the upstream stretch.
+
+                   Upstream station RU: turbidity three times its baseline, conductivity falling, QC
+    02:15                                                                                                 L1 Watch
+                   passed. L1 Watch (internal) sets a 04:40 sampling task.
+
+                   S06–S08 cross the trigger; nowcast 0.78 at Ghat 12, with 4,200 bathers an hour
+    04:30                                                                                                 Trigger
+                   forecast by PS-01. Jalanetra drafts L2 Caution with reasons.
+
+                   The tester at Ghat 12 takes laboratory bottles with custody labels and starts a
+    04:41                                                                                                 Field test
+                   strip test; two nearby taps read 0.1 mg/l residual chlorine and open tickets.
+
+                   The health officer reviews the evidence ladder (Exhibit B), shortens the wording
+    04:52                                                                                                 Approved
+                   and approves Caution for Ghats 11–13, 06:00–12:00.
+
+                   One CAP alert: status boards turn amber, PA scripts play in three languages,
+    04:54                                                                                                 L2 Caution
+                   PS-04 channels and the ICCC update; ghat police and lifeguards are briefed.
+
+                   Both taps are re-chlorinated and retested at 0.5 mg/l; the tickets close with pho-
+    06:20                                                                                                 Taps fixed
+                   tos.
+
+                   Turbidity has been at baseline for six hours; the officer lets the advisory lapse to
+    14:30                                                                                                 Lapsed
+                   Watch and the boards return to green.
+
+                   Laboratory: 1,600 MPN/100 ml total coliforms in the 04:41 sample (Class B limit
+     +1 d                                                                                                 Confirmed
+                   500); strip test positive. Evidence filed, nowcast recalibrated.
+
+                   24 minutes from trigger to approved advisory, a day before laboratory confirmation.
+
+
+   Synthetic scenario; places, codes, readings and times are placeholders for illustration.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                        8
+                                                                                                 PeopleWave | Jalanetra Proposal
+
+
+
+
+          SECTION 5
+
+  5       Technical Architecture
+
+
+Jalanetra has three tiers built from open-source components and open standards: devices on
+the river and in testers’ and camps’ hands; an edge gateway that keeps boards and local alerts
+running if the city link fails; and a core in the AP State Data Centre or state cloud. Four core
+services and one database; thresholds, schedules, ladders and templates are configuration, not
+code (Exhibit D).
+
+
+      Exhibit D | Jalanetra Architecture (devices, edge and core; cross-cutting controls on the right)
+
+
+                                             SOURCES                                                         HOSTING
+             ghat stations • reference sondes • tester phones • laboratory form                         AP State Data Centre
+           camp tallies • rainfall and river level, where shared • crowd load (PS-01)                   or state cloud, in India
+
+
+            STATION LOGGERS                                    EDGE GATEWAY                                    RBAC
+         30-day buffer • Modbus, SDI-12                      local rules • board control
+                                                                                                          role + jurisdiction
+             4G + LoRaWAN • solar                            LoRaWAN server • cache
+
+
+                               INGEST AND API GATEWAY                                                     ENCRYPTION
+               MQTT • offline form sync • OIDC sign-in • device keys • rate limits                       TLS 1.3 • AES-256
+
+      CORE SERVICES (stateless containers)
+
+         OBSERVE                  QUALITY                NOWCAST               ADVISE                      AUDIT LOG
+        SensorThings              flags • drift           faecal risk      ladder • approval            append-only, chained
+           store                  calibration            health watch        CAP • tickets
+
+
+
+                                                  DATA                                                    MONITORING
+        PostgreSQL + PostGIS • event stream • photo and file store • custody records                 station heartbeats • queues
+
+
+                                         INTEGRATION                                                    CERT-In READY
+            OpenAPI 3.1 • SensorThings API • CloudEvents • CAP 1.2 • GeoJSON                             180-day logs • NTP
+
+
+
+           ICCC                  PUBLIC                   HEALTH               WATER                         EXIT KIT
+       PS-10 screens        boards • PA • PS-04          DMHO • DSO          RWS • APPCB                export • IaC • source
+
+
+                   Logical architecture; component choices are open-source defaults that RMC’s IT team may substitute.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                              9
+                                                                                     PeopleWave | Jalanetra Proposal
+
+
+
+
+ Layer                 Components (open source or open standard; licence)
+ Stations              OEM multiparameter sondes (proprietary firmware, read over open Modbus and SDI-12);
+                       open-hardware-friendly logger running Linux with Eclipse Mosquitto client (EPL-2.0);
+                       LoRaWAN fallback through ChirpStack (MIT)
+ Field and             ODK Collect and ODK Central (Apache-2.0) for offline forms, QR scans and photos; Enketo
+ camps                 web forms for laboratories and camps without the app; Android phones under Headwind
+                       MDM community edition (Apache-2.0)
+ Core                  Python services (FastAPI, MIT; scikit-learn and statsmodels, BSD-3); FROST-Server
+                       (LGPL-3.0) for OGC SensorThings; PostgreSQL (PostgreSQL licence) with PostGIS
+                       (GPL-2.0); NATS JetStream (Apache-2.0) for events; SeaweedFS (Apache-2.0) for photos and
+                       lab files; Flowable (Apache-2.0) for the approval workflow
+ Edge and              Node-RED (Apache-2.0) with local rules; status boards driven over MQTT; MapLibre GL JS
+ boards                (BSD-3) maps on OpenStreetMap data (ODbL, attributed)
+ Identity and          Keycloak (Apache-2.0) OIDC with role and jurisdiction claims and MFA; k3s (Apache-2.0);
+ ops                   OpenTofu (MPL-2.0) and Ansible (GPL-3.0); Prometheus (Apache-2.0); Apache Superset
+                       (Apache-2.0); Wazuh (GPL-2.0); Trivy (Apache-2.0); BHASHINI for non-critical text only
+
+No component requires a per-user or per-device software licence; copyleft components
+(GPL/AGPL) are used unmodified as separate services, so RMC can own and extend all
+PeopleWave-written code. Redis and MinIO are avoided for licence reasons; sonde firmware
+and telecom are the only proprietary items, with open fallbacks (any Modbus or SDI-12 sonde;
+LoRaWAN).
+
+Sovereign deployment and graceful degradation
+Sovereign by default. Production, DR and staging run in the AP State Data Centre or a state
+cloud in India; RMC owns the tenancy, keys and administrator accounts, and PeopleWave
+works only through a logged, MFA-protected bastion. Capacity: the planning load is about
+26,000 station values and 1,000 forms a day (Section 3); we load-test at five times that, targeting
+under 2 minutes from reading to dashboard, under 60 seconds from approval to every channel
+and at least 99.5% core availability (TARGET).
+
+ Condition                   What keeps working                           Fallback
+ Station loses 4G or         Solar logger keeps measuring and             LoRaWAN link sends hourly values;
+ mains                       buffering 30 days                            backfill on reconnect
+ Core or city link down      Edge gateway runs local triggers and         Health officer approves by phone; SMS to
+                             keeps boards on their last approved          boards’ operators
+                             status
+ Sensor fouled or            QC flags the values as suspect; they never   Tester spot-check within the hour; spare
+ drifting                    drive an advisory alone                      sonde swap
+ Tester phone offline        ODK forms work offline with photos and       Sync on reconnect; QR-numbered paper
+                             QR scans                                     form keyed in later
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                10
+                                                                                                       PeopleWave | Jalanetra Proposal
+
+
+
+
+             SECTION 6
+
+  6          Sensing, Quality Control & Advisory Logic
+
+
+Water-quality systems fail in two quiet ways: a fouled sensor reports nonsense that looks like
+data, or a correct reading arrives with no rule for what to do. Jalanetra prevents both with
+published quality tests, a calibrated, explainable nowcast, a ladder with written entry and exit
+rules, and a person deciding every public step (Exhibit E).
+
+
+        Exhibit E | From Reading to Advisory (every step logged; people decide the public steps)
+
+
+           READING                                                   FEATURES                 NOWCAST                     OFFICER
+                                        QUALITY FLAGS
+          5-min values,                                             ratio to 7-day             + RULES                   approve, edit
+                                         pass • suspect •
+        field forms, lab                                            baseline, rain,       risk score, reasons              or reject;
+                                        fail • not evaluated
+      results, camp tallies                                       flow, bather load        and fixed triggers           reason logged
+
+                                        suspect and failed                                  Watch can be
+                                           values never                                    automatic; it only                          approved
+                                         drive an advisory                                  adds sampling                              text only
+      Advisory ladder
+
+      L0 NORMAL                                                                                            Ghat status boards
+      within limits; routine sampling
+                                           up: entry rule
+                                           down: exit rule
+                                                                                                           PA scripts • 3 languages
+      L1 WATCH • internal                  with hysteresis
+      extra samples, officer notified
+                                                                    CAP 1.2 ALERT
+                                                                      one text, one                        Pilgrim information (PS-04)
+
+      L2 CAUTION • public                                         reference, one expiry
+      advice on how to bathe safely
+                                                         public                                            ICCC playbook (PS-10)
+
+                                                         levels
+      L3 ADVISORY • public
+      use other ghats or showers                                                                           Police, lifeguards, camps
+
+
+
+                       Logic schematic; levels, thresholds and channels are configuration agreed with the health department.
+
+
+
+
+Sensor quality control
+Every value gets a flag (pass, suspect, fail, not evaluated) using the test families of the open
+QARTOD real-time quality-control manuals (US IOOS), adapted to a monsoon river:
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                              11
+                                                                                  PeopleWave | Jalanetra Proposal
+
+
+
+
+ Test                     Rule (configurable)                                             Action
+ Gross range              Outside the sensor’s physical range (for example pH below 2     Fail; maintenance ticket
+                          or above 12)
+ Climatology              Outside the expected range for the stretch and season, set      Suspect; tester
+                          from the March–June baseline                                    spot-check
+ Spike, flat line         A jump larger than the configured step, or the same value for   Suspect; logger check
+                          an hour
+ Neighbour                A rise at one station with no change upstream or at adjacent    Suspect; local cause
+ consistency              ghats                                                           logged
+ Fouling                  Turbidity creeping up between wiper cycles, or DO response      Suspect; clean and
+                          slowing                                                         recalibrate
+ Reference agreement      Fortnightly side-by-side with a reference sonde and a field     Drift correction, or
+                          meter                                                           replace
+
+Calibration is scheduled and logged per sensor (pH weekly in the event; conductivity and
+turbidity fortnightly); drift is corrected linearly back to the previous calibration, raw values are
+kept, and availability counts only values that pass.
+
+Faecal-risk nowcast
+Coliform results lag by a day, so every 15 minutes Jalanetra estimates, per station ghat, the
+probability that a sample taken now would exceed the Class B limit of 500 MPN/100 ml: a
+logistic regression on turbidity relative to its seven-day baseline, rainfall over 6 and 24 hours,
+river-level or barrage-release change where shared, conductivity change, hour of day, and
+the aggregate bather load forecast by PS-01. Each output lists its top reasons in plain words
+(Exhibit F).
+Calibration and honesty. There are no paired data for these ghats yet, so Jalanetra starts on
+fixed rules only. The March–June campaign pairs a weekly laboratory sample at every station
+with the sensor record, plus rainy-day samples; the model is judged on held-out weeks against
+measures fixed in advance (sensitivity, false-alarm rate, Brier score, with sample sizes) and is
+used only if it beats the rules. March is dry season, so the rules stay conservative until June
+data exist.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             12
+                                                                                                                      PeopleWave | Jalanetra Proposal
+
+
+
+
+         Exhibit F | The Nowcast Fills the Gap Between Samples (synthetic 48 hours at Ghat 12)
+
+                        100
+                                                                                                                                        trigger: 3× baseline
+      Turbidity (NTU)
+
+
+
+
+                         75
+
+                         50                                                            turbidity
+
+
+                         25
+                                                         L2 Caution in force
+                          0
+                          1                                                       ♦ lab sample above 500 MPN/100 ml    ♦ within the limit           caution
+        P(exceed)
+
+
+
+
+                        0.7
+                                                                                                                                                      watch
+                        0.4
+                                                                                       nowcast
+                          0
+                          18:00        00:00          06:00           12:00        18:00           00:00              06:00                 12:00         18:00
+
+
+
+                                     Synthetic series for illustration; laboratory results become known about a day after sampling.
+
+
+
+
+Advisory ladder and drinking-water rules
+
+ Level                            Entry rule (planning values)                                     Who decides                       Exit rule
+ L1 Watch                         Turbidity above 2× baseline, DO below 5.5 mg/l,                  Automatic; officer                Signals normal for 3 h
+                                  heavy upstream rain, nowcast at least 0.4, or an                 notified
+                                  unusual camp count
+ L2 Caution                       Turbidity above 3× baseline, DO below 5 mg/l or                  Health officer                    Expiry, after 6 h at
+                                  pH outside 6.5–8.5 for 30 min, nowcast at least                                                    baseline
+                                  0.7, or a positive strip test
+ L3 Advisory                      Laboratory result above Class B in the last 48 h                 Health officer,                   A sample within
+                                  with signals still raised, a sewage overflow, or a               with the                          limits, or two negative
+                                  cluster the surveillance officer links to a ghat                 Collector’s office                strip tests and 12 h
+                                                                                                   as the SOP sets                   normal
+
+Closures or bathing restrictions remain decisions of the competent authorities; Jalanetra supplies
+the evidence and carries their message. For taps we use, as a planning assumption to be confirmed
+with the health officer and the Rural Water Supply department against IS 10500:2012, a residual
+free chlorine of at least 0.2 mg/l at the point of use; below it a ticket opens with a two-hour
+fix-and-retest clock.
+
+Health watch: detecting unusual counts
+For each Nagara and syndrome, the expected count is the recent rate per lakh visitors times
+the day’s footfall estimate (an aggregate from PS-01 or gate counts); a day is flagged when the
+observed count is improbably high under a Poisson model or a cumulative-sum statistic crosses
+its limit, with at least five cases before any flag. The District Surveillance Officer decides on
+investigation. The national Integrated Health Information Platform (IHIP) anchors data entry
+for the Integrated Disease Surveillance Programme and is designed to exchange environmental-
+health data and cover mass events (WHO India); Jalanetra does not replace it and reports into
+it only through routes the department approves. A co-located water signal and health flag is
+shown as a lead to investigate, never as a cause.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                             13
+                                                                                                                             PeopleWave | Jalanetra Proposal
+
+
+
+
+           SECTION 7
+
+  7        Field Operations, Users & Accessibility
+
+
+Pushkaralu falls in late June and early July, when the river can rise, carry silt and change within
+hours. Field design therefore starts with the mount, not the software: a station that floats with
+the river, can be lifted out for cleaning in ten minutes and survives a storm; testers whose round
+fits a shift; and public signals that anyone can read at a glance.
+Station siting and mounting. Station ghats are chosen with RMC, the Water Resources De-
+partment and the Pollution Control Board for coverage (one per cluster of compartments),
+for representativeness (in the bathing zone, away from the immediate mixing zone of drains)
+and for safety. Each sonde hangs in a perforated guard tube from a floating, tethered mount
+just outside the bathing barricade, with the logger, solar panel and antenna on a pole above
+the high-water mark. Reference stations sit upstream of the city and downstream of its main
+outfalls, where they show what the river brings in and what the city adds. Positions are fixed
+at site surveys and recorded in the PS-09 gazetteer (Exhibit G).
+
+
+      Exhibit G | Deployment Layout (city stretch and a typical station ghat; schematic, not to scale)
+
+      City stretch: 2 reference and 16 ghat stations                                                                        RD       Legend
+
+                                                                                                                                          Reference station
+
+                                                                                                                   flow
+        RU                                                                                                                                Ghat station, floating
+                                            stations every few compartments; outfalls mapped with the Pollution Control Board
+                                                                                                                                          mount
+
+
+                                                                                                                                          Mapped outfall
+         Field testing desk                                                                              వైద్య శిబిరం
+         meters, strip vials, cool box, custody
+         labels                                                                                   Medical camp: tally
+                                                                                                                                          Water-status board
+                                       tester round: taps by 07:00, ghat sample
+
+                                                     ghat road                                                                            Drinking-water point
+                                                                                                                                     D
+                                                                                                                                          with QR
+              Compartment n − 1                   Compartment n (station ghat)                  Compartment n + 1
+
+
+             D                    D                  D                      D                      D                    D                 Daily tester round
+                                                                                logger, solar, antenna
+
+                                                                                                                                          Bathing barricade
+
+
+                                                                                                                                          Medical camp,
+                                                                                                                                          twice-daily tally
+
+
+                                                                                    bathing barricade                                     Field testing desk
+
+
+                                                                     S
+       River Godavari
+
+
+
+             Schematic only; station, board and tap positions will be fixed with RMC, the departments and the PS-09 GIS layer.
+
+
+
+
+Public signals anyone can read. Each station ghat has a solar water-status board at the top of
+the steps showing the approved level as a colour and a shape and words in Telugu, Hindi and
+English, with a QR code to the advisory text in more languages; drinking-water points carry a
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                              14
+                                                                                                             PeopleWave | Jalanetra Proposal
+
+
+
+
+tag showing when they were last tested (Exhibit H). Boards change only on an approved CAP
+alert, and coloured flags at the ghat give the same signal if a board fails.
+
+
+      Exhibit H | Ghat Water-Status Board and Tap Tag (colour, shape and words)
+
+
+        ఘాట్ నీటి నాణ్యత                                            Ghat 12 • Water status             Drinking water • DW-N4-117
+
+
+                      నీరు స్నానానికి అనుకూలం                                        Normal: fit for   తాగునీరు    पीने का पानी
+                                                                                          bathing
+                      स्नान के लिए उपयुक्त                                                             ପ       ି குடிநீர் ಕುಡಿಯುವ ನೀರು
+                                                                                                       ି ଇବା ପାଣ
+
+                      జాగ్రత్త: నీరు మింగవద్దు                                    Caution: do not
+                                                                                                                       Last tested
+            !                                                                   swallow the water
+                                                                                                                       05:12 today
+                      सावधान: पानी न निगलें
+                                                                                                                       residual chlorine
+                                                                                                                       0.5 mg/l ✓
+                      పక్క ఘాట్లో స్నానం చేయండి                             Advisory: please use                       Scan to see the record or
+                                                                                   the next ghat                       report a problem
+                      पास के घाट पर स्नान करें
+        Approved 04:54 • valid to 12:00 • ref JN-D5-0012 • district health officer
+
+
+
+
+           Schematic board and tag; text, codes and readings are placeholders and the QR pattern is decorative, not scannable.
+
+
+
+
+ Role                                        What they do in Jalanetra
+ District health officer (or                 Approves, edits or rejects every public advisory; owns the ladder and thresholds
+ designate)
+ District Surveillance                       Reviews health-watch flags; decides on investigation and reporting routes
+ Officer
+ Water-supply engineer                       Receives low-chlorine tickets, fixes and retests; owns the drinking-water point list
+ (RMC, RWS)
+ Pollution Control Board                     Advises on siting, reference methods and outfalls; can view all data and QC flags
+ scientist
+ Field tester (health or                     Runs the daily round with the phone form, strip tests and custody labels
+ RWS staff)
+ Laboratory analyst                          Receives samples by QR, enters and signs off results
+ Medical-camp lead                           Submits the twice-daily tally; no patient details
+ ICCC supervisor;                            Watches status and timers; 24x7 technical support, cleaning and calibration crews,
+ PeopleWave cell                             spares
+
+Training and drills. Hands-on modules in Telugu through master trainers: 60 minutes for
+testers, 30 for camp leads, 90 for officers on the ladder and approvals; two tabletop drills before
+the pilot and three joint ICCC drills before Pushkaralu, including a simulated outfall spill and
+a network cut.
+Accessibility-aligned. Colour always paired with shape and words; high-contrast text for
+glare; advisories read on the PA; QR links to more languages via PS-04 (BHASHINI only for
+non-critical text); Telugu-first screens with large targets. Full WCAG 2.1 AA conformance needs
+manual testing with assistive technologies and expert review, commissioned before scale-up.
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                              15
+                                                                                  PeopleWave | Jalanetra Proposal
+
+
+
+
+         SECTION 8
+
+  8      Privacy, Security & Compliance
+
+
+Most of what Jalanetra handles is environmental data about the river and the taps, which is
+not personal data. The personal data it does touch are few and deliberate: staff accounts, the
+name of the officer who approves an advisory, the tester who took a sample and the analyst
+who signed a result. Health information enters only as counts. The principle: measure the
+water, not the people; name the decision-maker, never the patient.
+Lawful basis (design alignment, not legal advice; RMC’s legal team to confirm). Staff account
+and audit data are processed for the State’s functions and employment-related purposes within
+the legitimate uses of s.7 of the Digital Personal Data Protection Act 2023 (Gazette), with a
+short notice to every user. Medical camps submit only aggregate counts by syndrome and
+age band; with no names, phone numbers, addresses or identifiers, these are designed not to
+be personal data, and public outputs suppress any cell below five cases so that no one can be
+singled out. Any patient-level line list that the health department keeps for surveillance stays
+in the department’s own systems. The DPDP Rules 2025 (PIB; MeitY) apply to the staff data
+from the pilot.
+
+ Data item                     Purpose and who can see it                                Kept until (proposed)
+ Station readings, QC flags,   Monitoring and evidence; public after review (hourly      Permanently, as an open
+ calibration logs              values)                                                   record
+ Field and laboratory          Evidence for advisories and audits; officers, Pollution   Permanently; custody
+ results with custody          Control Board                                             records 3 years
+ Medical-camp counts           Health watch; health officers; public only as             Permanently, aggregates
+ (aggregate)                   suppressed aggregates                                     only
+ Advisories and approvals      Accountability; supervisors, audit                        As the department’s
+ (officer’s name)                                                                        records rules require
+ Staff accounts, tester        Access control, sample provenance; administrators         Account closure + 1 year
+ location at time of
+ sampling
+ Security logs                 Incident investigation; security team                     At least 180 days
+
+Security. Role- and jurisdiction-aware access with MFA through Keycloak; device keys for
+every logger and phone, so a forged reading or form is rejected; kiosk mode and remote wipe on
+phones; TLS 1.3 in transit and AES-256 at rest with keys under RMC’s control; signed firmware
+and configuration for loggers and boards, so a status board cannot be driven by anything other
+than an approved CAP alert; an append-only, hash-chained audit log of every approval, edit,
+threshold change and data correction; and VAPT by a CERT-In-empanelled auditor before the
+pilot and before scale-up. Logs are kept 180 days, clocks synchronise to NIC or NPL servers
+and incidents are reported to CERT-In within six hours, per its 2022 Directions (CERT-In).
+Sector law and roles. Statutory water-quality monitoring belongs to the Pollution Control
+Boards under the Water (Prevention and Control of Pollution) Act 1974 (CPCB); Jalanetra’s
+sensor and field data are operational evidence for the event, not a substitute for that monitoring,
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                            16
+                                                                                   PeopleWave | Jalanetra Proposal
+
+
+
+
+and laboratory results for formal use come from the laboratory the Board or department
+designates. Thresholds are the CPCB Class B criteria for bathing and, for taps, the drinking-
+water values the health department adopts. Public alerts follow CAP 1.2, the format of NDMA’s
+SACHET system (PIB).
+
+Compliance with concept-note §10
+
+
+ §10 requirement                  Jalanetra position                                        Documented
+                                                                                            before deployment
+ Data-protection and              DPDP Act and Rules; CERT-In Directions; AP                Privacy note, security
+ cybersecurity compliance         government IT norms as advised by RMC                     plan, VAPT report
+ Collection limited to            Environmental data; aggregate health counts only;         Data inventory,
+ legitimate needs                 small-cell suppression; minimal staff data                retention schedule
+ No facial recognition or         No cameras, no video, no facial recognition, no           Signed design
+ intrusive processing without     tracking of pilgrims; testers’ location recorded only     statement,
+ explicit approval                with each sample                                          configuration audit
+ Open standards,                  OGC SensorThings API, OpenAPI 3.1, CloudEvents,           API documentation
+ documented APIs                  CAP 1.2, GeoJSON, OIDC; open sensor protocols             and sandbox
+ Data ownership                   RMC and the departments own all data; PeopleWave          Data processing
+                                  processes it only on their instructions                   agreement
+ Software and IP rights           PeopleWave retains platform IP, as the challenge terms    Licence agreement
+                                  provide; RMC gets a perpetual, royalty-free licence for
+                                  RMC and AP government use; configurations and data
+                                  are RMC’s
+ Licensing                        OSI-licensed open-source components named in              Software bill of
+                                  Section 5; no per-user or per-device fees                 materials
+ Hosting and access               AP State Data Centre or state cloud in RMC’s tenancy;     Hosting plan, access
+                                  role matrix, MFA, bastion-only vendor access, logged      matrix
+                                  break-glass
+ Backups                          Encrypted daily backups, continuous log archiving,        Backup and DR
+                                  second-site copy; loggers hold 30 days; recovery point    runbook
+                                  ≤ 15 min, recovery time ≤ 4 h (TARGET)
+ Incident response                24x7 on-call through the event; CERT-In reporting         Incident plan, contact
+                                  within six hours; a tampered-data playbook                tree
+                                  (quarantine, re-sample, notify)
+ Exit and handover                Export in open formats (CSV, GeoJSON,                     Exit plan
+                                  SensorThings), infrastructure-as-code, source
+                                  handover or escrow, runbooks and credentials to RMC;
+                                  certified deletion of vendor copies
+ DPIIT recognition                To be furnished before any work order, if required        Certificate, when
+                                                                                            issued
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                              17
+                                                                                  PeopleWave | Jalanetra Proposal
+
+
+
+
+         SECTION 9
+
+  9      Integration, Interoperability & Sustainability
+
+
+Jalanetra is one component of RMC’s command-and-control environment, not another silo. It
+speaks the Pushkara Interop Profile, a short, open, vendor-neutral profile that every People-
+Wave track follows and that any other team can adopt, so RMC can mix winning solutions from
+different teams:
+ ■ Place IDs: one gazetteer of Pushkara Place IDs (Nagara, compartment, ghat, facility, asset)
+   published by the GIS track (PS-09) as GeoJSON and OGC API Features; every station, tap
+   and camp has one, with Plus Codes for ad-hoc points.
+ ■ Events: in.gov.ap.rmc.pushkaralu.<track>.<entity>.<verb>.v1 types, as CloudEvents
+   1.0 JSON on a message bus or as signed webhooks.
+ ■ Alerts: CAP 1.2 for anything meant for the public or other agencies, compatible with NDMA
+   SACHET.
+ ■ APIs and sensors: OpenAPI 3.1 REST with OAuth2/OIDC client credentials from the RMC
+   Keycloak, ISO 8601 times in IST with offset; OGC SensorThings API for time series (OGC).
+ ■ Privacy tiers on every event (public, aggregate, operational, personal); health: every
+   service exposes /health and a heartbeat event for the ICCC’s system-status board.
+
+ Event type                           Consumers         Tier          Example payload fields
+ (...pushkaralu.water.*)
+ observation.published.v1             PS-10, public     public        place_id, parameter, value, unit, qc_flag,
+ (hourly, QC)                                                         time
+ station.status.v1 (heartbeat)        PS-10, PS-11      operational   station_id, battery, last_seen, qc_state,
+                                                                      next_calibration
+ advisory.issued.v1 /                 PS-04, PS-10,     public        cap_xml, level, place_ids, valid_to,
+ .cancelled.v1                        PS-01, PS-02                    approver_role
+ tap.ticket.opened.v1 /               PS-10, RMC        operational   place_id, chlorine_mg_l, due_by,
+ .closed.v1                           water supply                    retest_value
+ health.signal.flagged.v1             PS-10 (health     aggregate     nagara_id, syndrome, observed, expected,
+                                      role)                           window
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                              18
+                                                                             PeopleWave | Jalanetra Proposal
+
+
+
+
+ Track or system             What is exchanged (direction)
+
+ PS-01 crowd                 Bather-load forecast per ghat as an aggregate (in); advisories, so crowds can
+                             be guided to other ghats (out)
+ PS-04 information,          Approved advisory text and the nearest tested drinking-water points in
+ PS-12                       many languages (out)
+ PS-06 sanitation,           Toilet-tank overflow and floating-waste or nirmalya reports near the river
+ PS-07 waste                 raise the watch level (in)
+ PS-09 GIS; PS-10           Place IDs and layers (in), station and tap layers (out); all events, status and
+ ICCC                       playbooks (out)
+ PS-11 works and             Station and board assets, maintenance tickets and post-event recovery (out)
+ assets
+ Health department           Health-watch flags to the District Surveillance Officer; reporting into IHIP
+                             only through approved routes
+ Weather and river           IMD rainfall and river level or barrage releases from the Water Resources
+ data                        Department or CWC, subject to approval (in)
+ Pollution Control           Read access to all data and QC flags; their laboratory results ingested on
+ Board                       request (both ways)
+
+SOPs. Eight bilingual SOP cards drafted with the health, water-supply and pollution-control
+officers: daily tester round, low-chlorine fix and retest, sample custody, laboratory sign-off,
+advisory approval (L2), advisory escalation (L3), health-watch review, and station cleaning
+and swap. None of the integrations is on the critical path: if the ICCC or PS-04 is late, Jalanetra’s
+own console and boards still work.
+Post-event use. After Pushkaralu the network is right-sized, not removed: the two reference
+stations and four ghat stations stay as a permanent river-quality record for Rajamahendravaram;
+the tap-testing app becomes RMC’s daily residual-chlorine assurance for public taps and tankers
+across the city, especially in the monsoon; and the same kit is redeployed for Karthika masam,
+Maha Shivaratri and other festivals, with the open data serving researchers and the Pollution
+Control Board.
+Handover and exit. RMC receives an exit kit from day one: full data export in open for-
+mats, infrastructure-as-code (OpenTofu and Ansible) to rebuild the stack, source code of all
+PeopleWave-written components by handover or escrow, runbooks, calibration records and
+spares lists. Because the stations speak Modbus or SDI-12 and the data speak SensorThings,
+any future vendor can take over the network without replacing it.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       19
+                                                                                   PeopleWave | Jalanetra Proposal
+
+
+
+
+            SECTION 10
+
+ 10         Implementation Plan & Timeline
+
+
+The plan follows the concept note’s calendar and front-loads what cannot be rushed: siting
+before the monsoon, a paired laboratory baseline, agreed thresholds and drills. PS-08 is not in
+the live-pilot list, so we propose a shadow pilot at Maha Shivaratri and a longer validation from
+March to June.
+
+ Date or period            Milestone                    PeopleWave deliverable
+ 15 Oct 2026               Launch of the challenge      PS-08 selected; questions prepared
+ 26 Oct 2026               Clarification session        Questions on sites, laboratories, tap lists, camp reporting,
+                                                        approvals
+ 7 Nov 2026                Last date for submission     This proposal and supporting material
+ 10 Nov 2026               Pre-screening                Documents and clarifications on request
+ 12 Nov 2026               Demo and pitch day           Working prototype of the core loop (below)
+ 15 Nov 2026               Results                      –
+
+ Nov 2026 – Jan 2027       Develop and integrate        Ingest, QC and console (Nov); field, laboratory and camp
+                                                        forms, ladder and CAP (Dec); boards, ICCC sandbox,
+                                                        SOPs, VAPT (Jan); sonde selection by bench test
+ Feb 2027                  Pilot readiness              Site survey at Kotilingala, installation of two ghat stations
+                                                        and the upstream reference, training, two tabletop drills
+ Around Maha               Shadow pilot at the          Live data, daily tap testing, camp tallies; advisories
+ Shivaratri, 6 Mar 2027    Kotilingala ghat (subject    drafted and reviewed by the health officer but issued only
+                           to RMC approval)             through existing channels if the officer decides
+ Mar – Jun 2027            Evaluate, refine, phase      Baseline campaign: weekly paired laboratory samples;
+                           deployment                   model fitting; pilot report; procurement; stations installed
+                                                        by end-May; load test, VAPT re-test, three joint drills
+ 26 Jun – 7 Jul 2027       Twelve-day operation         18 stations, 40 testers, 30 camps; 24x7 operations cell and
+                           from the ICCC                cleaning crews; daily KPI reports
+ Jul 2027                  De-rig and handover          Post-event report and open dataset; stations right-sized;
+                                                        handover to RMC IT and health
+
+
+
+Pitch-day demonstration plan
+On 12 November we will run the loop of Exhibit C with a real probe in a tank and synthetic
+data for the rest: (1) live readings stream to the console; (2) silt stirred into the tank moves the
+trigger and nowcast; (3) a fouled-sensor simulation shows a suspect flag that does not trigger
+an advisory; (4) a tester logs a low-chlorine tap on a phone, offline, and a ticket opens; (5) the
+officer approves a drafted Caution, and one CAP alert turns a demo status board amber and
+appears on a mock ICCC screen; (6) a laboratory result is entered with its custody QR; (7) we
+cut the network and show the logger backfilling. We will state which parts are prototype and
+which are production-ready, and leave API documentation and a sandbox.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                               20
+                                                                                  PeopleWave | Jalanetra Proposal
+
+
+
+
+         SECTION 11
+
+ 11      Pilot Plan & Success Metrics
+
+
+Scope. The concept note schedules a live pilot of PS-01, 02, 03, 05 and 07 at the Kotilingala
+model compartment around Maha Shivaratri, Saturday 6 March 2027 (ABP Live); PS-08 is not
+in that list. We therefore propose, subject to RMC approval, a shadow pilot at the Kotilingala
+ghat in the same window: two ghat stations and the upstream reference station, four field kits
+covering the compartment’s drinking-water points, two medical camps reporting tallies, one
+status board run in test mode, and laboratory samples twice a day. Advisories are drafted and
+reviewed by the health officer exactly as in the event, but published only if the officer chooses to
+use them through existing channels. The pilot is followed by a phased validation from March
+to June: a weekly paired-sample baseline at every station as it is installed, which is what the
+nowcast is fitted on.
+Drills and baseline. Two February tabletop drills (an advisory approval at night; a network
+and power cut) and one simulated outfall spill on the pilot day using recorded data. All figures
+below are TARGETs; RMC and the health department finalise acceptance criteria before the pilot.
+
+ Measure                                Pilot target      How measured
+ Station data availability                 ≥ 95%          Hourly values received and QC-passed, per station,
+                                                          from the database
+ Reading to dashboard                     ≤ 2 min         Logger timestamp against core receipt time
+ Field test to dashboard                 ≤ 30 min         Sample time on the form against sync time
+ Laboratory sign-off to                    ≤2h            Analyst sign-off time against record time
+ dashboard
+ Trigger to approved advisory            ≤ 30 min         Trigger, approval and channel-delivery timestamps in
+ on all channels                                          the audit log
+ Drinking-water points tested              100%           Points with a valid test per day, against the agreed list
+ daily
+ Low-chlorine fix and retest               ≤2h            Ticket open and retest timestamps
+ Camp tallies received on time             ≥ 95%          Tallies by the agreed times, per camp
+ Sensor agreement with                 pH ±0.2; DO        Paired readings at fortnightly side-by-side checks
+ reference                              ±0.5 mg/l
+ Nowcast skill (from June data)       beats fixed rules   Sensitivity and false-alarm rate on held-out paired
+                                                          samples, with sample sizes
+ Availability                          core ≥ 99.5%       Monitoring; loggers buffer during outages
+
+
+
+   Go/no-go for scale-up. Data availability and timing targets met or a remediation plan accepted
+   by RMC; no advisory ever driven by a suspect or failed value; no open critical or high security
+   finding; the health officer, testers and camp leads confirming that the SOPs work in practice; and
+   station mounts that survived a cleaning-and-swap drill.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             21
+                                                                                 PeopleWave | Jalanetra Proposal
+
+
+
+
+         SECTION 12
+
+ 12      Indicative Cost & Commercial Model
+
+
+All figures are indicative; to be refined with the department; exclude GST, and exclude civil
+works, electricity, the salaries of health, water-supply and laboratory staff, and chlorination itself.
+Instruments are sourced from established OEMs and system integrators to PeopleWave’s speci-
+fication, with named partners confirmed before the pilot; unit prices are planning assumptions
+to be replaced by quotations.
+
+ Line item (| lakh)                                                                 Pilot          Pushkaralu
+                                                                            (Kotilingala)        (incremental)
+ Kits: pilot 2 ghat stations, 1 reference, 4 field, 2 camp, 1 board;                17.60                83.70
+ scale-up 14 ghat stations, 1 reference, 36 field, 28 camp, 15 boards
+ Spares pool: 2 sonde sensor sets and 4 field kits                                        –                4.60
+ Calibration standards, wiper and sensor consumables                                 1.00                  3.00
+ Laboratory analysis at |1,500 a sample (pass-through): 80 for the                   1.20                12.00
+ pilot; 800 for baseline and event
+ Platform configuration, localisation and integration (ICCC                          6.00                14.00
+ sandbox; then production ICCC, PS-01/04/09, load tests)
+ Security testing by an empanelled auditor (pass-through)                            1.50                  3.00
+ State-cloud hosting: 3 months for the pilot; production, DR and                     0.90                  2.40
+ staging for 4 months
+ Data SIMs for loggers and boards, SMS (usage, pass-through)                         0.40                  2.00
+ Training and drills                                                                 1.00                  5.00
+ Installation, cleaning and calibration crews, operations cell and                   2.00                14.00
+ 24x7 support
+
+ Subtotal                                                                           31.60               143.70
+ Contingency (10%)                                                                   3.16                14.37
+ Total                                                                              34.76               158.07
+
+
+
+ Kit                        Contents (planning prices)                                               Unit cost
+ Ghat station               Multiparameter sonde with optical DO and wiped turbidity |2.20           |3.20 lakh
+                            lakh; logger with 4G and LoRaWAN |0.35 lakh; solar and battery
+                            |0.25 lakh; floating mount and guard tube |0.40 lakh
+ Reference station          Reference-grade sonde with ammonium |7.20 lakh; logger |0.35             |8.50 lakh
+                            lakh; solar |0.25 lakh; fixed mount |0.70 lakh
+ Field testing kit          Handheld chlorine, pH and turbidity meters |18,000; phone |12,000;       |0.40 lakh
+                            vials, bottles, cool box |6,000; power bank and case |4,000
+ Medical-camp kit           Tablet |20,000; power bank |2,000; case and tally card |3,000            |0.25 lakh
+ Water-status board         Solar, high-contrast three-level board with MQTT controller              |0.60 lakh
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         22
+                                                                              PeopleWave | Jalanetra Proposal
+
+
+
+
+The pilot’s reference station and kits carry into Pushkaralu, giving 16 ghat stations, 2 reference
+stations, 40 field kits, 30 camp kits and 16 boards in total. The laboratory line assumes a baseline
+of 18 stations weekly for 14 weeks (252 samples), the event at two samples a day per station for
+12 days (432) and 116 targeted samples.
+Unit economics. At 8–10 crore footfall the Pushkaralu figure costs about 16–20 paise per
+pilgrim; pilot and Pushkaralu together come to |192.83 lakh (|1.93 crore). Instruments are the
+largest share, and most of them stay with RMC.
+Capex-light option. Renting 14 ghat stations for three months (planning rate |30,000 a station a
+month) and 28 camp tablets for two months (|2,500 a month) replaces |51.80 lakh of purchases
+with |14.00 lakh of rental, saving |37.80 lakh, or |41.58 lakh with contingency: a Pushkaralu
+total of |116.49 lakh (|1.16 crore). RMC then keeps the pilot stations, the second reference
+station, field kits and boards for the permanent service, with fewer permanent ghat stations.
+After the event. The permanent river-and-tap service costs about |16.00 lakh a year: hosting
+|3.00 lakh, maintenance and support including festival redeployments |5.00 lakh, calibration
+consumables and sensor replacement |4.00 lakh, 150 laboratory samples |2.25 lakh, data SIMs
+and SMS |0.75 lakh and refresher training |1.00 lakh.
+Commercial model. A fixed price for the pilot, with suggested milestones of 40% on installation
+and training sign-off, 40% on pilot completion and 20% on acceptance of the pilot report; for
+scale-up, a fixed price for services with instruments at quoted cost, and laboratory analysis,
+hosting, SIMs and security testing passed through at actuals; afterwards, a cancellable annual
+maintenance arrangement. Funding can combine RTIH pilot support, RMC and departmental
+budgets and CSR sponsorship of stations, as §9 of the concept note envisages.
+
+                          Status quo                                With Jalanetra
+ River evidence           A few grab samples; results a day later   Five-minute QC’d readings, a nowcast
+                                                                    and targeted samples
+ Drinking-water           Spot checks; paper logs                   Every point tested daily; fix-and-retest
+ points                                                             tickets
+ Health signals           Camp registers, compared late             Daily counts against expected levels, by
+                                                                    Nagara
+ Public message           Notice boards and rumours differ          One approved CAP advisory everywhere;
+                                                                    open data and method
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                          23
+                                                                                  PeopleWave | Jalanetra Proposal
+
+
+
+
+         SECTION 13
+
+ 13      Risks & Mitigations
+
+
+
+ Risk                                  Rating      Mitigation
+ A false or fouled reading              High       Seven QC tests; suspect values never drive public levels;
+ triggers an unnecessary public                    public levels need the health officer’s approval and
+ advisory                                          corroboration by a second signal
+ A real contamination event is          High       Continuous stations, upstream reference for early warning,
+ missed between samples                            rain and outfall triggers for extra sampling, daily laboratory
+                                                   rounds; health-watch as an independent check
+ River rise or debris damages or       Medium      Floating tethered mounts and guard tubes, logger above
+ displaces stations                                high-water mark, spare sondes, swap drill, installation before
+                                                   the monsoon with the Water Resources Department
+ Monsoon behaviour differs             Medium      Fixed conservative rules until the nowcast is proven on June
+ from the March–June baseline                      data; the model is used only if it beats the rules
+ Laboratory capacity or                Medium      Sample numbers agreed in advance with the designated
+ turnaround at peak                                laboratory; targeted rather than blanket sampling; strip tests
+                                                   as a same-day screen
+ Testers redeployed to other           Medium      Rounds sized at 15 points a shift; “tested today” board shows
+ duties at peak                                    gaps; supervisors reassign in the app
+ Advisories confuse or alarm           Medium      Human-reviewed templates, plain advice on how to bathe
+ pilgrims                                          safely rather than alarm, colour plus shape plus words;
+                                                   messages coordinated with PS-01 so crowds are guided, not
+                                                   pushed
+ Data disputes after the event         Medium      Method and thresholds published before the event; raw and
+                                                   QC’d data kept; custody records for every laboratory sample
+ Tampering with boards or data         Medium      Signed configuration, device keys, boards driven only by
+                                                   approved CAP alerts, audit log, VAPT
+ Rainfall or river-level feeds not       Low       Own rain gauges at the reference stations (optional); stations
+ shared                                            work without the feeds
+ ICCC (PS-10) or PS-04 not               Low       Published APIs and sandbox from January 2027; Jalanetra’s
+ ready in time                                     own console, boards and SMS work alone
+ Instrument supply delays                Low       Brand-neutral protocols, several OEMs, order in January,
+                                                   rental fallback
+
+
+
+   Residual risk. Water quality varies within a ghat and within an hour, and no affordable network
+   measures every point. Jalanetra reduces the time between a change and an informed decision;
+   it cannot guarantee that every bather is in water within the criteria, and advisories will say so
+   plainly.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                               24
+                                                                                PeopleWave | Jalanetra Proposal
+
+
+
+
+          SECTION 14
+
+ 14       Alignment to Evaluation Criteria
+
+
+The concept note lists the Stage 1, 2 and 3 criteria without published marks. The table maps
+every criterion to where this proposal addresses it.
+
+  Stage      Criterion                        How Jalanetra addresses it                            Section
+
+      1      Eligibility and valid entity     Startup (newly incorporated LLP) and MSME,               2
+                                              Udyam UDYAM-TN-02-0433641, LLPIN
+                                              ADB-4518; DPIIT recognition to be furnished
+                                              before any work order, if required
+      1      Completeness of the              Solution, architecture, privacy, plan, pilot, cost,     2–13
+             application                      risks and entity details in one document
+      1      Relevance to the selected        Single entry for PS-08: sensors, field testing and      1, 3
+             problem statement                digital reporting, as the problem statement asks;
+                                              other tracks appear only as integration points
+      1      Originality, clarity and         One evidence record and one approved voice;              4
+             alignment with objectives        no cameras or personal health data, in line with
+                                              §10
+      2      Innovation and originality       Evidence ladder joining sensors, strip tests,           4, 6
+                                              laboratory and camp counts; bather-load-aware
+                                              nowcast; published method; tap fix-and-retest
+                                              loop
+      2      Technical feasibility            Open-source stack, open sensor protocols,               5, 6
+                                              QARTOD-style QC, offline forms, sovereign
+                                              hosting, load test at five times the planning load
+      2      Problem-solution                 Every gap in Exhibit A mapped to a capability           3, 4
+             alignment
+      2      Scalability and                  Same pattern from one ghat to 18 stations, 68           5, 9
+             interoperability                 compartments and 10 Nagaras; SensorThings,
+                                              CloudEvents, CAP 1.2, OpenAPI
+      2      Expected impact                  Trigger-to-advisory time, taps tested daily,             11
+                                              low-chlorine fix time, data availability
+      2      Implementation readiness         Pitch-day prototype with a live probe, sprint           1, 10
+                                              plan, StartupOS (built and deployed, not yet
+                                              formally approved)
+      2      Cost-effectiveness and           |34.8 lakh pilot, |1.58 crore Pushkaralu, 16–20          12
+             sustainability                   paise per pilgrim, capex-light option, |16 lakh a
+                                              year afterwards
+      2      Field reliability; ease of       Floating mounts, solar, 30-day buffers, two             5, 7
+             maintenance                      links, cleaning and calibration schedule,
+                                              brand-neutral sondes
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         25
+                                                                                PeopleWave | Jalanetra Proposal
+
+
+
+
+  Stage      Criterion                        How Jalanetra addresses it                            Section
+
+     3       Clarity of solution and          Exhibits A to C: the problem, the console, a            3, 4
+             understanding of the             minute-by-minute night
+             problem
+     3       Demonstrated                     Seven-step live demonstration; prototype and             10
+             functionality and maturity       production parts stated plainly
+     3       Feasibility in high-footfall     Planning load and capacity; deployment layout           5, 7
+             conditions                       per station ghat; degradation table
+     3       Benefits, measurable             KPI table with measurement method; go/no-go             11, 7
+             outcomes, relevance to           criteria; roles for health, water supply, Pollution
+             departments                      Control Board and laboratories
+     3       Integration, scalability,        Pushkara Interop Profile, event table, links to         9, 10
+             reliability and timeline         PS-01/04/06/07/09/10/11; official calendar
+     3       Data protection, privacy,        DPDP Act and Rules, CERT-In Directions,                 7, 8
+             cybersecurity, accessibility,    Water Act roles, §10 compliance table,
+             legal compliance                 accessibility-aligned boards
+     3       Cost-effectiveness,              BOQ, unit economics, post-event opex,                    12
+             maintenance and                  status-quo comparison
+             sustainability
+     3       Capability to implement,         AP-local team in Rajamahendravaram;                     1, 9
+             demonstrate, support and         StartupOS; 24x7 support and cleaning crews
+             maintain                         through the twelve days; continuity afterwards
+     3       Roadmap to the Maha              Shadow pilot at the Kotilingala ghat around 6          10, 11
+             Shivaratri pilot                 March 2027, then phased validation
+
+
+
+
+                                                                                     Bhargav Nanekalva
+                                                           Founder & CEO, PeopleWave Solutions LLP
+                D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East Godavari, Andhra Pradesh – 533124
+                                                    bhargav@peoplewave.org • +91-9113536167 • peoplewave.org
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         26
+                                                                                   PeopleWave | Jalanetra Proposal
+
+
+
+
+         ANNEX
+
+  §
+         Sources
+
+
+ [1] East Godavari District, Godavari Pushkaralu 2027.
+     https://eastgodavari.ap.gov.in/godavari-pushkaralu-2027/
+ [2] The Hindu, AI to help manage crowd during 2027 Pushkaralu, Aug 2026. thehindu.com/. . . /article71388987
+ [3] Times of India, Rs 4,000 crore works for Pushkaralu 2027, Aug 2026.
+     timesofindia.indiatimes.com/. . . /133520365
+ [4] Times of India, 373 ghats and tent cities planned, Feb 2026. timesofindia.indiatimes.com/. . . /128822260
+ [5] Times of India, Infrastructure push across six districts, Jun 2026. timesofindia.indiatimes.com/. . . /131470438
+ [6] CPCB, Primary water quality criteria (designated best use).
+     https://cpcb.nic.in/water-quality-criteria/
+ [7] The Hindu, Water quality at Maha Kumbh found unfit for dips on many days, Feb 2025.
+     thehindu.com/. . . /article69247749
+ [8] The Hindu, Now, CPCB tells green tribunal Maha Kumbh water fit for bathing, Mar 2025.
+     thehindu.com/. . . /article69304495
+ [9] US IOOS, QARTOD: quality assurance and quality control of real-time data.
+     https://ioos.noaa.gov/project/qartod/
+[10] WHO India, Integrated Health Information Platform rolled out pan-India, Apr 2021.
+     who.int/india/. . . /next-gen-digital-platform
+[11] OGC, SensorThings API standard. https://www.ogc.org/standards/sensorthings/
+[12] CPCB, Water (Prevention and Control of Pollution) Act 1974. https://cpcb.nic.in/water-pollution/
+[13] ABP Live, Maha Shivratri 2027 date. news.abplive.com/. . . /1827282
+[14] Gazette of India, Digital Personal Data Protection Act 2023.
+     https://egazette.gov.in/WriteReadData/2023/247847.pdf
+[15] PIB, Digital Personal Data Protection Rules 2025, Nov 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
+[16] MeitY, DPDP Rules explanatory note.
+     https://www.meity.gov.in/static/uploads/2024/02/177897517eb68c21f247bc3247a2f506.pdf
+[17] CERT-In, Directions under section 70B(6), 28 Apr 2022.
+     https://cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+[18] PIB, SACHET and cell-broadcast alerts, 29 Apr 2026.
+     https://www.pib.gov.in/PressReleasePage.aspx?PRID=2256706
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             27
+

@@ -1,0 +1,1518 @@
+                                                               TECHNICAL PROPOSAL
+
+
+
+
+                                                Shuchi
+      Smart Public Toilet Monitoring & Sanitation
+                                        Dispatch
+
+
+                                                                                    Prepared for
+                                    Rajamahendravaram Municipal Corporation (RMC)
+                                                        Ratan Tata Innovation Hub (RTIH)
+                                                           Government of Andhra Pradesh
+Godavari Pushkaralu 2027 Innovation Challenge • PS-06 Smart Sanitation & Public Toilet Monitoring
+
+
+
+
+                                              Submitted by: PeopleWave Solutions LLP
+                                        D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram,
+                                                      East Godavari, Andhra Pradesh – 533124
+           Bhargav Nanekalva, Founder & CEO • bhargav@peoplewave.org • +91-9113536167
+                                                 Website: peoplewave.org • Date: October 2026
+                                                                                             PeopleWave | Shuchi Proposal
+
+
+
+
+              SECTION 0
+
+    0         Contents
+
+1       Why PeopleWave                                                                                                       2
+
+2       Executive Summary                                                                                                    3
+
+3       Problem Statement                                                                                                    4
+
+4       Solution Overview                                                                                                    6
+        4.1    Shuchi Node: a block that reports its own condition. . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.2    Shuchi Panel and QR: every pilgrim can report . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.3    Cleanliness and Service Index . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.4    One dispatch queue with SLA timers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.5    Proof of service . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.6    Live availability for pilgrims . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.7    Women’s safety and dignity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.8    Water tankers and desludging trucks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+        4.9    Offline-first operation and post-event continuity . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5       Technical Architecture                                                                                               9
+
+6       Sensing, Index & Dispatch Logic                                                                                    11
+
+7       Field Operations, Users & Accessibility                                                                            14
+
+8       Privacy, Security & Compliance                                                                                     16
+
+9       Integration, Interoperability & Sustainability                                                                     18
+
+10 Implementation Plan & Timeline                                                                                          19
+
+11 Pilot Plan & Success Metrics                                                                                            20
+
+12 Indicative Cost & Commercial Model                                                                                      21
+
+13 Risks & Mitigations                                                                                                     23
+
+14 Alignment to Evaluation Criteria                                                                                        24
+
+        Sources                                                                                                            26
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                        1
+                                                                                PeopleWave | Shuchi Proposal
+
+
+
+
+         SECTION 1
+
+  1      Why PeopleWave
+
+
+PeopleWave Solutions LLP is a newly incorporated start-up and registered MSME headquar-
+tered in Bommuru, Rajamahendravaram, the city that hosts Godavari Pushkaralu 2027. This is
+our single entry for PS-06, Shuchi. PeopleWave submits one self-contained entry per problem
+statement, as §13(d) of the concept note allows; each can be awarded and deployed on its own,
+and all of them follow the open Pushkara Interop Profile, so they work equally with other teams’
+winning solutions. A shared platform team builds the common core once (identity, events,
+maps, notifications) and each track has its own lead; Rajamahendravaram-based hiring and
+partner integrators scale the field work. Our edge is not scale; it is fit, proximity and a record of
+building government-grade software here.
+Proven in the Andhra Pradesh government ecosystem. The PeopleWave team won the Design
+Spark Challenge 2026, the 48-hour design-led innovation programme run by the Ratan Tata
+Innovation Hub (RTIH) with APIS and the School of Design Thinking for the State of Andhra
+Pradesh, with LW-Connect, a privacy-first learning, mentorship and ecosystem platform. We
+then built that concept into StartupOS (startuposv2.peoplewave.org), a production-grade, role-
+aware innovation and learning-management platform for RTIH spanning founders, mentors,
+hub administrators, regional spoke coordinators and a state (CM Office) oversight view across
+an Amaravati hub and district spokes. StartupOS is built to production grade and deployed;
+final government sign-off is pending amid governance transitions, so we describe it honestly as
+built and deployed, not yet formally approved. It already exercises the engineering Shuchi needs:
+
+ Demonstrated in StartupOS            What it becomes in Shuchi
+
+ Role- and jurisdiction-aware         Attendants see their block, sanitary inspectors their sector, the ICCC
+ access control                       sees indices and SLA timers
+ Hub-and-spoke                        Ten Nagara sanitation desks as hubs, each able to run its own blocks
+ multi-tenancy                        and squads when the city link is down
+ Privacy-safe aggregate views         Usage counts, odour bands and feedback scores; never images,
+ by role                              never identities
+ AI copilot woven into real           Usage forecasts and ranked dispatch suggestions that an inspector
+ workflows                            confirms
+
+The home advantage. Based in Rajamahendravaram, we can walk every toilet cluster with
+RMC’s public-health wing, test radio coverage along the ghats, train staff in Telugu and run
+a 24x7 cell through all twelve days without travel overheads, and we stay afterwards to keep
+Shuchi running on RMC’s permanent toilets.
+
+   Scope and stance. This document covers PS-06 alone; other tracks appear only as integration points
+   through open interfaces. No camera is placed inside or facing any toilet. Sovereign hosting and
+   human-in-the-loop decisions by default. We make no claims of revenue or large team size; every
+   performance figure here is a target to validate in the pilot.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                          2
+                                                                               PeopleWave | Shuchi Proposal
+
+
+
+
+          SECTION 2
+
+  2       Executive Summary
+
+
+Shuchi (శుచి, Telugu for “cleanliness”) is a privacy-first, low-cost, sovereign-deployable system
+that tells RMC which public toilets need attention before pilgrims complain, sends the right
+team, and proves the work was done:
+ ■ Sense. A battery node per block: use, odour, water, tank, lights. No cameras.
+ ■ Hear. A three-button panel and a QR code at every block, in seven languages.
+
+ ■ Score. A published Cleanliness and Service Index (CSI) with safety overrides.
+
+ ■ Dispatch. One queue for cleaners, tankers and suction trucks, with SLA timers.
+
+ ■ Prove and publish. NFC tap-in and tap-out; live status to PS-04, PS-09 and PS-10.
+
+Pilot: a shadow pilot on 12 blocks near Kotilingala at Maha Shivaratri (6 March 2027), subject to
+RMC approval. Scale-up: about 500 blocks, 68 compartments, 20 junctions, 10 Nagaras, 26 June
+to 7 July 2027. Cost: |20.2 lakh pilot, |2.00 crore Pushkaralu (|1.65 crore capex-light), 20–25
+paise per pilgrim (Section 12).
+
+
+      ≤ 30 min                      ≥ 95%                           0                            0
+      median complaint-            block uptime with           tank overflow              cameras at any
+
+      to-clean TARGET               water TARGET              events TARGET               toilet, by design
+
+
+
+
+ Entity Details                      Information
+
+ Entity                              PeopleWave Solutions LLP
+ Entity type (application)           Startup (newly incorporated LLP) + MSME
+ MSME / Udyam Reg. No.               UDYAM-TN-02-0433641 (Micro enterprise, Services)
+ Date of incorporation               20 August 2026 (LLPIN ADB-4518)
+ Primary contact                     Bhargav Nanekalva, Founder & CEO
+ Email / Mobile                      bhargav@peoplewave.org • +91-9113536167
+ Website                             https://peoplewave.org
+ Operating address                   D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East
+                                     Godavari, Andhra Pradesh – 533124
+ Problem statement                   PS-06, Godavari Pushkaralu 2027 Innovation Challenge (single entry
+                                     for this track)
+ DPIIT recognition                   To be furnished before any work order, if required
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         3
+                                                                               PeopleWave | Shuchi Proposal
+
+
+
+
+         SECTION 3
+
+  3      Problem Statement
+
+
+The scale. Godavari Pushkaralu returns to Rajamahendravaram from 26 June to 7 July 2027
+(district administration), with 8–10 crore pilgrims expected (The Hindu). Officials expect nearly
+one crore on peak bathing days, against a highest single day of 58.26 lakh in 2015, and the Chief
+Minister has asked departments to give sanitation top priority (TOI). About 80 lakh devotees
+a day are expected to bathe in the city in the first days, and RMC plans 3,000 drinking-water
+kiosks and 32,000 taps (The Hindu). Every litre drunk on the ghats becomes a toilet visit within
+hours.
+A Kumbh-scale operation. Maha Kumbh 2025 ran 12,000 FRP toilets with septic tanks, 16,100
+prefabricated steel toilets with soak pits and 20,000 community urinals, with some 10,200
+sanitation workers and cesspool operations (PIB). The hard part is coordinating thousands of
+units, workers and vehicles in real time; today that runs on phone calls, rounds and paper.
+Dignity and worker safety. A dirty, dry or dark block is avoided: women and elders drink less
+or wait longer, and some people use the riverbank. Tanks must be emptied by machine: the
+Manual Scavengers Act 2013 forbids engaging anyone for hazardous cleaning of a sewer or
+septic tank (s. 7) (Act text), and the NAMASTE scheme supports sewer and septic tank workers
+(PIB). Predicting tank levels so suction trucks arrive in time is also a worker-safety measure.
+From gaps to design. Exhibit A shows one toilet cluster near a ghat today. Each of its seven
+gaps, plus reliability under local conditions, maps to a Shuchi capability:
+
+ Gap today                            What Shuchi does (section)
+
+ 1. Queues at one block,              Live open, busy and cleaning status to signage, PS-04 and the map
+ another empty                        (4.6)
+ 2. Water runs out unnoticed          Tank level and time-to-empty; tanker task before it runs dry (4.1,
+                                      4.8)
+ 3. Holding tank fills on a           Level-based desludging with predicted time-to-full; mechanised
+ fixed schedule                       only (4.8, 6)
+ 4. Complaints have no path           Three-button panel and QR reports in seven languages, each with a
+                                      task ID (4.2)
+ 5. Cleaning rounds ticked on         NFC tap-in and tap-out at the block; vendor SLA reports (4.5)
+ paper
+ 6. Women’s block dark after          Lighting sensed; fault is a top-priority task; women attendants
+ sunset                               rostered (4.7)
+ 7. No live view; tankers sent        One dispatch queue, SLA timers, ICCC feed, planning data for next
+ by phone                             year (4.4, 9)
+ Networks saturate at peak            LoRaWAN radios independent of mobile data; Nagara edge keeps
+                                      working (4.9, 5)
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      4
+                                                                                                                         PeopleWave | Shuchi Proposal
+
+
+
+
+   Planning load (assumption, not a forecast). For costing we assume about 500 public toilet blocks
+   in RMC’s event area, a block being one cluster of 10–40 seats (permanent, FRP or prefabricated)
+   with one entrance point and one attendant. If each block needs 8–15 cleans on a peak day, that is
+   4,000–7,500 cleaning tasks a day plus water and desludging trips. RMC’s sanitation plan and the
+   PS-09 facility layer will replace these figures before procurement; the platform is sized for 1,000
+   blocks.
+
+
+
+      Exhibit A | The Problem Today (one toilet cluster near a ghat, seven gaps)
+
+                                                                                                          Records today
+                                                                  Women’s block lights failed after
+          Water tank at 4% since 04:30;                     6
+      2                                                           dark; no one is told
+          nobody knows until someone                                                                       Complaints                       ఫిర్యాదుల పుస్తక ం
+          complains
+                                                                                                                                         no water, T-12
+                                                                                                              “For complaints
+               4%                                                                                     4         call 9XXXX”
+                                                                                                                                         smell, T-12 (again)
+                                     open and empty, 150 m away
+
+
+                                                                                                            one number, one language, no case ID
+               T-12                             T-13                            T-14 • women
+
+
+
+                                                                                                           Cleaning attendance sheet
+                                                                                                            Block T-12        ✓      ✓        ✓     ✓          ✓
+                                                                                                                              ✓      ✓        ✓     ✓          ✓
+                                               92% full                                               5                       ✓      ✓        ✓     ✓          ✓
+                                                                                                                              ✓      ✓        ✓     ✓          ✓
+                                                                  Holding tank near full; the suc-
+                                                            3
+                           Long queue here,                       tion truck comes on a fixed               all ticks added at shift end; no proof of visits
+                      1                                           timetable
+                           while T-13 stands
+                           empty
+
+
+                                                                   ghat steps                              Sanitation control room
+
+
+                                                                                                                                No live view of 500 blocks;
+                                                                                                                                tankers and suction trucks sent
+                                                                                                      7          ?              by phone call; no data for next
+                                                                                                                                year
+
+                                                                             River Godavari
+
+
+
+                            Schematic of today’s typical workflow; synthetic scene, no real persons, places or data.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                              5
+                                                                                                                                 PeopleWave | Shuchi Proposal
+
+
+
+
+         SECTION 4
+
+  4      Solution Overview
+
+
+Shuchi turns every public toilet block into a block that reports its own condition. Small battery
+sensors count use, smell trouble and read tank levels; pilgrims press a button or scan a code;
+Shuchi combines both into one score per block, opens a task for the nearest qualified team
+before the block becomes unusable, and keeps the task open until a cleaner’s tap-out and the
+next round of feedback show it is fixed. Exhibit B shows the sanitation desk console; Exhibit C
+follows one synthetic morning peak minute by minute.
+
+   Three design rules. No camera or microphone inside, at or facing any toilet; sensing is by beam
+   counters, door-latch contacts, gas, level and light sensors that cannot identify anyone. No block is closed
+   and no public status is overridden by software alone: an attendant or sanitary inspector confirms. Every
+   pilgrim-facing status is shared through open interfaces, so any information, map or command-centre
+   system can use it.
+
+
+
+
+      Exhibit B | The Shuchi Dispatch Board (target state; Nagara 3 sanitation desk at 05:15 in Exhibit C)
+
+
+       Shuchi           శుచి                                                  Nagara 3 sanitation desk • Sanitary inspector • 05:15                      TE | EN
+
+
+
+       Sector 3 • live block map                                                  Task queue • inspector confirms                  Block T-14
+         Good           Watch             Act         Closed                       P1 WATER                                        women • 10 cubicles • 1 accessible
+                                                                                                                  19:10 left
+                                85
+                                                                                                                                       44
+                 –                                          WT-3                   T-14 (women) • water tank 9%, empty in 6                       CSI
+                                                                                   min                                                            Act band
+             T-16            T-17
+                                                                                   Suggested: tanker WT-3, 1.1 km, 6 min
+       ghat road                                                                                            Assign WT-3
+                                                                                                                                   Usage
+
+                     S-7                                                           P2 CLEAN                                        Odour
+                                                                                                                  29:40 left
+          88                                                    63
+                                     44
+                                                                                   T-14 • CSI 44 • 2 “not good” presses, 1 QR      Feedback
+          T-11       T-12                           T-13       T-15
+                                                                                   report
+                                 T-14 • W                                          Suggested: squad S-7, 180 m, 2 min walk         Water
+                        79                           91
+                                                                                                                Assign S-7
+                                                                                                                                   Tank
+
+                                                                                   P2 DESLUDGE
+                                                                                                              full in 70 min
+                                                                                                                                   In use: 8 of 10 cubicles
+       River Godavari                                                              T-16 (closed) • holding tank 86%                Lights: on • power: mains
+                                                                                   Suggested: suction truck SV-2, after stop 2     Attendant: on duty (woman)
+                                                                                                                                   Last clean: 04:41, NFC verified
+                                                                                                                   Review          Holding tank: 31%
+       Sector 3 today                              పారిశుద్ధ ్య నియంత్రణ
+                                                                                   P3 CLEAN
+       Blocks open: 46 of 48                                                                                     52 min left        PUBLIC: BUSY
+       Complaint-to-clean, median: 21 min
+       Tasks open: 9 • over SLA: 0                                                 T-15 • CSI 63 (Watch), usage rising
+       Tank alerts: 2 • tankers active: 5                                          Attendant prompted on the panel LED              Close for cleaning
+
+                                                                                                        ACKNOWLEDGED                Escalate
+                                                tasks per hour, 01:00–05:00
+
+
+
+
+   Target future-state mock; synthetic placeholders only. W = women’s block; CSI = Cleanliness and Service Index.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                                   6
+                                                                        PeopleWave | Shuchi Proposal
+
+
+
+
+Shuchi Node: a block that reports its own condition
+One weatherproof battery node per block, outside the cubicles: a two-beam infrared entry
+counter, magnetic door-latch contacts per cubicle (occupied or free, never who), ammonia and
+hydrogen-sulphide sensors, water- and holding-tank level sensors, a light sensor and a mains
+input. It sends 5-minute summaries and instant alerts over LoRaWAN, independent of mobile
+data. (Serves Innovation & Originality; Technical Feasibility.)
+
+Shuchi Panel and QR: every pilgrim can report
+At every exit a three-button panel with tactile shapes asks “How was it?”. Beside it, a QR
+code opens a web page or WhatsApp chat in seven languages for specific problems (no water,
+blocked, broken door or light, safety concern), with an optional photo of the fault and a task ID
+in reply. No phone number is needed for the panel or the web page. (Serves Problem-Solution
+Alignment; Expected Impact.)
+
+Cleanliness and Service Index
+Sensor and feedback signals combine into one 0–100 Cleanliness and Service Index (CSI):
+Good, Watch or Act, with hard overrides for water nearly out, tank nearly full or lights out at
+a women’s block. The formula is published, and every task explains its reasons (Section 6).
+(Serves Innovation & Originality; Technical Feasibility.)
+
+One dispatch queue with SLA timers
+Cleaning, water, desludging, repair and lighting tasks share one queue per sector. Shuchi
+suggests the nearest free squad or vehicle and shows why; the sanitary inspector assigns with
+one tap or changes it. SLA timers escalate overdue tasks to the Nagara health officer and the
+ICCC at thresholds RMC sets. (Serves Expected Impact; Scalability & Interoperability.)
+
+Proof of service
+Cleaners tap an NFC card on the panel on arrival and departure; the block shows “cleaning”
+meanwhile. Squad leaders tick a short checklist and may photograph cubicles, never people.
+The tap log feeds vendor SLA reports to RMC and PS-11. (Serves Problem-Solution Alignment;
+Sustainability.)
+
+Live availability for pilgrims
+Each block publishes open, busy, cleaning or closed, with women’s and accessible flags, to
+PS-04, PS-09, PS-10 and its own QR page, so a pilgrim can be sent to the open block 150 m away
+instead of a queue. (Serves Expected Impact; Scalability & Interoperability.)
+
+Women’s safety and dignity
+Women’s blocks get priority in dispatch, a woman attendant on every shift (rostered in Shuchi)
+and light sensing: lights out after sunset is a top-priority task. QR “safety concern” reports also
+go to the police and PS-02. (Serves Expected Impact; Legal compliance.)
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                             7
+                                                                                                       PeopleWave | Shuchi Proposal
+
+
+
+
+Water tankers and desludging trucks
+Tank levels give each block a predicted time-to-empty and time-to-full. Tankers and suction
+trucks carry GPS trackers; Shuchi plans their stops with road closures from PS-05 and logs each
+discharge at a designated treatment facility. Desludging is mechanised only. (Serves Technical
+Feasibility; Legal compliance.)
+
+Offline-first operation and post-event continuity
+Each Nagara desk runs an edge copy of the rules and board, so a sector keeps working if the
+city link drops; staff apps work offline. After the event the nodes move to RMC’s permanent
+toilets (Section 9). (Serves Implementation Readiness; Sustainability.)
+
+
+      Exhibit C | From Complaint to Clean in Seventeen Minutes (synthetic morning peak near Kotilingala)
+
+                   The crowd track (PS-01) forecasts 40% more people in the Kotilingala zones
+    05:02                                                                                                    Forecast
+                   over the next 30 minutes; Shuchi brings forward routine cleans at three blocks.
+
+                   Women’s block T-14 has counted 210 entries since its last clean at 04:41; odour
+    05:11          is rising and the CSI falls to 61 (Watch). The attendant’s panel LED turns am-            Watch
+                   ber.
+                   Two “not good” presses and a QR report in Telugu: “no water”. The water tank
+    05:14                                                                                                    Act • P1
+                   reads 9%. The CSI drops to 44 (Act) and the water override opens a P1 task.
+
+                   The Nagara 3 board suggests tanker WT-3 (1.1 km away) and squad S-7 (180
+    05:15                                                                                                    Inspector
+                   m); the sanitary inspector confirms both with one tap each (Exhibit B).
+
+                   T-14 shows “busy, service due” on PS-04, the map and its QR page, which point
+    05:16                                                                                                    PS-04 • map
+                   to block T-13, open with a CSI of 91, 150 m away.
+
+                   Squad S-7 taps its NFC card on the T-14 panel: status “cleaning” for four cubi-
+    05:19                                                                                                    NFC in
+                   cles at a time, so the block never closes completely.
+
+                   Tanker WT-3 arrives and refills the block; the tank reads 96% and the tanker’s
+    05:24                                                                                                    Tanker
+                   next stop is re-planned automatically.
+
+                   S-7 taps out and ticks the checklist. The CSI returns to 92; status “open”. Both
+    05:31                                                                                                    NFC out
+                   tasks close inside their SLA (P1 in 13 minutes, P2 in 16).
+
+                   Three “good” presses follow. The ICCC receives task.closed events; the ven-
+    05:38                                                                                                    Verified
+                   dor’s SLA report records the clean with tap times.
+
+                   17 minutes from the first complaint to a verified clean; target median ≤ 30 min.
+
+
+   Synthetic scenario; block codes, vehicles, times and distances are placeholders for illustration.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                            8
+                                                                                                    PeopleWave | Shuchi Proposal
+
+
+
+
+          SECTION 5
+
+  5       Technical Architecture
+
+
+Shuchi uses open-source components and open standards in three tiers: field devices; a Nagara
+edge that keeps a sector working when the city link is congested; and a core in the state cloud
+that scores, dispatches and feeds the ICCC. Sensors use LoRaWAN (IN865 plan) inside the
+865–868 MHz band that WPC exempts from licensing for low-power devices, within its power
+and duty-cycle limits (G.S.R. 853(E), 2021). Every tier can run alone for a period (Exhibit D).
+
+
+      Exhibit D | Shuchi Architecture (field, edge and core; cross-cutting controls on the right)
+
+
+                                             FIELD                                                           HOSTING
+              Shuchi Node • Shuchi Panel • NFC cards • QR pages • WhatsApp                              AP State Data Centre
+                 Shuchi Mitra app • inspector tablet • vehicle GPS trackers                             or state cloud, in India
+
+
+          LoRaWAN GATEWAYS                                    NAGARA EDGE
+                                                                                                               RBAC
+           IN865 • 4G + fibre backhaul                     local network server • rules
+                                                                                                             role + sector
+              overlapping coverage                        board on LAN • SMS modem
+
+
+                               INGEST AND API GATEWAY                                                     ENCRYPTION
+        LoRaWAN network server • MQTT • OIDC sign-in • device binding • rate limits                   AES-128 radio • TLS 1.3
+
+      CORE SERVICES (stateless containers)
+
+       TELEMETRY                   INDEX                DISPATCH              FLEET                        AUDIT LOG
+       SensorThings             CSI, overrides          tasks • SLA       tankers • trucks              append-only, chained
+      QA and baselines            forecasts              escalation         route plans
+
+
+
+                                                 DATA                                                     MONITORING
+              PostgreSQL + PostGIS • event stream • object store for fault photos                     nodes • batteries • queues
+
+
+                                         INTEGRATION                                                    CERT-In READY
+            OpenAPI 3.1 • CloudEvents • SensorThings API • GeoJSON • CAP 1.2                             180-day logs • NTP
+
+
+
+           ICCC              PILGRIM-FACING          OPERATIONS           RMC TEAMS                          EXIT KIT
+       PS-10 screens           PS-04 • PS-09       PS-01 • 05 • 07 • 11 vendors • electrical            export • IaC • source
+
+
+                   Logical architecture; component choices are open-source defaults that RMC’s IT team may substitute.
+
+
+
+
+ Layer                     Components (open source or open standard; licence)
+
+ Sensor nodes             Off-the-shelf sensors on a microcontroller running Zephyr RTOS (Apache-2.0) and
+                          the LoRaMac-node stack (BSD-3); where an OEM node is used, its firmware is
+                          proprietary and labelled as such, with the same open payload format
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                              9
+                                                                              PeopleWave | Shuchi Proposal
+
+
+
+
+ Layer                Components (open source or open standard; licence)
+
+ Radio and            LoRaWAN (open specification); ChirpStack (MIT); Mosquitto MQTT
+ telemetry            (EPL-2.0/EDL-1.0); FROST-Server for the OGC SensorThings API (LGPL-3.0) on
+                      PostgreSQL (PostgreSQL licence) with PostGIS (GPL-2.0)
+ Core services        Python services with FastAPI (MIT); NATS JetStream event bus (Apache-2.0);
+                      Valkey cache (BSD-3); Flowable for SLA and escalation workflows (Apache-2.0);
+                      SeaweedFS object store (Apache-2.0)
+ Fleet and maps       Traccar (Apache-2.0); VROOM (BSD-2) on OSRM (BSD-2); MapLibre GL JS
+                      (BSD-3), OpenStreetMap data (ODbL, attributed), offline PMTiles (BSD-3)
+ Apps                 Shuchi Mitra Android app in Kotlin (Apache-2.0 toolchain) with SQLCipher
+                      (BSD-style) offline store; dispatch board as a SvelteKit PWA (MIT); Headwind
+                      MDM community edition (Apache-2.0) for kiosk mode
+ Edge and             Mini-PC per Nagara with ChirpStack, Node-RED rules (Apache-2.0) and a local
+ identity             board; Keycloak (Apache-2.0) OIDC with role and sector claims and MFA
+ Operations           k3s (Apache-2.0); OpenTofu (MPL-2.0) and Ansible (GPL-3.0); Prometheus
+                      (Apache-2.0); Grafana (AGPL-3.0, self-hosted, unmodified); Wazuh SIEM
+                      (GPL-2.0); Trivy image scanning (Apache-2.0)
+ Messaging            WhatsApp Business Platform and DLT-registered SMS through RMC’s accounts;
+ (proprietary)        open fallback: the multilingual QR web page, which needs neither
+
+
+No component requires a per-user or per-device software licence; copyleft components
+(GPL/AGPL) are used unmodified as separate services, so RMC can own and extend all
+PeopleWave-written code.
+
+Sovereign deployment and graceful degradation
+Sovereign by default. Production, DR and staging run in the AP State Data Centre or a state
+cloud in India. RMC owns the tenancy, device and encryption keys and admin accounts;
+PeopleWave works through a logged, MFA-protected bastion. Capacity: 500 nodes make about
+1.5 lakh small messages a day; we load-test at 1,000 blocks, targeting under 60 seconds from
+sensor alert to task, under 60 seconds from status change to PS-04 and at least 99.5% core
+availability (TARGET).
+
+ Condition                   What keeps working                    Fallback
+
+ Nagara loses                Edge network server, rules and        Sync on reconnect; SMS summary to
+ backhaul                    board on the desk LAN                 ICCC
+ Node, battery or            Panel, QR reports and attendant app   Monitoring flags silence in 15 min;
+ gateway fails                                                     swap from spares
+ Mobile data                 LoRaWAN, panels, edge boards          Staff apps queue offline; inspector
+ congested                                                         radio or call
+ Core unavailable            Nagara edges run their sectors        Paper task sheets printed at the edge
+                                                                   as last resort
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                    10
+                                                                                PeopleWave | Shuchi Proposal
+
+
+
+
+           SECTION 6
+
+  6        Sensing, Index & Dispatch Logic
+
+
+The logic is deliberately simple and explainable: robust sensor summaries, a published weighted
+index with hard safety overrides, short-term usage forecasts and a dispatch rule an inspector
+can read and overrule. Nothing in the pipeline can identify a person.
+
+Sensing design
+
+
+ Signal                 Sensor and sampling             Quality control
+
+ Entries                Two IR beams 10 cm apart        Daily manual tally check at pilot blocks;
+                        at each entrance; direction     beam-blocked alarm
+                        from beam order; counts
+                        summed every 5 min
+ Cubicle                Magnetic latch contact per      Stuck-closed detection (no change for 30 min)
+ occupancy              cubicle; occupied or free,
+                        never who
+ Odour                  Electrochemical NH3 and         Per-block clean-air baseline after each clean;
+                        H2 S cells; 10-min rolling      weekly bump test; cells replaced on drift
+                        median; temperature and
+                        humidity compensation
+ Water tank             Ultrasonic distance to          Cross-check against tanker refill volume; spikes
+                        surface, converted to litres    filtered
+                        from tank geometry
+ Holding tank           Radar or ultrasonic level       Cross-check against desludging volume
+                        (radar where foam is
+                        expected)
+ Lights, feedback       Light sensor, mains input;      After-sunset check; one vote per 20 s
+                        panel presses, QR reports
+
+
+The Cleanliness and Service Index
+Each signal becomes a sub-score from 0 (bad) to 1 (good), and the CSI is their weighted sum
+(Exhibit E):
+                CSI = 100 (0.30 sU + 0.25 sO + 0.20 sF + 0.15 sW + 0.10 sT )
+Usage sU = max(0, 1 − u/u∗ ), where u is entries since the last verified clean and u∗ the block’s
+clean interval (planning value: 25 uses per seat, set per block type). Odour sO falls linearly from
+1 at the block’s baseline to 0 at a saturation level, using the worse of the two gases. Feedback
+sF is a smoothed share of the last hour’s presses, sF = (G + 0.5K + 1.6)/(G + K + B + 2), so
+one “not good” press cannot sink a block and a burst cannot be ignored. Water sW is 1 above
+40% and falls to 0 at 10%; tank sT is 1 below 60% fill and falls to 0 at 90%. The weights and
+breakpoints are planning values to be tuned with RMC from pilot data.
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      11
+                                                                                                     PeopleWave | Shuchi Proposal
+
+
+
+
+Bands and overrides. Good (≥ 75): no action. Watch (50–74): the attendant’s panel LED turns
+amber. Act (< 50): a P2 clean task. Whatever the score, hard overrides open a P1 task at once:
+water ≤ 10%, holding tank ≥ 90%, lights off after sunset at a women’s or accessible block, or a
+QR safety report. A tank at ≥ 95% makes Shuchi recommend closing the block; the inspector
+decides.
+
+
+      Exhibit E | From Signals to Action (the Cleanliness and Service Index pipeline)
+
+
+              Signals                       Sub-scores (0–1)                          Index                        Action
+
+      Entries since the last                                                  0.30
+                                                sU = 1 − u/u∗                                          Good ≥ 75
+      verified clean
+                                                                                                       no action; status “open”
+
+      Odour: NH3 , H2 S above                     sO : baseline               0.25
+                                                                                                       Watch 50–74
+      baseline                                   1, saturation 0
+                                                                                                       attendant prompt on the
+                                                                                       CSI             panel LED
+      Feedback: good, okay,                                                   0.20
+                                             sF : smoothed share                     100 Σ w s
+      not good                                                                                         Act < 50
+                                                                                     0–100             P2 clean task; inspector
+                                                  sW : 1 above                0.15                     assigns
+      Water-tank level
+                                                 40%, 0 at 10%
+
+
+                                                  sT : 1 below                0.10
+      Holding-tank level
+                                                 60%, 0 at 90%
+                                                                                                       OVERRIDE: P1 now
+                                        raw levels and reports bypass the score
+                                                                                                       water ≤ 10% • tank ≥
+      Lights off after sunset;
+                                                                                                       90%
+      QR safety report
+                                                                                                       lights out • safety report
+
+
+       Look-ahead: entries forecast for the next 30 min (block history, bathing-time calendar, crowd forecast from PS-
+       01) give the time at which the CSI will cross 50; if that is sooner than travel time plus 10 min, a clean is scheduled
+       before the block degrades. Every task shows its top reasons in plain language.
+
+
+                           Weights and thresholds shown are planning values, to be tuned with RMC on pilot data.
+
+
+
+
+Usage forecasting and pre-emptive cleaning
+Shuchi forecasts each block’s entries in 15-minute steps (exponential smoothing on an event-day
+profile, adjusted by the bathing calendar and the PS-01 zone forecast), and from that when
+the CSI will cross 50, the water tank run dry and the holding tank reach 90% (litres per use
+calibrated from tanker and desludging volumes). Exhibit F shows the effect on one synthetic
+block: reactive cleans after complaints in the early peak, then pre-emptive cleans that keep it
+out of the Act band.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                               12
+                                                                                                                         PeopleWave | Shuchi Proposal
+
+
+
+
+         Exhibit F | One Block, One Morning (synthetic CSI and usage for women’s block T-14)
+
+                         100
+                                                                                                                                           Good
+
+                                                                            pre-emptive cleans keep it above 50
+
+                          75
+                                                                                                                                           Watch
+      CSI
+
+
+
+
+                          50
+                                                                                                                                             Act
+                                                                        forecast without action
+                                    complaints, P1
+                          25
+
+                                                                                  NFC-verified cleans (green ticks)
+
+                           0
+      entries / 30 min
+
+
+
+
+                         200
+
+
+                         100
+
+
+                           0
+                           04:00   05:00             06:00      07:00               08:00             09:00           10:00      11:00         12:00
+
+
+
+                                    Synthetic data for illustration; not a measurement or a forecast for any real block.
+
+
+
+
+Dispatch and escalation
+Tasks are ranked by P = S + 20f + 15v + m: severity S (P1 = 100, P2 = 60, P3 = 30), current
+footfall f relative to the sector (0–1), v = 1 for women’s and accessible blocks, and m the
+minutes waited. For each task Shuchi suggests the free squad or vehicle with the shortest
+walking or driving time (OSRM on the PS-09 path network, with PS-05 closures), at most three
+open tasks per squad; the inspector confirms or changes it. SLA timers (planning values): P1
+20 min, P2 30 min, P3 60 min; at twice the SLA a task escalates to the Nagara health officer
+and the ICCC. Vehicles: every 15 minutes and on any new P1, VROOM re-plans tanker and
+suction-truck stops by capacity and predicted time-to-empty or time-to-full; a geofence logs
+each discharge at a designated treatment facility.
+
+Evaluation methodology
+Three rounds: bench tests of each sensor type, the shadow pilot (Shuchi’s tasks against inspectors’
+own judgement) and phased validation from March to June 2027, reported per block type. All
+values are TARGETs.
+
+ Metric                                    Definition                                                                                    Pilot target
+
+ Count accuracy                            Node entries against manual tallies, 30-min windows, at                                       within ±10%
+                                           pilot blocks
+ Index agreement                           Inspector’s “needs cleaning” judgement matching Watch                                            ≥ 85%
+                                           or Act, on spot checks
+ Early warning                             Act-band or override tasks raised before the first complaint                                     ≥ 70%
+ False tasks                               Tasks the inspector marks “not needed”                                                           ≤ 10%
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                   13
+                                                                                                                                         PeopleWave | Shuchi Proposal
+
+
+
+
+          SECTION 7
+
+  7       Field Operations, Users & Accessibility
+
+
+A toilet block on a riverbank in late June has heat, rain, humidity, ammonia, cleaning water
+on every surface and tired staff working long shifts. Shuchi is therefore built from the block
+outwards: sealed nodes mounted out of reach and away from splash zones, a panel a child or a
+wheelchair user can press, and staff tools that need one tap, not a form.
+Hardware for the conditions. IP65 or better enclosures with corrosion-resistant fixings; gas
+cells behind a splash-proof membrane; sensors mounted on the outer entrance wall and tank
+tops, never inside cubicles; batteries sized for the whole event at the planned reporting rate,
+with the battery level reported so swaps are planned, not discovered. Nodes are pre-configured
+and labelled with their Pushkara Place ID, so installation is mount, scan the label, test and leave.
+Every node type passes a heat, splash and ammonia soak test before the pilot.
+Deployment pattern. Per compartment, the blocks behind the ghat steps and on the ghat road
+each get a node and a panel; temporary units also get a holding-tank sensor. Two or more
+LoRaWAN gateways on poles or rooftops cover each compartment with overlap; each Nagara
+has a sanitation desk with the edge box, a dispatch board and a squad base; water filling points
+and the designated treatment facility are geofenced (Exhibit G). Positions are fixed with RMC’s
+public-health wing and the PS-09 facility layer at the site survey.
+
+
+      Exhibit G | Deployment Layout (typical compartment; schematic, not to scale)
+
+                              to state cloud and ICCC
+                                                                                                                                              Legend
+       Nagara sanitation desk                                                           Water filling point
+                                                                                                                                              మరుగుదొడ్లు     = toilets
+                                                             approach from Nagara
+
+
+
+
+       edge box • dispatch board • squad base •
+       spares and NFC cards
+                                                                                                                                               T     Permanent toilet block
+
+                                                                                                                                                     Women’s block
+                                                                                                                                               W
+                                                                                                                                                     (priority)
+                                                                                                      T-14 W
+                                                                                                                                                     Temporary unit with
+                                                                                                                                               T
+                                                                                                                                                     holding tank
+             T-11                   T-12                                                   T-13                   T-15
+                                                                                                                                                     Shuchi Node
+
+                                                                                    ghat road                                                        Shuchi Panel and QR
+                                                                                                                 to treatment facility               at the exit
+             Compartment n − 1                          Compartment n                                 Compartment n + 1
+                                                                                                                                                     LoRaWAN gateway
+
+
+                                                                                                                                                     Cleaning squad
+                       T-21                                 T-22                                               T-23
+
+                                                                                                                                                     Water tanker route
+
+
+                                                                                                                                                     Suction truck route
+
+
+                                                                                                                                                     Holding-tank level
+
+      River Godavari
+
+
+
+
+                       Schematic only; block, gateway and route positions will be fixed with RMC and the PS-09 GIS layer.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                                         14
+                                                                                                              PeopleWave | Shuchi Proposal
+
+
+
+
+Roles. The block attendant (contractor or RMC) keeps the block, taps in and out, answers the
+panel’s amber LED and confirms a closure; cleaning squads take dispatched cleans; tanker and
+suction-truck crews follow route plans on a simple driver screen; the sanitary inspector at each
+Nagara desk assigns tasks, confirms closures and owns the sector’s SLA; the Nagara health officer
+receives escalations; the ICCC supervisor sees the city view; the PeopleWave cell runs support,
+spares and node health.
+Training. A 20-minute, picture-led module for attendants and squads (tap in, tap out, what the
+LED colours mean, what to do offline), a 60-minute module for inspectors on the board, and
+a driver briefing; all in Telugu, with Hindi and English materials, delivered train-the-trainer
+through RMC’s supervisors. Drills before the pilot and three times before Pushkaralu. The
+Shuchi Mitra app has four screens, large icons and Telugu voice prompts, and works without
+data.
+Accessibility and dignity. Panel buttons have raised shapes and a beep as well as colour; the
+panel is mounted at a height a seated user can reach; the QR page meets WCAG 2.1 AA, follows
+GIGW 3.0 and IS 17802 practice, works with screen readers and offers large text and voice notes;
+accessible cubicles are flagged and their status published separately, so a wheelchair user is not
+sent to a block whose accessible cubicle is out of order. Signs pair every word with a pictogram
+(Exhibit H). Full WCAG conformance needs manual testing with assistive technologies and
+expert review, which we will commission before scale-up.
+
+
+      Exhibit H | Panel, Block Sign and Staff App (what pilgrims and cleaners see)
+
+      Shuchi Panel (exit)                           Block entrance sign                                     Shuchi Mitra app
+
+              మీ అభిప్రా యం చెప్పండి                                                                           Squad S-7 • 05:16          offline OK
+                                                       మరుగుదొడ్డి                   TOILET
+               How was it? • press one                Block T-14 • Kotilingala, compartment n
+                                                                                                               పని: శుభ్రం చేయాలి
+
+                                                                                                                  T-14 (women) • P2
+                                                            స్త్రీలు                పురుషులు
+                                                                                                                  180 m • 2 min walk
+                                                                                                                  29 min left
+        బాగుంది      పరవాలేదు      బాగాలేదు              WOMEN                         MEN
+         अच्छा            ठीक        खराब
+                                                      woman attendant            accessible cubicle
+                                                                                                               ✓     Floors and pans
+            staff card
+                                                                                                               ✓     Water in every cubicle
+         tap here (NFC)
+                                  status LED           తెరిచి ఉంది                         OPEN                ✓     Bins emptied
+
+                                                                                                               ✓     Latches and lights
+
+                           Scan to report a prob-
+                                                                                    when cleaning:
+                           lem • 7 languages • no      శుభ్రం చేస్తు న్నారుnext open: T-13, 150 m
+                           login                                                                                        Tap card to finish
+
+
+                                                      status strip is a printed flip card or e-paper                   photos: cubicles only
+
+
+
+
+            Block signs in pilgrims’ languages:     మరుగుదొడ్డి        शौचालय       ଶୌଚାଳୟ             கழிப்பறை     ಶೌಚಾಲಯ             Toilet
+
+               Schematic mocks; codes, times and labels are placeholders and the QR pattern is decorative, not scannable.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                  15
+                                                                                PeopleWave | Shuchi Proposal
+
+
+
+
+         SECTION 8
+
+  8      Privacy, Security & Compliance
+
+
+Toilets are the most private public places in the city, so Shuchi’s principle is strict: measure the
+facility, never the person. Sensors count beam breaks, latch changes, gas, levels and light; they
+cannot see, hear or identify anyone, and no camera or microphone is placed inside, at or facing
+any toilet. Pilgrim feedback is anonymous by default.
+Lawful basis (design alignment, not legal advice; RMC’s legal team to confirm). Most of
+Shuchi’s data is not personal data. Where it is, the Digital Personal Data Protection Act 2023
+(Gazette) and the DPDP Rules 2025 (PIB) apply: WhatsApp reports rest on the pilgrim’s
+consent, given by starting the chat after a short notice in their language; staff tap logs and
+vehicle GPS rest on employment-related legitimate uses (s. 7) or consent, as RMC’s legal team
+confirms, and are used only to run and verify the service, never to rank or discipline individuals
+automatically.
+
+ Data item                     Purpose and who can see it                         Kept until (proposed)
+
+ Counts, levels, odour,        Index, dispatch, planning; all roles and the       Kept as open aggregate
+ light (non-personal)          ICCC                                               data
+ Panel presses, QR web         Feedback score, tasks; inspectors                  Kept; fault photos 90
+ reports (anonymous)                                                              days
+ WhatsApp number               Reply with task ID and closure; inspector sees     Number deleted 30
+ (hashed) and chat             the text only                                      days after closure
+ Staff NFC taps,               Proof of service, vendor SLA; supervisors, RMC     Contract audit period,
+ attendant roster                                                                 as RMC directs
+ Vehicle GPS tracks            Route planning and disposal proof; fleet           90 days, then trip
+                               supervisor                                         summaries only
+ Security and access           Audit; RMC IT                                      ≥ 180 days (CERT-In)
+ logs
+
+Security. Role- and sector-aware access with MFA; LoRaWAN AES-128 session keys per device
+with RMC holding the root keys; TLS 1.3 and encryption at rest; device binding, kiosk mode
+and remote wipe on staff devices; an append-only, hash-chained audit log of task decisions
+and status overrides; rate limits and anomaly checks against fake presses; and VAPT by a
+CERT-In-empanelled auditor before the pilot and before scale-up. Logs are kept 180 days,
+clocks synchronise to NIC or NPL servers and incidents are reported to CERT-In within six
+hours, per its 2022 Directions (CERT-In).
+Sector law and standards. Desludging only by machine with protective gear, never manual
+entry, under s. 7 of the Manual Scavengers Act 2013; septage discharged only at facilities
+RMC designates, with geofenced proof; radios within the licence-exempt 865–868 MHz limits;
+accessibility per WCAG 2.1 AA, GIGW 3.0 and IS 17802 practice.
+
+Compliance with concept-note §10
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      16
+                                                                                PeopleWave | Shuchi Proposal
+
+
+
+
+ §10 requirement                 Shuchi position                                       Documented
+                                                                                       before deployment
+
+ Data-protection and             DPDP Act and Rules; CERT-In Directions; AP            Privacy note,
+ cybersecurity compliance        government IT norms as advised by RMC                 security plan,
+                                                                                       VAPT report
+ Collection limited to           Facility measures only; anonymous feedback;           Data inventory,
+ legitimate needs                hashed numbers; published schedule                    retention schedule
+ No facial recognition or        No cameras or microphones in, at or facing toilets;   Signed design
+ intrusive processing            no facial recognition, video analytics or tracking    statement,
+                                 of pilgrims                                           installation audit
+ Open standards,                 OpenAPI 3.1, CloudEvents, OGC SensorThings,           API documentation
+ documented APIs                 GeoJSON, CAP 1.2, OIDC                                and sandbox
+ Data ownership                  RMC owns all data; PeopleWave processes it only       Data processing
+                                 on RMC’s instructions                                 agreement
+ Software and IP rights          PeopleWave retains platform IP, as the challenge      Licence agreement
+                                 terms provide; RMC gets a perpetual, royalty-free
+                                 licence for RMC and AP government use;
+                                 configurations and data are RMC’s
+ Licensing                       OSI-licensed components; licence named per            Software bill of
+                                 component (Section 5)                                 materials
+ Hosting and access              AP State Data Centre or state cloud in RMC’s          Hosting plan,
+                                 tenancy; bastion-only vendor access, logged           access matrix
+                                 break-glass
+ Backups                         Encrypted daily backups, second-site copy, restore    Backup and DR
+                                 drills; recovery point ≤ 15 min, recovery time ≤ 4    runbook
+                                 h (TARGET)
+ Incident response               24x7 on-call through the event; CERT-In reporting     Incident plan,
+                                 within six hours; DPDP breach intimation              contact tree
+ Exit and handover               Open-format export, infrastructure as code,           Exit plan
+                                 source handover or escrow, device keys and
+                                 runbooks to RMC
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       17
+                                                                                     PeopleWave | Shuchi Proposal
+
+
+
+
+         SECTION 9
+
+  9      Integration, Interoperability & Sustainability
+
+
+Every PeopleWave entry speaks the open Pushkara Interop Profile, so RMC can combine
+Shuchi with any team’s solution for the other tracks:
+ ■ Place IDs from the PS-09 gazetteer (Nagara > compartment > ghat > facility), as GeoJSON
+   or OGC API Features; Plus Codes for ad-hoc points. Every Shuchi block is a facility with a
+   Place ID.
+ ■ Events as CloudEvents 1.0 JSON on the message bus or signed webhooks, typed
+   in.gov.ap.rmc.pushkaralu.sanitation.<entity>.<verb>.v1; alerts for the public or
+   other agencies as CAP 1.2.
+ ■ APIs in OpenAPI 3.1 with OAuth2 client credentials through RMC’s Keycloak; ISO 8601
+   times in IST with offset; sensor time series through the OGC SensorThings API.
+ ■ Privacy tier on every event (public, aggregate, operational, personal) and a /health
+   endpoint with heartbeat events for the ICCC.
+
+ Event (. . . sanitation.)           Consumers          Tier          Example fields
+ block.status.v1                     PS-04, 09, 10      public        placeId, status, women, accessible,
+                                                                      openCubicles
+ block.index.v1                      PS-10              aggregate     placeId, csi, band, entries15m, odourBand
+ task.created.v1 / closed.v1         PS-10, 11          operational   taskId, type, priority, slaDue,
+                                                                      minutesToClose
+ tank.alert.v1                       PS-10, 05          operational   placeId, tank, levelPct, etaFullMin, vehicleId
+ safety.reported.v1                  PS-02, 10          operational   placeId, category, receivedAt (no reporter
+                                                                      data)
+ feedback.summary.v1                 PS-04, 10          aggregate     placeId, good, okay, notGood, window
+
+Other tracks. Shuchi receives Place IDs and the path network from PS-09, zone density and
+forecasts from PS-01, road closures and diversions from PS-05, and vendor contracts and asset
+records from PS-11; it sends live status to PS-04 and PS-09, indices, tasks and tank alerts to the
+ICCC (PS-10), safety reports to PS-02, vendor SLA evidence to PS-11, and sanitary-bin requests
+to PS-07. Every interface is optional; Shuchi runs alone if another system is late.
+SOPs and operations. Eight bilingual SOP cards drafted with RMC’s public-health wing (shift,
+clean, water, desludging, lighting, closure, safety, offline). During the event a 24x7 PeopleWave
+cell sits at the ICCC with field engineers per Nagara cluster; changes are frozen except security
+fixes.
+After the event. Nodes move to RMC’s permanent public and community toilets, giving year-
+round vendor SLA data and a festival mode for Maha Shivaratri and Karthika masam. Exit: RMC
+holds tenancy, keys and admin accounts from day one, and at handover gets source code (or
+escrow), OpenTofu and Ansible scripts, runbooks, an open-format export and certified deletion
+of vendor copies.
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                              18
+                                                                                PeopleWave | Shuchi Proposal
+
+
+
+
+         SECTION 10
+
+ 10      Implementation Plan & Timeline
+
+
+The plan follows the concept note’s calendar and front-loads radio surveys, soak tests, SOPs
+and drills; most software is configuration of mature open-source components.
+
+ Date or period           Milestone                     PeopleWave deliverable
+
+ 15 Oct 2026              Launch of the challenge       PS-06 selected; questions prepared
+ 26 Oct 2026              Clarification session         Questions on block counts, vendors, tank types,
+                                                        filling and disposal points, ICCC interface
+ 7 Nov 2026               Last date for submission      This proposal and supporting material
+ 10 Nov 2026              Pre-screening and             Documents and clarifications on request
+                          validation
+ 12 Nov 2026              Demo and pitch day            Working prototype of the core loop (below)
+ 15 Nov 2026              Results                       –
+ Nov 2026 – Jan           Develop and integrate         Node and panel bench build, soak tests (Nov);
+ 2027                                                   index, board, app (Dec); fleet routing,
+                                                        PS-04/09/10 interfaces, SOPs, VAPT (Jan)
+ Feb 2027                 Readiness                     Radio survey at Kotilingala, installation on 12
+                                                        blocks, training, two dry runs
+ Maha Shivaratri, 6       Shadow pilot near             12 blocks, 2 gateways, a sanitation desk; tasks in
+ Mar 2027                 Kotilingala (subject to       parallel with existing practice; daily KPIs
+                          RMC)
+ Mar – Jun 2027           Evaluate, refine, phase       Pilot report; validation on about 60 permanent
+                          deployment                    blocks in the city; procurement and installation
+                                                        for about 500 blocks; load test; VAPT re-test; three
+                                                        joint drills
+ 26 Jun – 7 Jul 2027      Twelve-day operation from     24x7 operations cell, field engineers, daily KPI
+                          the ICCC                      and vendor SLA reports
+ Jul – Aug 2027           De-rig and handover           Nodes moved to permanent toilets; post-event
+                                                        report; handover to RMC IT
+
+
+Pitch-day demonstration plan
+On 12 November we will run the loop of Exhibit C at a mock toilet entrance with real hardware
+and synthetic data: (1) walk through the beam counter and close a latch; (2) lower a test tank
+and see a P1 task; (3) press “not good” and file a Telugu QR report; (4) assign a squad and
+tanker; (5) tap in and out by NFC and see the CSI recover; (6) show block.status on a mock
+PS-04 screen and task.closed on the ICCC; (7) cut the backhaul and keep working. We will
+say plainly what is prototype and what is production-ready, and leave API documentation and
+a sandbox.
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      19
+                                                                               PeopleWave | Shuchi Proposal
+
+
+
+
+         SECTION 11
+
+ 11      Pilot Plan & Success Metrics
+
+
+Scope, stated honestly. PS-06 is not one of the five problem statements the concept note
+schedules for the live pilot at the Kotilingala model compartment around Maha Shivaratri,
+Saturday 6 March 2027 (ABP Live). We therefore propose a limited shadow pilot, subject to
+RMC approval: 12 toilet blocks at and near Kotilingala (8 full kits, 4 panel-only), two gateways,
+a sanitation desk with the board, 8 staff handsets and trackers on 6 tankers or suction trucks.
+Shuchi raises tasks in parallel with RMC’s existing practice; the inspector decides which to act
+on, so the pilot adds evidence without adding risk. A phased validation on about 60 permanent
+city blocks follows from March to June.
+Drills and baseline. Two February dry runs (one at night, one with the backhaul cut); the first
+week of the pilot runs in observe-only mode to measure today’s complaint-to-clean time and
+water outages as the baseline. All figures below are TARGETs; RMC finalises acceptance criteria
+before the pilot.
+
+ Measure                               Pilot target     How measured
+
+ Median complaint-to-clean               ≤ 30 min       First press or QR report to NFC tap-out, from
+                                                        task timestamps
+ Block uptime                             ≥ 95%         Share of scheduled minutes open with water,
+                                                        from status and level data
+ Holding-tank overflow                       0          Level data above 100% plus inspector reports
+ events
+ Water-out minutes per                     ≤ 10         Level below 10%, from node data
+ block per day
+ Feedback                           ≥ 80% “good”; ≥     Panel presses and QR ratings
+                                         4 of 5
+ Cleans with proof of service             ≥ 98%         Tasks closed with tap-in and tap-out
+ Lighting faults at women’s          fixed ≤ 30 min     Light-sensor fault to restore
+ blocks
+ Status published to PS-04                ≤ 60 s        Event timestamps
+ Node data availability                   ≥ 95%         Nodes reporting within any 15-min window
+ Inspector agreement with                 ≥ 85%         Spot checks against Watch and Act bands
+ tasks
+
+
+   Go/no-go for scale-up. No camera or intrusive sensor anywhere; no open critical or high security
+   finding; count and level accuracy within the bench targets; the KPIs met or a remediation plan
+   accepted by RMC; and feedback from inspectors, attendants and vendors showing that the SOPs
+   work in practice.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                   20
+                                                                           PeopleWave | Shuchi Proposal
+
+
+
+
+         SECTION 12
+
+ 12      Indicative Cost & Commercial Model
+
+
+All figures are indicative; to be refined with the department; exclude GST, and exclude
+toilet units, civil and electrical works, water, tanker and suction-truck hire, and the wages of
+RMC, contractor and vendor staff. Hardware is sourced from established OEMs and system
+integrators to PeopleWave’s specification, with named partners confirmed before the pilot;
+unit prices are planning assumptions to be replaced by quotations. The block count (500) is a
+planning assumption.
+
+ Line item (| lakh)                                                         Pilot        Pushkaralu
+                                                                    (Kotilingala)      (incremental)
+
+ Block kits: pilot 8 full and 4 panel-only; scale-up 292 full and           2.34                89.16
+ 196 panel-only
+ LoRaWAN gateways with 4G and fibre backhaul: pilot 2;                      1.20                13.20
+ scale-up 22
+ Staff devices: pilot 8 handsets, 2 tablets, 6 vehicle trackers;            1.79                22.61
+ scale-up 112, 18 and 74
+ Spares pool: 15 nodes, 10 panels, 2 gateways                                  –                 4.50
+ Site survey, radio planning, installation and calibration                  1.20                10.00
+ Platform configuration, localisation and integration (ICCC                 6.00                14.00
+ sandbox; then PS-04/09/10, fleet, load tests)
+ Security testing by an empanelled auditor (pass-through)                   1.50                 3.00
+ State-cloud hosting: 3 months for the pilot; production, DR                0.90                 2.40
+ and staging for 4 months
+ Connectivity and messaging: SIMs, WhatsApp and SMS                         0.40                 3.00
+ (usage, pass-through)
+ Training and drills                                                        1.00                 5.00
+ On-site set-up, operations cell and 24x7 support                           2.00                12.00
+ De-rig, refurbishment and re-installation on permanent                        –                 2.50
+ toilets
+ Subtotal                                                                  18.33               181.37
+ Contingency (10%)                                                          1.83                18.14
+ Total                                                                     20.16               199.51
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                               21
+                                                                            PeopleWave | Shuchi Proposal
+
+
+
+
+ Kit                        Contents                                                         Unit cost
+
+ Full block kit             Shuchi Node (beam counters, latch contacts, NH3 and H2 S           |25,500
+                            cells, two level sensors, light and mains inputs, LoRaWAN,
+                            IP65 enclosure, battery) |18,000; Shuchi Panel (3 buttons,
+                            NFC, LED, LoRaWAN) |6,000; signage, QR and NFC cards
+                            |1,500
+ Panel-only kit             Panel, signage, QR and NFC cards, for lower-use blocks;             |7,500
+                            occupancy reported by the attendant
+
+Other planning prices: gateway with backhaul, mount and surge protection |60,000; rugged
+handset |14,000; tablet |20,000; vehicle GPS tracker with installation |4,500. Pilot and scale-up
+together give 300 full kits, 200 panel-only kits, 24 gateways, 120 handsets, 20 tablets and 80
+trackers.
+Unit economics. At 8–10 crore footfall the Pushkaralu figure is about 20–25 paise per pilgrim,
+or about |3,325 per block per event day; pilot and Pushkaralu together come to |219.67 lakh
+(|2.20 crore). The main scale lever is the mix of kits: every 50 blocks moved from full to
+panel-only kits saves |9.00 lakh before contingency.
+Capex-light option. Renting the 112 handsets, 18 tablets and 74 trackers for two months
+(planning rates |2,500, |3,000 and |600 a month) replaces |22.61 lakh of purchases with |7.57
+lakh of rental, saving |15.04 lakh; leasing 150 nodes for the temporary units at 40% of their
+price saves a further |16.20 lakh. Together that is |31.24 lakh, or |34.36 lakh with contingency:
+a Pushkaralu total of |165.15 lakh (|1.65 crore). RMC still keeps 150 full nodes and all panels
+for its permanent toilets.
+After the event. The permanent service costs about |12.30 lakh a year: hosting |3.00 lakh,
+maintenance and support including festival deployments |5.00 lakh, gas cells, batteries and
+recalibration |2.50 lakh, SIMs |0.60 lakh, messaging |0.40 lakh and refresher training |0.80
+lakh.
+Commercial model. A fixed price for the pilot, with suggested milestones of 40% on installation
+and training sign-off, 40% on pilot completion and 20% on acceptance of the pilot report; for scale-
+up, the same 40/40/20 pattern on installation, operation and post-event report, with hosting,
+messaging and security testing passed through at actuals; afterwards, a cancellable annual
+maintenance arrangement. Funding can combine RTIH pilot support, RMC and departmental
+budgets, sanitation schemes and CSR sponsorship of panels, as §9 of the concept note envisages.
+
+                          Status quo                             With Shuchi
+
+ Knowing a block’s        Complaints and rounds                  Live counts, odour, water, tank and
+ state                                                           light per block
+ Dispatch                 Phone calls; fixed tanker and          One queue, SLA timers, level-based
+                          desludging timetables                  routes
+ Vendor                   Paper attendance sheets                NFC-verified cleans and SLA reports
+ accountability
+ Pilgrims                 Guess which block is open              Live status through PS-04, the map
+                                                                 and QR pages
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                  22
+                                                                                 PeopleWave | Shuchi Proposal
+
+
+
+
+         SECTION 13
+
+ 13      Risks & Mitigations
+
+
+
+ Risk                                  Rating      Mitigation
+
+ Public concern that toilets            High       No cameras or microphones by design; signs at every
+ are being watched                                 block explain what is measured; installation audit and
+                                                   signed design statement; sensors visibly outside
+                                                   cubicles
+ Holding tanks overflow at              High       Level-based alerts with predicted time-to-full; P1
+ peak                                              override at 90%; route re-planning every 15 minutes;
+                                                   inspector closes the block at 95%; truck availability
+                                                   agreed with RMC beforehand
+ Sensors fail in heat,                 Medium      Soak tests before the pilot; sealed enclosures; silence
+ humidity or ammonia                               alarms within 15 minutes; spares at every desk; the
+                                                   panel and QR keep working alone
+ Gas sensors drift, giving             Medium      Per-block baselines reset after each clean; odour is only
+ false tasks                                       25% of the index; weekly bump tests; inspectors mark
+                                                   false tasks, which retune the thresholds
+ Vandalism or fake presses             Medium      Out-of-reach mounting, tamper alerts, one vote per 20 s,
+                                                   burst detection; tasks need inspector confirmation
+ Attendants or vendors do              Medium      SLA reports tied to payment by RMC; 20-minute
+ not use the cards                                 training; cards on lanyards; supervisor dashboards
+                                                   show untapped blocks
+ Radio coverage gaps near              Medium      Radio survey before installation; overlapping gateways;
+ structures                                        extra gateways in the spares pool
+ Mobile data congestion at               Low       LoRaWAN is independent of mobile data; edges run
+ peak                                              their sectors; staff apps work offline
+ ICCC (PS-10) or PS-04 not               Low       Published API and sandbox from January 2027;
+ ready in time                                     Shuchi’s own board and QR status pages work alone
+ Hardware delivery delays                Low       Standard parts from several OEMs ordered in January
+                                                   and April; rental and panel-only fallback
+
+
+   Residual risk. Sensors show the state of a block, not the experience of every user; some problems
+   will reach Shuchi only through feedback, and some users will never press a button. The pilot will
+   compare panel feedback with short exit surveys at sample blocks to estimate unreported problems.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                        23
+                                                                                   PeopleWave | Shuchi Proposal
+
+
+
+
+          SECTION 14
+
+ 14       Alignment to Evaluation Criteria
+
+
+The concept note lists the Stage 1, 2 and 3 criteria without published marks. The table maps
+every criterion to where this proposal addresses it.
+
+  Stage      Criterion                        How Shuchi addresses it                                Section
+
+      1      Eligibility and valid entity     Startup (newly incorporated LLP) and MSME,                2
+                                              Udyam UDYAM-TN-02-0433641, LLPIN
+                                              ADB-4518; DPIIT recognition to be furnished
+                                              before any work order, if required
+      1      Completeness of the              Solution, architecture, privacy, plan, pilot, cost,     2–13
+             application                      risks and entity details in one document
+      1      Relevance to the selected        Single entry for PS-06; other tracks appear only        1, 3
+             problem statement                as vendor-neutral integration points
+      1      Originality, clarity and         Toilet availability, cleanliness, service status and      4
+             alignment with objectives        maintenance needs measured per block, with
+                                              dispatch of teams and vehicles, as PS-06 asks
+      2      Innovation and originality       Camera-free sensing, published CSI with                 4, 6
+                                              overrides, pre-emptive cleaning from forecasts,
+                                              NFC proof of service, level-based desludging
+      2      Technical feasibility            Open-source stack, LoRaWAN in the                         5
+                                              licence-exempt band, Nagara edges, sovereign
+                                              hosting, load test at 1,000 blocks
+      2      Problem-solution                 Every gap in Exhibit A mapped to a capability           3, 4
+             alignment
+      2      Scalability and                  Same kit from 12 to about 500 blocks; Pushkara          5, 9
+             interoperability                 Interop Profile, CloudEvents, SensorThings,
+                                              CAP
+      2      Expected impact                  Complaint-to-clean, block uptime, zero                   11
+                                              overflows, water-out minutes, feedback
+      2      Implementation readiness         Pitch-day prototype on real hardware,                   1, 10
+                                              configuration of mature OSS, StartupOS (built
+                                              and deployed, not yet formally approved)
+      2      Cost-effectiveness and           |20.2 lakh pilot, |2.00 crore Pushkaralu (|1.65          12
+             sustainability                   crore capex-light), 20–25 paise per pilgrim,
+                                              |12.3 lakh a year afterwards
+      2      Field reliability; ease of       Degradation table, soak tests, sealed nodes,            5, 7
+             maintenance                      spares, battery reporting; festival mode
+      3      Clarity of solution and          Exhibits A to C: the problem, the board, a              3, 4
+             understanding of the             minute-by-minute morning peak
+             problem
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                          24
+                                                                                PeopleWave | Shuchi Proposal
+
+
+
+
+  Stage      Criterion                        How Shuchi addresses it                            Section
+
+     3       Demonstrated                     Seven-step live demonstration; prototype and          10
+             functionality and maturity       production parts stated plainly
+     3       Feasibility in high-footfall     Planning load of 4,000–7,500 tasks a day;             3, 7
+             conditions                       deployment pattern per compartment; offline
+                                              operation
+     3       Benefits, measurable             KPI table with measurement method; go/no-go          11, 7
+             outcomes, relevance to           criteria; roles for RMC public health, vendors
+             departments                      and the ICCC
+     3       Integration, scalability,        PS-01/02/04/05/07/09/10/11 interfaces; official      9, 10
+             reliability and timeline         calendar
+     3       Data protection, privacy,        No cameras; DPDP Act and Rules, CERT-In               7, 8
+             cybersecurity, accessibility,    Directions, Manual Scavengers Act, §10 table,
+             legal compliance                 accessibility-aligned design
+     3       Cost-effectiveness,              BOQ, unit economics, post-event opex,                 12
+             maintenance and                  status-quo comparison
+             sustainability
+     3       Capability to implement,         AP-local team in Rajamahendravaram;                   1, 9
+             demonstrate, support and         StartupOS; 24x7 support through the twelve
+             maintain                         days; continuity afterwards
+     3       Roadmap to the Maha              Shadow pilot near the Kotilingala model              10, 11
+             Shivaratri pilot                 compartment from 6 March 2027, subject to
+                                              RMC approval, then phased validation
+
+
+
+
+                                                                                   Bhargav Nanekalva
+                                                           Founder & CEO, PeopleWave Solutions LLP
+                D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East Godavari, Andhra Pradesh – 533124
+                                                    bhargav@peoplewave.org • +91-9113536167 • peoplewave.org
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       25
+                                                                                     PeopleWave | Shuchi Proposal
+
+
+
+
+         ANNEX
+
+  §
+         Sources
+
+
+ [1] East Godavari District, Godavari Pushkaralu 2027.
+     https://eastgodavari.ap.gov.in/godavari-pushkaralu-2027/
+ [2] The Hindu, AI to help manage crowd during 2027 Pushkaralu, Aug 2026. thehindu.com/. . . /article71388987
+ [3] Times of India, Infrastructure push across six districts, Jun 2026. timesofindia.indiatimes.com/. . . /131470438
+ [4] The Hindu, 3,000 water kiosks and 32,000 taps planned for Pushkarams, 23 Oct 2026.
+     thehindu.com/. . . /article71614957
+ [5] PIB, Maha Kumbh 2025 backgrounder, Feb 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/feb/doc2025226509201.pdf
+ [6] Prohibition of Employment as Manual Scavengers and their Rehabilitation Act 2013 (text via PRS).
+     https://prsindia.org/files/bills_acts/acts_parliament/2000/manual-scavengers-act.pdf
+ [7] PIB, Waste pickers under the NAMASTE scheme, Lok Sabha USQ 1395.
+     https://pib.gov.in/PressReleasePage.aspx?PRID=2149716
+ [8] WPC, Ministry of Communications, G.S.R. 853(E), 10 Dec 2021: 865–868 MHz short-range devices, exemption
+     from licence. thc.nic.in/. . . /Exemption from Licence Rules,2021.pdf
+ [9] ABP Live, Maha Shivratri 2027 date. news.abplive.com/. . . /1827282
+[10] Gazette of India, Digital Personal Data Protection Act 2023.
+     https://egazette.gov.in/WriteReadData/2023/247847.pdf
+[11] PIB, Digital Personal Data Protection Rules 2025, Nov 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
+[12] CERT-In, Directions under section 70B(6), 28 Apr 2022.
+     https://cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             26
+

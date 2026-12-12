@@ -1,0 +1,1531 @@
+                                                              TECHNICAL PROPOSAL
+
+
+
+                     Samanvaya
+           Open, Interoperable Command-and-Control
+                                        Dashboard
+
+                                                                                  Prepared for
+                                     Rajamahendravaram Municipal Corporation (RMC)
+                                                        Ratan Tata Innovation Hub (RTIH)
+                                                          Government of Andhra Pradesh
+Godavari Pushkaralu 2027 Innovation Challenge • PS-10 Integrated Command-and-Control Dashboard
+
+
+
+
+                                              Submitted by: PeopleWave Solutions LLP
+                                        D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram,
+                                                     East Godavari, Andhra Pradesh – 533124
+             Bhargav Nanekalva, Founder & CEO • bhargav@peoplewave.org • +91-9113536167
+                                                Website: peoplewave.org • Date: October 2026
+                                                                                       PeopleWave | Samanvaya Proposal
+
+
+
+
+              SECTION 0
+
+    0         Contents
+
+1       Why PeopleWave                                                                                                     2
+
+2       Executive Summary                                                                                                  3
+
+3       Problem Statement                                                                                                  4
+
+4       Solution Overview                                                                                                  6
+        4.1    Connect: an integration hub for any team’s solution. . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.2    See: the common operating picture . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.3    Fuse: fewer, better alerts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.4    Act: SOP playbooks with owners and clocks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.5    Decide and report: what-if checks and situation reports . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.6    Nagara mini-ICCCs and continuity. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5       Technical Architecture                                                                                             9
+        5.1    Sovereign deployment and graceful degradation . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+6       Alert Fusion, Priority Scoring & Playbook Engine                                                                 11
+
+7       Field Operations, Users & Accessibility                                                                          14
+
+8       Privacy, Security & Compliance                                                                                   16
+        8.1    Compliance with concept-note §10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+9       Integration, Interoperability & Sustainability                                                                   18
+
+10 Implementation Plan & Timeline                                                                                        20
+        10.1 Pitch-day demonstration plan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+11 Pilot Plan & Success Metrics                                                                                          21
+
+12 Indicative Cost & Commercial Model                                                                                    22
+
+13 Risks & Mitigations                                                                                                   24
+
+14 Alignment to Evaluation Criteria                                                                                      25
+
+        Sources                                                                                                          27
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                      1
+                                                                          PeopleWave | Samanvaya Proposal
+
+
+
+
+         SECTION 1
+
+  1      Why PeopleWave
+
+
+PeopleWave Solutions LLP is a newly incorporated start-up and registered MSME headquar-
+tered in Bommuru, Rajamahendravaram, the city that hosts Godavari Pushkaralu 2027. This
+is our single entry for PS-10, Samanvaya. PeopleWave submits one self-contained entry per
+problem statement, as §13(d) of the concept note allows; each can be awarded and deployed on
+its own, and all of them follow the open Pushkara Interop Profile, so they work equally with
+other teams’ winning solutions; Samanvaya integrates whichever solutions RMC selects. Our
+edge is not scale; it is fit, proximity and a record of building government-grade software here.
+Proven in the Andhra Pradesh government ecosystem. The PeopleWave team won the Design
+Spark Challenge 2026, the 48-hour design-led innovation programme run by the Ratan Tata
+Innovation Hub (RTIH) with APIS and the School of Design Thinking for the State of Andhra
+Pradesh, with LW-Connect, a privacy-first learning, mentorship and ecosystem platform. We
+then built that concept into StartupOS (startuposv2.peoplewave.org), a production-grade, role-
+aware innovation and learning-management platform for RTIH spanning founders, mentors,
+hub administrators, regional spoke coordinators and a state (CM Office) oversight view across
+an Amaravati hub and district spokes. StartupOS is built to production grade and deployed;
+final government sign-off is pending amid governance transitions, so we describe it honestly
+as built and deployed, not yet formally approved. It already exercises the engineering Samanvaya
+needs:
+
+ Demonstrated in StartupOS            What it becomes in Samanvaya
+
+ Role- and jurisdiction-aware         Role views for the Collector, Commissioner and each department
+ access control                       desk
+ Hub-and-spoke                        ICCC hub and 10 Nagara mini-ICCCs that keep working when the
+ multi-tenancy                        link drops
+ State (CM Office) oversight          One-screen summary for senior officers; two-hourly situation report
+ view
+ AI copilot woven into real           Ranked alerts with reasons and drafted reports an officer approves
+ workflows
+
+The home advantage. Based in Rajamahendravaram, we can map today’s SOPs with RMC and
+the police, install the Nagara mini-ICCCs, train operators in Telugu and run a 24x7 ICCC cell for
+all twelve days without travel overheads, and stay on afterwards. Capacity: a shared platform
+team builds the common core once (identity, events, maps, notifications) and each track has its
+own lead; Rajamahendravaram-based hiring and partner integrators scale field work.
+
+   Stance. Vendor-neutral, sovereign hosting, aggregates by default, a human decision behind every alert
+   dispatched, announcement or closure, no facial recognition. No claims of revenue or team size; every
+   figure here is a target.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       2
+                                                                             PeopleWave | Samanvaya Proposal
+
+
+
+
+             SECTION 2
+
+  2          Executive Summary
+
+
+Samanvaya (సమన్వయ, Telugu for “coordination”) is an open, vendor-neutral command-and-
+control platform for the Pushkaralu ICCC: one picture, one inbox and one clock for every
+agency.
+ ■ Connect. Any team’s solution joins through the open Pushkara Interop Profile.
+ ■ See. One map, compartment status, ranked alert inbox and system-health board.
+
+ ■ Fuse. Duplicates merged, alerts correlated, an explainable priority score.
+
+ ■ Act. SOP playbooks with department tasks, timers and a full audit trail.
+
+ ■ Report. What-if checks before closures; two-hourly situation reports.
+
+Sovereign hosting, with a mini-ICCC per Nagara that works alone. Pilot: readiness pilot at
+Maha Shivaratri (6 March 2027) on feeds from the five live-pilot tracks at Kotilingala; scale-up:
+68 compartments, 20 junctions, 10 Nagaras, 26 June to 7 July 2027. Cost: |28.7 lakh pilot, |1.32
+crore Pushkaralu, 13–17 paise per pilgrim (Section 12).
+
+
+
+          ≤ 60 s                     100%                      ≤ 10 s                      99.9%
+                                   critical alerts with
+     median acknowledgement                                 source event to ICCC        core availability over
+                                    a playbook and
+     of critical alerts TARGET                              screen (p95) TARGET         twelve days TARGET
+                                    owner TARGET
+
+
+
+
+ Entity Details                      Information
+
+ Entity                              PeopleWave Solutions LLP
+ Entity type (application)           Startup (newly incorporated LLP) + MSME
+ MSME / Udyam Reg. No.               UDYAM-TN-02-0433641 (Micro enterprise, Services)
+ Date of incorporation               20 August 2026 (LLPIN ADB-4518)
+ Primary contact                     Bhargav Nanekalva, Founder & CEO
+ Email / Mobile                      bhargav@peoplewave.org • +91-9113536167
+ Website                             https://peoplewave.org
+ Operating address                   D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East
+                                     Godavari, Andhra Pradesh – 533124
+ Problem statement                   PS-10, Godavari Pushkaralu 2027 Innovation Challenge (single entry
+                                     for this track)
+ DPIIT recognition                   To be furnished before any work order, if required
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                            3
+                                                                            PeopleWave | Samanvaya Proposal
+
+
+
+
+         SECTION 3
+
+  3      Problem Statement
+
+
+The scale. Godavari Pushkaralu returns to Rajamahendravaram from 26 June to 7 July 2027
+(district administration). The State expects 8–10 crore pilgrims and has planned 4,932 works
+worth about |4,026 crore, with AI for crowd management (The Hindu; TOI). Plans describe a
+Maha Kumbh-scale event with 373 ghats, 139 of them new, and tent cities (TOI), later 525 ghats
+across six districts on the river’s 212 km in the State (TOI). The concept note plans a twelve-day
+operation from the ICCC across 68 compartments, 20 junctions and 10 Nagaras (§11), and asks
+every track to use open standards and documented APIs so that it can work with “the RMC
+command-and-control environment” (§10). PS-10 is that environment.
+Many good systems do not make one picture. Each track will bring its own screens: crowd
+density, SOS dispatch, lost-person desks, parking and shuttles, toilets, waste, water quality,
+GIS, works and assets, pilgrim information. Police, 108 ambulance, fire, the health department,
+APSRTC and the railways each run their own control rooms. Maha Kumbh 2025, with more
+than 50,000 security personnel and some 2,750 AI-based CCTV cameras, relied on an Incident
+Response System for “a coordinated command structure” (PIB). Pushkaralu needs the same
+coordination, delivered as software that any department can join and that does not lock RMC
+into one vendor.
+Why coordination matters for safety. On 14 July 2015, the opening day of the last Maha
+Pushkaralu, a stampede at Pushkar Ghat in Rajahmundry killed 27 pilgrims and injured 31
+(MHA, Rajya Sabha; The Hindu); most victims were elderly women (NDTV). We do not claim
+that a dashboard would have prevented it. The rationale is narrower: when crowd, police,
+health and transport teams see the same picture and the same clock, the minutes between
+an early warning and a coordinated response should shrink, an effect the pilot and drills can
+measure but we do not assume.
+From gaps to design. Exhibit A shows a typical multi-agency control room during a surge.
+Each of its seven gaps maps to a Samanvaya capability:
+
+ Gap today                                  What Samanvaya does (section)
+
+ 1. One screen and one login per            One picture over open adapters (4.1, 4.2)
+ system
+ 2. One surge reported many times           De-duplication and correlation (4.3, 6)
+ 3. Different names for the same            Pushkara Place IDs on every event (4.2, 9)
+ place
+ 4. Alerts by phone; nobody knows           Owners, acknowledgement and escalation timers (4.4)
+ who acted
+ 5. SOPs in a binder                        Executable playbooks with tasks per department (4.4)
+ 6. A silent feed looks like calm           Heartbeats; stale data greyed and flagged (4.2, 5.1)
+ 7. Situation reports hours old             Drafted from live data every two hours (4.5)
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                    4
+                                                                                                                         PeopleWave | Samanvaya Proposal
+
+
+
+
+   Planning load (assumption, not a forecast). Twelve tracks and about six external feeds, with
+   crowd zones reporting every 30 seconds, gives a planning peak of about 1 lakh events an hour,
+   2,000 raw alerts a day and 50 concurrent incidents. We size Samanvaya for five times that peak
+   and size operator desks with RMC and the police from drill and pilot data.
+
+
+
+         Exhibit A | The Problem Today (a control room during a surge, seven gaps)
+
+                                                                                                                    What reaches the desks
+         Crowd vendor A                  CCTV VMS                            Parking app
+
+                                                                                                                     Coordination chat group
+                                                                                                                     10:02 Police: heavy crowd at ghat 4
+
+                                                                                                                     10:03 RMC: lower steps full? anyone?
+         Toilets portal                  Bus GPS                             Weather site
+                                                                                                                2    10:05 Vendor: Zone C-12 density high
+                                                  last update
+                                                  41 min ago                                                         10:06 Volunteer: [photo] too crowded here
+
+
+
+     1    Six systems, six screens, six logins;         6       Bus GPS silent for 41 minutes: is it calm, or
+          none talks to another                                 is the feed down?
+
+                                                                                                                     Phone log
+
+                                                                                                                      10:08 Health: medical case, where exactly?
+                                                                                                 SOP
+
+
+
+
+                                                                                                                      10:15 who is sending the PA message?
+
+                                                                                                                      10:21 parking says lot P3 is full
+
+
+
+
+     3    “Ghat 4”, “lower steps”, “Zone C-12”: three       5     SOPs in a binder: no owners, no timers,
+          names, one place                                        no escalation                                      Situation report, 14:00
+
+                                                                                                                                    Typed from calls; figures “as of
+                                                                                                                7                   11:30”; two hours late for decisions
+     4    Alerts by phone, radio and chat: nobody can say who acknowledged, who acted, or when
+
+
+
+
+                      Schematic of today’s typical multi-agency workflow; synthetic scene, no real persons, systems or data.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                                      5
+                                                                                                                                  PeopleWave | Samanvaya Proposal
+
+
+
+
+             SECTION 4
+
+  4          Solution Overview
+
+
+Samanvaya is one picture, one inbox and one clock for every agency. A crowd forecast from
+one team’s system, an SOS from another’s and a “lot full” message from the parking attendants
+arrive in different formats; Samanvaya pins them to the same Pushkara Place ID, recognises
+that they describe one developing situation, ranks it against everything else on the river, opens
+the agreed SOP playbook and keeps timing each department’s task until the situation is closed.
+Exhibit B shows the duty officer’s screen; Exhibit C follows one synthetic surge minute by
+minute.
+
+   Three design rules. Samanvaya informs and coordinates; it never closes a ghat, dispatches a unit
+   or makes an announcement on its own: an accountable officer approves every such action. It shows
+   aggregates by default: personal data stays in the track that owns it. It is vendor-neutral: any team’s
+   system can join through the open profile, and RMC can replace any part, including Samanvaya itself,
+   without losing its data or playbooks.
+
+
+
+
+      Exhibit B | The Samanvaya Operating Picture (target state; 06:15 in Exhibit C)
+
+
+        Samanvaya                       సమన్వయ                                                        ICCC • Duty officer (RMC) • Day 4 • 06:15                        TE | EN
+
+
+
+        Crowd              SOS        Parking      Toilets          Waste        Water         Works            Alert inbox          హెచ్చరికలు              ranked • 31 open
+
+                                                                                                                 P1 • 15        C-13 crowd surge + medical SOS
+          Nagara 4                                           proposed diversion                 Nagara 5
+                                                                                                                PS-01 forecast Red in 8 min • PS-02 SOS in C-13
+                             P3 FULL                                                          P5 41%            3 sources merged • playbook PB-07 open
+                                                 J4                                                             ack due 00:41                                            Ack
+                 H2
+                hold
+                                                                                                                 P2 • 10        P3 full, inflow rising
+                                                                    toilet blocks (PS-06)
+                                                                                                                PS-05 • 2 shuttles due in 6 min
+                                                                                                                owner: Transport • acknowledged 05:51
+                                                                                   ghat road
+                                                                                                                 P3 • 7         C-12 toilet block T-4 index low
+               C-11          C-12               C-13            C-14             C-15            C-16           PS-06 • cleaning task due 06:30
+                                          కోటిలింగాల
+                                                                                                                 P4 • 4         6 low alerts in the 06:30 digest
+                             3.1/m2       4.3/m2       SOS
+                                                               2.6/m2
+
+
+
+                                                                                                                PB-07 Compartment approaching Red
+                                                                                            River Godavari
+                                                                                                                  Police           Hold inflow at H2                 in progress
+
+      System health • heartbeats                                                                                  RMC PA           Advisory in TE, HI, OD            after what-if
+
+                                                                                                                  PS-04            Publish “use C-15”              after approval
+       PS-01      PS-02      PS-03      PS-04      PS-05      PS-06      PS-07     108         Fire     IMD
+        2s            1s         3s      2s        38 s        4s         2s        5s          6s      stale     Transport        Divert P3 to P5                    due 06:21
+
+                                                                                                                  Health           Team to C-13 SOS                     en route
+      PS-05 lagging 38 s: parking data marked “delayed” • IMD feed stale 25 min: weather
+      card greyed, last value shown with its time
+                                                                                                                 Approve advisory               What-if            Escalate
+      Layers: PS-09 Place IDs • offline tiles cached • aggregates only
+
+
+
+
+                 Target future-state mock; synthetic placeholders only. Map is schematic; density values and IDs are illustrative.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                                                6
+                                                                  PeopleWave | Samanvaya Proposal
+
+
+
+
+Connect: an integration hub for any team’s solution
+Every selected system joins through the Pushkara Interop Profile (Section 9): CloudEvents
+1.0 envelopes over a message bus or signed webhooks, CAP 1.2 for alerts, OpenAPI 3.1 for
+queries and Place IDs from PS-09. Systems that do not yet speak the profile are connected by
+configuration, not code: a mapping file per source that turns its REST, CSV, MQTT or CAP
+output into profile events, tested against a public conformance kit that any team can run before
+the pilot. External feeds (police, 108 ambulance, fire, IMD weather, river level, APSRTC and
+railway schedules) join through routes each department approves. Desks with no system get
+a two-field status form on a phone, so no agency is left off the picture. (Serves Scalability &
+Interoperability; Implementation Readiness.)
+
+See: the common operating picture
+A MapLibre map built on the PS-09 layers shows compartments coloured by crowd level, open
+incidents, parking, toilets, water advisories and works, each with its source and age. Beside
+it: an alert inbox ranked by priority and time-to-breach, compartment status cards and a
+system-health board fed by heartbeats from every connected service, so a silent feed is flagged
+as stale rather than read as calm. Role views give the Collector and Commissioner a one-screen
+summary, and police, health, fire, transport and sanitation desks their own queues; video-wall
+layouts are saved per phase of the day (pre-dawn bathing, peak, evening Harathi, night).
+(Serves Problem-Solution Alignment; Expected Impact.)
+
+Fuse: fewer, better alerts
+Raw events are normalised, de-duplicated and correlated across tracks: a crowd forecast, an
+SOS and a volunteer’s report at the same compartment become one incident with three sources,
+not three phone calls. Each incident carries an explainable priority score (severity, urgency,
+certainty, people exposed, vulnerability, time to breach) and the top reasons in plain words, so
+operators can see why it is ranked where it is (Section 6). (Serves Innovation & Originality.)
+
+Act: SOP playbooks with owners and clocks
+Each alert type opens a playbook, the department’s own SOP written as a BPMN workflow in
+Flowable: tasks for each agency, who approves what, acknowledgement and escalation timers,
+and the CAP advisory templates in Telugu, Hindi, Odia and other languages that an officer
+can approve with one click. Tasks reach officers on the console, on a tablet or phone app and,
+as fallback, by SMS or a radio call script; every step lands in an append-only audit trail, and
+each incident has its own inter-agency chat. Playbooks are drafted with RMC, the police and
+departments, and changed only through an approval step. (Serves Problem-Solution Alignment;
+Technical Feasibility.)
+
+Decide and report: what-if checks and situation reports
+Before closing a ghat or holding a crowd, the officer can ask “what if”: Samanvaya estimates
+where the displaced flow would go, using PS-09 walking routes, current PS-01 densities and the
+capacity of alternative ghats, and flags any alternative that would cross Amber or Red within 30
+minutes. It is a coarse, explainable estimate for discussion, checked against observed outcomes
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                          7
+                                                                                                   PeopleWave | Samanvaya Proposal
+
+
+
+
+in drills, never an instruction. Every two hours it drafts a situation report (పరిస్థితి నివేదిక ) in
+Telugu and English from live data: footfall indicators, incidents by priority, KPIs, system health
+and weather; the duty officer edits and approves it before it goes to the approved distribution
+list. An end-of-day KPI pack follows the same path. (Serves Expected Impact; Implementation
+Readiness.)
+
+Nagara mini-ICCCs and continuity
+Each Nagara has a mini-ICCC: a small edge server and two operator seats that hold the
+Nagara’s state, keep alerting and running playbooks on local feeds when the city link drops,
+and synchronise when it returns. Any mini-ICCC can take over the main ICCC’s screens if
+that room loses power or connectivity. After Pushkaralu, the same platform becomes RMC’s
+everyday operations dashboard for festivals, monsoon flood watch and civic services (Section 9).
+(Serves Implementation Readiness; Sustainability.)
+
+
+      Exhibit C | Forecast to Closure in 29 Minutes (synthetic surge at Kotilingala, peak morning)
+
+                   Shift handover: the 06:00 layout opens on the wall; the health board shows all
+    05:55                                                                                                          Health board
+                   feeds live except the IMD weather feed, flagged stale.
+
+                   PS-01 forecasts compartment C-13 (Kotilingala) to reach Red in 14 min; Saman-
+    06:09          vaya opens a P2 incident and playbook PB-07; police sector desk acknowledges                    P2 • PS-01
+                   in 38 s.
+                   A medical SOS arrives from PS-02 in C-13 and a volunteer report from the field
+    06:14                                                                                                          P1 • fused
+                   form. Fusion merges all three into one incident; score 15, now P1.
+
+                   The P1 sounds on the duty officer’s desk and the Collector’s summary view. Ack
+    06:15                                                                                                          Ack 41 s
+                   timer 60 s from 06:14:41; the duty officer acknowledges at 06:15:22.
+
+                   Police task: hold inflow at holding area H2, done. Health task: the nearest team
+    06:17                                                                                                          Tasks
+                   is already en route, dispatched by PS-02.
+
+                   What-if “divert to C-15”: C-15 stays Amber for 30 min; C-14 would reach Red,
+    06:19                                                                                                          What-if
+                   so the officer excludes it.
+
+                   The officer approves a CAP advisory from the playbook template (Telugu, Hindi,
+    06:21                                                                                                          CAP advisory
+                   Odia); PS-04, the C-12 to C-14 PA zones and signage publish it.
+
+                   Transport desk diverts arrivals from full lot P3 to P5 through PS-05; inflow to C-
+    06:28                                                                                                          PS-05
+                   13 starts to fall.
+
+                   PS-01 reports C-13 back to Amber; PS-02 closes the SOS (patient treated at the
+    06:35                                                                                                          Amber
+                   medical post).
+
+                   Hold released in stages on police approval; incident closed with every task, ap-
+    06:38                                                                                                          Closed
+                   proval and time in the audit trail. The 08:00 situation report includes it.
+
+    Advisory at 06:21: దయచేసి ప్రత్యామ్నాయ ఘాట్ను ఉపయోగించండి • कृ पया वैकल्पिक घाट का उपयोग करें • ଦୟାକର ି କଳ୍ପ ଘାଟ ବ୍ୟବହାର କରନ୍ତୁ
+                                                                                                        ି ବ
+
+
+
+   Synthetic scenario; times, scores, IDs and outcomes are placeholders. Every action shown is approved by a named officer.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                 8
+                                                                                               PeopleWave | Samanvaya Proposal
+
+
+
+
+          SECTION 5
+
+  5       Technical Architecture
+
+
+Samanvaya is a small number of services built from mature open-source components and
+open standards, in three tiers: sources and adapters that bring every track and department
+in through one profile; an event core in the AP State Data Centre or state cloud that fuses,
+scores and runs playbooks; and Nagara mini-ICCCs at the edge that keep each Nagara’s picture
+and playbooks alive when the city network is congested (Exhibit D). Most behaviour lives in
+configuration (mappings, scoring tables, playbooks, layouts), not code.
+
+
+      Exhibit D | Samanvaya Architecture (sources, core and edge; cross-cutting controls on the right)
+
+
+                                             SOURCES                                                         HOSTING
+      track systems PS-01 to PS-12, any team • status forms for desks without a system                  AP State Data Centre
+         police, 108, fire, IMD weather, river level, APSRTC and rail (approved routes)                 or state cloud, in India
+
+
+                  ADAPTERS                                 NAGARA MINI-ICCC
+                                                                                                             IDENTITY
+           profile check • mapping files                   edge node • local bus leaf
+                                                                                                       OIDC • role + jurisdiction
+       signed webhooks • conformance kit                   local console • playbooks
+
+
+                                             EVENT BUS                                                  PRIVACY TIERS
+             CloudEvents 1.0 • priority lanes • replay • privacy tier on every event                    aggregates by default
+
+      CORE SERVICES (stateless containers)
+
+          FUSION               PLAYBOOKS              SITUATION              NOTIFY                         AUDIT LOG
+      merge • correlate          BPMN tasks               what-if        console • app                  append-only, chained
+       priority score         timers • approvals      sitreps • KPIs    SMS • radio script
+
+
+
+                                               DATA                                                       MONITORING
+           PostgreSQL + PostGIS • event archive and search • cache • object store                         heartbeats • SIEM
+
+
+                        PRESENTATION AND INTEGRATION                                                     CERT-In READY
+          web console and map • video wall • field app • OpenAPI 3.1 • CAP 1.2 out                       180-day logs • NTP
+
+
+       OPERATORS                 TRACKS              CHANNELS              AGENCIES                          EXIT KIT
+      ICCC • Nagaras           PS-01 to PS-12      PS-04 • PA • signs    police • 108 • fire             export • IaC • source
+
+
+                   Logical architecture; component choices are open-source defaults that RMC’s IT team may substitute.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                               9
+                                                                             PeopleWave | Samanvaya Proposal
+
+
+
+
+ Layer               Components (open source or open standard; licence in brackets)
+ Adapters, bus       NATS JetStream (Apache-2.0); CloudEvents SDKs (Apache-2.0); JSON Schema; Node-RED
+                     (Apache-2.0) for low-code mappings
+ Core services       Fusion, situation and notification services in Python (PeopleWave code, licensed to RMC);
+                     Flowable (Apache-2.0) BPMN and DMN; Valhalla (MIT) walking routes
+ Data                PostgreSQL (PostgreSQL licence) + PostGIS (GPL-2.0); OpenSearch (Apache-2.0); Valkey
+                     (BSD-3); SeaweedFS (Apache-2.0)
+ Presentation        SvelteKit (MIT) console and field app; MapLibre GL JS (BSD-3), PMTiles (BSD-3), Martin
+                     (Apache-2.0/MIT) on OpenStreetMap (ODbL); Apache Superset (Apache-2.0); WeasyPrint
+                     (BSD-3) report PDFs
+ Edge, operations    k3s (Apache-2.0); Keycloak (Apache-2.0); Prometheus (Apache-2.0); Grafana (AGPL-3.0,
+                     unmodified); Wazuh (GPL-2.0); Trivy (Apache-2.0); OpenTofu (MPL-2.0); Ansible
+                     (GPL-3.0)
+ Proprietary,        DLT-registered SMS and optional WhatsApp Business; open fallback: field-app push,
+ labelled            console, VHF radio scripts
+
+
+
+Sovereign deployment and graceful degradation
+Sovereign by default. Production, disaster recovery and staging run in the AP State Data
+Centre or a state cloud in India, as RMC directs. RMC owns the tenancy, the encryption keys
+and the administrator accounts; PeopleWave works through an RMC-approved bastion with
+multi-factor sign-in, and every session is logged. Capacity: the planning peak is about 1 lakh
+events an hour (Section 3); we load-test at five times that, about 140 events a second, targeting
+source-to-screen latency under 10 seconds at the 95th percentile and 99.9% core availability
+(TARGET). P1 and P2 alerts use a separate priority lane.
+
+ Condition                   What keeps working                       Fallback
+
+ A track system or          Every other layer; its last values stay   Health board flags it; desk switches
+ feed fails                 visible with their age                    to the two-field status form or radio
+ Nagara loses its city       Mini-ICCC keeps local feeds, alerts      Syncs on reconnect; SMS summary
+ link                        and playbooks                            to the ICCC
+ Main ICCC loses             Core in the data centre is unaffected    A designated mini-ICCC or any
+ power or network                                                     authorised laptop takes over the
+                                                                      screens
+ Event surge or bus          Priority lane for P1 and P2 alerts       Routine telemetry is sampled;
+ backlog                                                              nothing critical is dropped
+ SMS or WhatsApp             Console, field-app push and the          Radio call script generated for each
+ congested                   audit trail                              task
+ Map tiles                  Offline PMTiles cached on every           Printed sector maps from PS-09
+ unreachable                workstation
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                        10
+                                                                                              PeopleWave | Samanvaya Proposal
+
+
+
+
+         SECTION 6
+
+  6      Alert Fusion, Priority Scoring & Playbook Engine
+
+
+An ICCC fails in two ways: it misses the alert that matters, or it drowns operators in alerts that
+do not. Samanvaya’s core is built to avoid both with logic that is deterministic, explainable
+and held in configuration tables that RMC and the police can read, test and change through an
+approval step. No machine-learning model decides what an officer sees first.
+Five steps for every event (Exhibit E). (1) Normalise: map each source’s event to one alert
+record with a Place ID, time, type and the CAP vocabulary for severity, urgency and certainty.
+(2) De-duplicate: the same CloudEvents id and source is processed once; the same type at the
+same Place ID, or at its parent, within ten minutes is merged and counted rather than repeated.
+(3) Correlate: rules in a decision table link different types at the same or adjacent places within
+a window, and attach them to one incident. (4) Score: compute the priority below and its top
+reasons. (5) Route: open the matching playbook and assign it to the desks the SOP names.
+Alerts are raised only when a condition holds for two consecutive readings and cleared only
+after five minutes below threshold, so flapping sensors do not generate noise.
+
+
+      Exhibit E | From Raw Events to Ranked Incidents (one synthetic peak hour)
+
+                                                                                               Priority bands (planning values)
+
+                            CloudEvents and CAP fields;                                         P1 Critical • score ≥ 12
+       1 NORMALISE          Place ID from PS-09; tier checked
+                                                                           1,02,400 events      ack 60 s • escalate to supervisor at 60 s,
+                                                                                                senior officer at 3 min
+
+
+
+                            same id once; same type and                                         P2 High • 9–11
+      2 DE-DUPLICATE        place in 10 min merged                     180 candidate alerts     ack 3 min • escalate to supervisor at 10
+                                                                                                min
+
+
+
+                            decision-table rules across tracks,
+       3 CORRELATE          places and time windows                  64 alerts                  P3 Medium • 6–8
+                                                                                                ack 10 min • desk queue
+
+
+
+
+                            seven explainable factors; top
+         4 SCORE            reasons in plain words                 23 incidents                 P4 Low • ≤ 5
+                                                                                                no interruption • 15-minute digest
+
+
+                                                                                              Desk cap: at most seven open P1–P2
+                            playbook opened; desks assigned;                                  items per desk; above that the supervisor is
+         5 ROUTE            timers start
+                                                                  5 need action now           prompted to add an operator.
+
+
+
+
+      Worked example, 06:14, C-13 (Exhibit C):
+                                                                                                                                     P1
+      severity 3 + urgency 3 + certainty 2 + exposure 1 + vulnerability 1 + time to breach 3 + correlation 2 = 15
+
+
+
+             Synthetic counts for one peak hour; bands and timers are planning values to be set with RMC and the police.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                        11
+                                                                           PeopleWave | Samanvaya Proposal
+
+
+
+
+ Factor                     Points                                                 Source
+
+ Severity                   Extreme 4, Severe 3, Moderate 2, Minor 1               CAP field from the
+                                                                                   source
+ Urgency                    Immediate 3, Expected 2, Future 1                      CAP field from the
+                                                                                   source
+ Certainty                  Observed 2, Likely 1, Possible 0                       CAP field; raised
+                                                                                   when a second
+                                                                                   source confirms
+ Exposure                   Crowd level at the place: Black 3, Red 2, Amber 1,     PS-01 aggregate for
+                            Green 0                                                the Place ID
+ Vulnerability              +1 at the water’s edge, single-exit areas, or where    PS-09 attributes;
+                            children or elders are reported                        source
+ Time to breach             ≤ 10 min 3, ≤ 20 min 2, ≤ 30 min 1                     Forecasts from PS-01,
+                                                                                   PS-05, PS-06
+ Correlation                +2 when two or more tracks report the same             Fusion step 3
+                            situation
+
+Correlation rules are rows in a DMN decision table, for example: a crowd forecast and an SOS
+in the same compartment within 15 minutes form a crowd-safety incident; a full parking lot and
+rising inflow to the compartments it serves form an inflow-pressure incident; a water-quality
+advisory at a ghat blocks that ghat as a diversion target in every playbook; and a stale feed in a
+zone last seen at Amber or above raises a blind-spot alert, because a silent camera over a busy
+ghat is itself a risk. Weights, windows and bands are planning values, tuned in the February
+drills and frozen before the event.
+
+Playbook engine
+Each SOP becomes a BPMN 2.0 process in Flowable, drawn with the department that owns
+it (Exhibit F). Tasks name a role, not a person, so shift changes do not break them; boundary
+timers drive acknowledgement and escalation; gateways encode decisions such as “is a safe
+alternative available?”; every task records who acted, when and on what information. Playbooks
+are versioned, need two approvers to change, and can run in drill mode, where tasks go to
+trainees and nothing reaches the public. We will start with about twelve playbooks (crowd
+surge, medical, drowning, fire, lost child surge, ghat closure for water quality, lot full, shuttle
+bunching, toilet failure, waste overflow, feed failure, severe weather).
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                    12
+                                                                                                            PeopleWave | Samanvaya Proposal
+
+
+
+
+      Exhibit F | Playbook PB-07: Compartment Approaching Red (BPMN swimlanes, simplified)
+
+                                                                                                    none safe: escalate
+
+      ICCC duty                    Acknowledge and              What-if check                                                       Monitor to Am-
+                                                     +                                     X                                 +
+      officer                       confirm owner               of alternatives                                                     ber for 10 min
+                      Red in 60s
+                    ≤ 20 min
+
+
+
+      Police                                                     Hold inflow at                                                     Release hold
+      sector                                                   the holding area                                                      in stages
+                                                         3m
+
+                                                                                   safe
+                                                                             alternative
+
+
+      RMC PA                                                                                         Approve CAP
+      and PS-04                                                                                     advisory; publish               closed, audited
+                                                                                               2m                                     boundary timer
+
+
+
+
+      Transport                                                Divert arrivals to
+                                                                                                      status reported to the ICCC
+      (PS-05)                                                  lots with space
+                                                         5m
+
+
+
+
+                                                               Team on standby
+      Health                                                                                          status reported to the ICCC
+                                                              at the compartment
+
+
+
+
+           Simplified SOP for illustration; actual playbooks, roles and timers are drafted with RMC, the police and departments.
+
+
+
+
+What-if and situation reports
+What-if. The displaced inflow (persons a minute, from PS-01 gate flows and PS-05 arrival
+forecasts) is split among the nearest open alternatives in proportion to their headroom (capacity
+minus current count) divided by walking time on the PS-09 network (Valhalla). Samanvaya
+projects each alternative’s density over 30 minutes with a ±30% band and flags any that would
+cross the police’s Amber or Red thresholds. It is a coarse model by design, checked against
+what PS-01 observed after each drill. Situation reports are filled from data, not generated:
+every figure carries its source and time; Telugu and English sentences come from templates
+written and checked by people, with slots for numbers and places. The officer edits, approves
+and signs; versions are kept. No language model writes figures.
+
+   What the engine will not do. No facial recognition, video analytics or tracking of individuals; no
+   automated closures, dispatches or public announcements; no use of personal data from other tracks
+   without a lawful purpose. How we measure it: merge precision (≥ 95% on audited samples),
+   noise reduction (≥ 60% fewer items shown), agreement with a supervisor’s independent top five
+   (≥ 80%) and missed critical alerts (0), all TARGETs on drill and pilot data.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                  13
+                                                                          PeopleWave | Samanvaya Proposal
+
+
+
+
+         SECTION 7
+
+  7      Field Operations, Users & Accessibility
+
+
+An ICCC is a room of people from a dozen agencies working long shifts under pressure, so
+Samanvaya is designed around them: each desk sees its own queue first and the shared picture
+second; nothing important depends on remembering a menu; and the same tasks reach officers
+in the field on a tablet, a phone or, if all else fails, a radio call script read out by the desk.
+Who uses it. Roles, not individuals, carry permissions; every role is bound to a jurisdiction
+(the whole event, a Nagara or a compartment) and to the privacy tiers it may see.
+
+ Role                          Who                      Sees and does
+
+ Senior officers               Collector,               One-screen summary, P1 alerts, approves
+                               Commissioner, police     closures and situation reports when SOPs require
+                               leadership
+ ICCC duty officer             RMC officer per shift    All incidents; owns playbooks; approves
+                                                        advisories within delegated limits
+ ICCC supervisor               RMC or police, per       Desk loads, escalations, ranking checks, shift
+                               shift                    handover
+ Department desks              Police, health, fire,    Own queue and tasks; acknowledges, updates,
+                               transport, sanitation,   hands over; personal data only inside the owning
+                               water, works             track’s own system
+ Nagara mini-ICCC              Nagara in-charge and     The Nagara’s picture and playbooks; takes over
+                               one operator             locally when links fail
+ Field officers                Sector officers, team    Assigned tasks on the field app; acknowledge,
+                               leads                    report done, add a photo
+ PeopleWave cell               Two engineers per        System health, adapters, support; no operational
+                               shift                    decisions
+
+Shifts and handover. Three eight-hour shifts with a 30-minute overlap; Samanvaya generates
+the handover sheet (open incidents, pending tasks, stale feeds, upcoming bathing peaks) and
+both officers sign it on screen. Video-wall layouts switch with the phase of the day, and the
+senior officers’ table has its own summary display (Exhibit G).
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                    14
+                                                                                                              PeopleWave | Samanvaya Proposal
+
+
+
+
+      Exhibit G | ICCC Floor and Nagara Mini-ICCC (schematic, not to scale)
+
+
+       Main ICCC                                                                                                Nagara mini-ICCC (x 10)
+
+              Map and          Alert             Playbooks            System            Weather
+            compartments      inbox             in progress           health            and river
+                                                                                                                             సమన్వయ
+                                video wall: layouts per phase of the day
+                                                                                                                           55-inch display
+
+                                           Senior officers’ table
+                                                                                                                 Two operator seats
+
+
+                                          Duty officer • Supervisor
+
+
+
+                                                                                                                                       UPS 2 kVA
+                                                                                                                     edge
+       Police                      RMC                                 Health                     Fire              server
+                                   నగరపాలక సంస్థ                                                  అగ్నిమాపక                            fibre + LTE
+       పోలీసు                                                          ఆరోగ్యం
+
+
+                                                                                                                                      to ICCC core
+
+
+       Transport           Sanitation                       Water              Liaison: APSRTC,
+                                                                               rail, Endowments
+       రవాణా               పారిశుద్ధ్యం
+                                                                                                                Legend
+                                                                                                                    operator workstation (24 in the
+                                                                                                                    ICCC)
+
+                                                                                                                     senior officers (summary view)
+       PeopleWave cell             Situation reports and               Network, UPS and
+                                   information (PS-04)                 wall controller
+       support, adapters                                                                                             department desk cluster
+                                                                       dual links • 2 h battery
+
+                                                                                                                     vendor support (no decisions)
+
+
+
+
+          Schematic only; desk counts and positions will be fixed with RMC and the police for the ICCC room RMC designates.
+
+
+
+
+Training and drills. Train-the-trainer sessions for RMC and police master trainers; a two-hour
+hands-on module for ICCC and Nagara operators, a one-hour module for department desk
+liaisons and a 30-minute module for field officers on the app, in Telugu with English materials.
+Each module ends with a short scenario run in drill mode. Before the pilot we run a tabletop
+exercise and two live drills; before Pushkaralu, three joint drills with all tracks and agencies,
+including one with the city link cut and one with the main ICCC evacuated to a mini-ICCC. No
+desk goes live without a trained operator on each shift.
+Accessibility-aligned. The console is Telugu-first with a TE | EN toggle on every screen. Priority
+is always shown by colour and by text and shape (P1 to P4, filled or outlined), with a palette
+checked for common colour-vision deficiencies; alerts sound with distinct tones and a visual
+flash, so they are not missed by operators with hearing loss or in a noisy room. Wall layouts use
+large type for reading at a distance; the console is fully keyboard-operable with visible focus and
+screen-reader labels, and the field app works on low-end phones and slow networks. We design
+to WCAG 2.1 AA, GIGW 3.0 (GIGW) and IS 17802; full conformance needs manual testing with
+assistive technologies and expert review, which we will commission before scale-up.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                 15
+                                                                            PeopleWave | Samanvaya Proposal
+
+
+
+
+         SECTION 8
+
+  8      Privacy, Security & Compliance
+
+
+A command-and-control platform sees more of the event than any other system, so it must
+collect the least: the ICCC runs on aggregates and operational facts; personal data stays in
+the track that owns it, and every view, decision and export is logged.
+Privacy tiers enforced in code. Every event carries a profile tier (public, aggregate,
+operational, personal). Adapters reject personal events by default; a specific flow can
+be enabled only with a recorded lawful purpose, an approving officer and an expiry, visible
+only to named roles. A pattern check flags mobile numbers and ID formats in free-text
+notes. Samanvaya stores no video; authorised police roles open live views in the existing
+video-management system through a logged link.
+Lawful basis (design alignment, not legal advice; RMC’s legal team to confirm). Officers’
+account and activity data and incident records are processed for the State’s functions in man-
+aging the event and for employment purposes, which align with the legitimate uses in s.7 of
+the Digital Personal Data Protection Act 2023, including responses to medical emergencies,
+disasters and breakdowns of public order (Gazette). The DPDP Rules 2025 (PIB; MeitY) phase
+in their substantive obligations around May 2027, before the event; Samanvaya applies them
+from the pilot.
+
+ Data item                     Purpose and who can see it                          Kept until (proposed)
+
+ Aggregates and status         Operating picture, planning; all ICCC roles,        Kept as non-personal
+ (crowd levels,                public where tiered so                              planning data
+ occupancy, indices)
+ Incidents, tasks and          Coordination and accountability; desks and          As RMC’s records
+ decisions (place, type,       supervisors                                         policy sets; at least one
+ times, role IDs)                                                                  year
+ Officer accounts and          Sign-in, task routing to the nearest team;          Positions deleted 30
+ on-duty field-app             supervisors only                                    days after the event
+ position
+ Personal-tier flows           Named roles, recorded purpose and expiry            Deleted at expiry or
+ (only if enabled)                                                                 case closure
+ Situation reports             Senior officers and approved distribution list      Archived as official
+                                                                                   records
+ Audit and security logs       Security audit, incident response                   ≥ 180 days; ≥ 1 year
+                                                                                   where Rule 8(3)
+                                                                                   applies
+
+Security controls. Role- and jurisdiction-aware access with MFA; workstations device-bound
+on a separate network segment; adapters on OAuth2 client credentials with signed webhooks
+or mutual TLS and schema validation of every payload; TLS 1.3 and AES-256 with RMC-held
+keys; a hash-chained audit log; Wazuh, image scanning, a software bill of materials and OWASP
+ZAP; VAPT by a CERT-In-empanelled auditor before the pilot and before scale-up. Logs are
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      16
+                                                                          PeopleWave | Samanvaya Proposal
+
+
+
+
+kept 180 days, clocks synchronise to NIC or NPL servers and incidents are reported to CERT-In
+within six hours, per its 2022 Directions (CERT-In). Public alerts follow CAP 1.2 and are issued
+only by approving officers; any link to NDMA’s SACHET is subject to the competent authority’s
+approval.
+
+Compliance with concept-note §10
+
+ §10 requirement                  Samanvaya position                                 Documented
+                                                                                     before deployment
+
+ Data-protection and              DPDP Act and Rules; CERT-In Directions; IT Act     Privacy note,
+ cybersecurity compliance         2000; AP government IT norms as advised by         security plan,
+                                  RMC                                                VAPT report
+ Collection limited to            Aggregates by default; personal tier rejected      Data inventory,
+ legitimate needs                 unless a purpose is recorded; no video stored;     retention schedule
+                                  published retention schedule
+ No facial recognition or         No facial recognition, face templates, video       Signed design
+ intrusive processing             analytics or individual tracking in Samanvaya;     statement,
+ without explicit approval        officers’ positions only while on duty             configuration audit
+ Open standards,                  CloudEvents 1.0, CAP 1.2, OpenAPI 3.1, OIDC,       API
+ documented APIs                  GeoJSON and OGC API Features, BPMN 2.0 and         documentation,
+                                  DMN                                                sandbox,
+                                                                                     conformance kit
+ Data ownership                   RMC owns all data, playbooks and                   Data processing
+                                  configurations; PeopleWave processes only on       agreement
+                                  RMC’s instructions
+ Software and IP rights           PeopleWave retains platform IP, as the challenge   Licence agreement
+                                  terms provide; RMC gets a perpetual,
+                                  royalty-free licence for RMC and AP government
+                                  use, with source handover or escrow
+ Licensing                        OSI-licensed open-source components; copyleft      Software bill of
+                                  parts unmodified, as separate services             materials
+ Hosting and access               AP State Data Centre or state cloud in RMC’s       Hosting plan,
+                                  tenancy; role matrix, MFA, bastion-only vendor     access matrix
+                                  access, logged break-glass
+ Backups                          Encrypted daily backups, continuous log            Backup and DR
+                                  archiving, second-site copy; restore drills;       runbook
+                                  recovery point ≤ 5 min, recovery time ≤ 1 h
+                                  (TARGET)
+ Incident response                24x7 on-call through the event; CERT-In            Incident plan,
+                                  reporting within six hours; breach intimation as   contact tree
+                                  the DPDP Rules require
+ Exit and handover                Open-format export, infrastructure as code,        Exit plan
+                                  source and runbooks to RMC; certified deletion
+                                  of vendor copies (Section 9)
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                     17
+                                                                                 PeopleWave | Samanvaya Proposal
+
+
+
+
+         SECTION 9
+
+  9      Integration, Interoperability & Sustainability
+
+
+Integration is the product. Samanvaya speaks the Pushkara Interop Profile, a short, open,
+vendor-neutral profile shared by all PeopleWave entries and open to any team:
+ ■ Place IDs: one gazetteer of Pushkara Place IDs (Nagara, compartment, ghat, facility, asset,
+   junction), published by PS-09 as GeoJSON and OGC API Features, with Plus Codes as a
+   fallback for ad-hoc points.
+ ■ Events: CloudEvents 1.0 JSON envelopes (CNCF) on a message bus or signed webhooks,
+   typed in.gov.ap.rmc.pushkaralu.<track>.<entity>.<verb>.v1.
+ ■ Alerts: CAP 1.2 (OASIS) for any alert meant for the public or other agencies, compatible
+   with NDMA’s SACHET (PIB).
+ ■ APIs: OpenAPI 3.1 REST, OAuth2/OIDC client credentials through RMC’s Keycloak, JSON,
+   ISO 8601 times in IST with offset; OGC SensorThings API for sensor time series and GTFS /
+   GTFS-Realtime for transit.
+ ■ Privacy tiers on every event (public, aggregate, operational, personal); the ICCC sees
+   aggregates by default.
+ ■ Health: every service exposes /health and a heartbeat event, which Samanvaya turns into
+   the system-health board.
+
+ Produced by Samanvaya              Consumers           Tier          Example payload fields
+ (suffix of ...pushkaralu.)
+ iccc.incident.opened.v1 /          all tracks          operational   incidentId, placeIds, priority, score,
+ .updated.v1                                                          reasons[], sources[]
+ iccc.incident.closed.v1            all tracks          aggregate     incidentId, type, durations, outcome code
+ iccc.task.assigned.v1 /            owning track        operational   taskId, playbookId, role, dueAt, ackAt
+ .acknowledged.v1
+ iccc.decision.recorded.v1          PS-01, 04, 05       operational   decision (hold, divert, close), placeIds,
+                                                                      approvedByRole
+ iccc.advisory.issued.v1            PS-04, PA,          public        identifier, area (Place IDs), languages,
+ (CAP 1.2)                          signage                           expires
+ iccc.sitrep.published.v1           senior officers     aggregate     sitrepId, slot, version, approvedByRole,
+                                                                      pdfRef
+ iccc.feed.stale.v1                 owning track        operational   source, lastSeen, affected placeIds
+ iccc.service.heartbeat.v1          monitoring          operational   service, version, status, queueDepth
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             18
+                                                                            PeopleWave | Samanvaya Proposal
+
+
+
+
+ Track or agency               What Samanvaya exchanges (through the profile, with any team’s
+                               solution)
+
+ PS-01 Crowd                   Density, forecasts, gate flows, alerts and camera health in; decisions and
+                               acknowledgements out
+ PS-02 Emergency               Incidents, dispatch status and unit availability in; correlated incidents and
+                               priority out
+ PS-03 Reunification           Open-case counts, timers and aggregate hotspots in; no names or photos
+ PS-04 Information             Approved CAP advisories out; demand aggregates and rumour flags in
+ PS-05 Mobility                Lot occupancy, junction queues, shuttle headways, arrival forecasts in;
+                               diversion decisions out
+ PS-06 Sanitation, PS-07       Block status, cleanliness indices, task SLAs and tank or bin alerts in
+ Waste
+ PS-08 Water quality           Advisories, station status and aggregate health signals in; closed ghats
+                               block diversions
+ PS-09 GIS                     Place IDs, layers, walking network and offline tiles in; incident locations
+                               out for the after-action map
+ PS-11 Works, PS-12            Asset and vendor SLA status, stream availability in
+ Heritage
+ Police, 108, fire; IMD;       Integrate through each agency’s preferred interface, subject to approval;
+ river level; APSRTC,          status forms where no interface exists
+ rail
+
+A conformance kit for every team. We publish an open-source validator (schemas, example
+events, sandbox, test report) so any team can prove its feed works before the pilot and RMC
+can make conformance an acceptance criterion; where a team cannot change its system in time,
+a mapping file translates its output, targeting one working day per source.
+Open source, owned by RMC. Every software component is open source or an open standard,
+with its licence named in Section 5. No component requires a per-user or per-device software
+licence; copyleft components (GPL/AGPL) are used unmodified as separate services, so RMC
+can own and extend all PeopleWave-written code.
+Operations. A 24x7 PeopleWave cell in the ICCC, engineers on call per Nagara cluster, a daily
+KPI and feed-health stand-up; changes frozen except security fixes and two-officer-approved
+playbook edits.
+After the event. Samanvaya becomes RMC’s everyday operations dashboard: festival mode
+for Maha Shivaratri and Karthika masam, monsoon flood watch, and a civic-services view of
+sanitation, waste and works SLAs; mini-ICCC kits serve as zonal control rooms (annual cost in
+Section 12).
+Handover and exit kit. RMC receives, at any time on request and in full at contract end: all
+data in open formats (CSV, GeoJSON, Parquet); playbooks as BPMN files and scoring tables as
+DMN; infrastructure as code (OpenTofu and Ansible) to rebuild in its own tenancy; the source
+of PeopleWave-written services, by handover or escrow; runbooks and admin credentials; and
+certified deletion of vendor copies.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                        19
+                                                                          PeopleWave | Samanvaya Proposal
+
+
+
+
+         SECTION 10
+
+ 10      Implementation Plan & Timeline
+
+
+The plan follows the concept note’s calendar and front-loads interface contracts, playbooks and
+drills; custom work is limited to a few services, mappings and screens on mature components.
+
+ Date or period           Milestone                     PeopleWave deliverable
+
+ 15 Oct 2026              Launch of the challenge       PS-10 selected; questions prepared
+ 26 Oct 2026              Clarification session         ICCC room, existing systems, SOPs, approval
+                                                        routes
+ 7 Nov 2026               Last date for submission      This proposal and supporting material
+ 10 Nov 2026              Pre-screening and             Documents and clarifications on request
+                          validation
+ 12 Nov 2026              Demo and pitch day            Working prototype on synthetic feeds (below)
+ 15 Nov 2026              Results                       –
+ Nov 2026                 Interface contracts           Profile and conformance kit to all teams; SOP
+                                                        workshops
+ Dec 2026                 Core build                    Adapters, fusion, six playbooks, operating
+                                                        picture
+ Jan 2027                 Integrate and secure          Five live-pilot feeds in the sandbox; mini-ICCC;
+                                                        VAPT; training
+ Feb 2027                 Pilot readiness               Installation; tabletop exercise; two live drills
+ Maha Shivaratri, 6       Readiness pilot on the five   Parallel run with existing procedures; daily KPI
+ Mar 2027                 live tracks at Kotilingala    reports
+ Mar – Jun 2027           Evaluate, refine, phase       Pilot report; all tracks and agency feeds; ten
+                          deployment                    mini-ICCCs; load test; VAPT re-test; three joint
+                                                        drills
+ 26 Jun – 7 Jul 2027      Twelve-day operation from     24x7 cell, KPI packs, situation reports
+                          the ICCC
+ Jul 2027                 After-action and handover     After-action report; handover to RMC IT;
+                                                        deletion per schedule
+
+
+Pitch-day demonstration plan
+On 12 November we will run Exhibit C live on synthetic data: (1) connect five simulated feeds
+and one legacy CSV feed through a mapping file; (2) silence a feed and show the blind-spot
+alert; (3) fuse three reports into one scored P1; (4) run PB-07 with tasks acknowledged on a
+phone; (5) approve a trilingual CAP advisory after a what-if; (6) approve a situation report;
+(7) cut the link and keep a mini-ICCC working. We will state which parts are prototype and
+leave the conformance kit, API documentation and a sandbox with the evaluators.
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      20
+                                                                           PeopleWave | Samanvaya Proposal
+
+
+
+
+         SECTION 11
+
+ 11      Pilot Plan & Success Metrics
+
+
+Scope, stated honestly. PS-10 is not one of the five problem statements the concept note
+schedules for the live pilot at the Kotilingala model compartment around Maha Shivaratri,
+Saturday 6 March 2027 (ABP Live). It is where those five meet, so, subject to RMC’s approval,
+we propose a readiness pilot: Samanvaya runs at the ICCC (or a pilot control room) on live
+feeds from the selected PS-01, 02, 03, 05 and 07 solutions at Kotilingala and the PS-09 layers,
+whichever teams provide them. Existing procedures stay primary; operators run the playbooks
+in parallel, so timings can be compared without risk to pilgrims. Kit: four workstations, a wall
+controller, one mini-ICCC and eight tablets.
+Drills and baseline. A tabletop exercise and two February drills (one at night, one with the
+city link cut). For each pilot alert we log when the existing channel and Samanvaya delivered
+it and when it was acted on, which gives the first measured baseline; March to June adds the
+other tracks and agency feeds. All figures are TARGETs; RMC finalises acceptance criteria before
+the pilot.
+
+ Measure                               Pilot target     How measured
+
+ Alert-to-acknowledgement,            median ≤ 60 s     Alert and acknowledgement timestamps in the
+ P1                                                     audit trail
+ Critical alerts with a                    100%         P1 incidents with an opened playbook and an
+ playbook                                               owner
+ Playbook tasks within their              ≥ 90%         Task timestamps against timers, by department
+ timer
+ Source event to screen                 p95 ≤ 10 s      Synthetic probe events every minute
+ Integrated feeds live               5 tracks + PS-09   Feeds passing the conformance kit
+ Stale feed detected                     ≤ 2 min        Last heartbeat to blind-spot flag, in drills
+ Noise reduction                       ≥ 60% fewer      Items shown per 100 raw candidate alerts
+ Situation report approved          median ≤ 15 min     Slot time to approval time
+ Core availability                       ≥ 99.9%        Monitoring; mini-ICCC keeps working offline
+ Operator usability                     SUS ≥ 70        System Usability Scale survey after each drill
+
+
+   Go/no-go for scale-up. No missed critical alert in the pilot and drills; no open critical or high
+   security finding; the KPIs met or a remediation plan accepted by RMC; and feedback from the
+   ICCC, police and department desks showing that the playbooks match how they actually work.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                    21
+                                                                               PeopleWave | Samanvaya Proposal
+
+
+
+
+         SECTION 12
+
+ 12      Indicative Cost & Commercial Model
+
+
+All figures are indicative; to be refined with the department; exclude GST, and exclude the
+ICCC room, video-wall displays, furniture, power, backbone network and staff salaries, which
+we assume RMC and the departments provide. The Pushkaralu column is incremental to the
+pilot. Hardware is sourced from established OEMs and system integrators to PeopleWave’s spec-
+ification, with named partners confirmed before the pilot; unit prices are planning assumptions
+to be replaced by quotations. Samanvaya buys no software licences.
+
+ Line item (| lakh)                                                                      Pilot       Pushkaralu
+
+ Kits: pilot 4 ICCC workstations, 1 wall controller, 1 mini-ICCC, 8                      11.70             67.70
+ tablets; scale-up 20 workstations, 1 wall controller, 9 mini-ICCCs, 32
+ tablets
+ Spares pool: 2 workstations, 1 edge server, 4 tablets                                       –              4.20
+ Configuration, adapters, playbooks, screens (pilot feeds; then all tracks,               8.00             18.00
+ agencies, load tests)
+ Security testing by an empanelled auditor (pass-through)                                 1.50              3.00
+ State-cloud hosting: pilot 3 months; production, DR, staging 4 months                    0.90              3.20
+ SMS and WhatsApp task notifications (pass-through)                                       0.30              2.00
+ Mini-ICCC fibre and LTE links (pass-through)                                             0.20              2.00
+ Training, tabletop exercises and drills                                                  1.50              6.00
+ On-site set-up, operations cell and 24x7 support                                         2.00             14.00
+ Subtotal                                                                                26.10            120.10
+ Contingency (10%)                                                                        2.61             12.01
+ Total                                                                                   28.71            132.11
+
+
+ Kit                        Contents                                                                   Unit cost
+ ICCC operator              Mini-PC |55,000; two 24-inch monitors |30,000; headset and                 |1.10 lakh
+ workstation                peripherals |10,000; UPS share |15,000
+ Wall controller            Graphics workstation |1,20,000; display encoders and switching             |1.50 lakh
+                            |30,000
+ Nagara mini-ICCC           Edge server |1,20,000; two workstations |1,60,000; 55-inch display         |4.20 lakh
+                            |60,000; 2 kVA UPS |35,000; dual-link router and switch |25,000; rack,
+                            cabling, signage |20,000
+ Supervisor tablet          LTE tablet with rugged case and field app                                  |0.20 lakh
+
+Pilot and scale-up together give 24 ICCC workstations, 2 wall controllers, 10 mini-ICCCs and
+40 tablets, plus spares.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                           22
+                                                                      PeopleWave | Samanvaya Proposal
+
+
+
+
+Unit economics. At 8–10 crore footfall the Pushkaralu figure is about 13–17 paise per pilgrim;
+pilot and Pushkaralu together come to |160.82 lakh (|1.61 crore). The largest line is hardware
+that RMC keeps for everyday operations.
+Capex-light option. Renting the 20 scale-up workstations and 32 tablets for two months
+(planning rates |6,000 per workstation and |2,500 per tablet a month) replaces |28.40 lakh
+of purchases with |4.00 lakh of rental, saving |24.40 lakh, or |26.84 lakh with contingency: a
+Pushkaralu total of |105.27 lakh (|1.05 crore). RMC still keeps the ten mini-ICCC kits and the
+pilot kit for permanent use.
+After the event. The everyday operations dashboard costs about |13.00 lakh a year: hosting
+|3.00 lakh, maintenance and support including up to four festival deployments |7.00 lakh,
+notifications |0.50 lakh, refresher training |1.00 lakh and an annual security audit |1.50 lakh.
+Commercial model. A fixed price for the pilot, with suggested milestones of 40% on installation
+and training sign-off, 40% on pilot completion and 20% on acceptance of the pilot report; for
+scale-up, a fixed price for services with hosting, messaging, links and security testing passed
+through at actuals; afterwards, a cancellable annual maintenance arrangement. Funding can
+combine RTIH pilot support, RMC and departmental budgets and CSR sponsorship, as §9 of
+the concept note envisages.
+
+                          Status quo                           With Samanvaya
+
+ Picture                  One screen and login per system;     One map and inbox over open
+                          phone and chat groups                adapters, with feed health
+ Alerts                   Same event reported many times; no   Merged, correlated and ranked with
+                          ranking                              reasons
+ Response                 SOPs on paper; no owners or timers   Playbooks with owners, timers,
+                                                               escalation and audit trail
+ Reporting and            Reports typed from calls; each       Drafted from data; open profile, exit
+ lock-in                  vendor’s own format                  kit, RMC-owned code
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                  23
+                                                                              PeopleWave | Samanvaya Proposal
+
+
+
+
+         SECTION 13
+
+ 13      Risks & Mitigations
+
+
+
+ Risk                                  Rating      Mitigation
+
+ Other tracks’ solutions                High       Profile and conformance kit published in November;
+ arrive late or do not follow                      mapping files for non-conformant feeds; simulated
+ the profile                                       feeds keep the picture testable; status forms as last resort
+ A critical alert is missed or          High       Conservative bands; blind-spot alerts for silent feeds; P1
+ ranked too low                                    always interrupts; supervisor ranking checks in drills;
+                                                   missed-critical count is a go/no-go criterion
+ Alert fatigue: too many               Medium      De-duplication, correlation, hysteresis, P4 digests, desk
+ items for operators                               caps; noise reduction measured from the first drill
+ City network or ICCC site             Medium      Mini-ICCC per Nagara; core in the data centre; any
+ failure at peak                                   authorised laptop can take over; offline tiles; radio call
+                                                   scripts
+ Departments keep working              Medium      Playbooks drafted with each department; desk liaisons
+ on phones and chat groups                         trained; tasks reachable on the field app and by SMS;
+                                                   senior officers use the same summary
+ Over-trust in what-if or              Medium      Shown as ranges with reasons; every action needs an
+ scores                                            officer’s approval; outputs checked against observed
+                                                   outcomes after each drill
+ Privacy creep: personal data          Medium      Tier enforcement in adapters; personal flows only with
+ drifting into the ICCC                            a recorded purpose and expiry; pattern checks on free
+                                                   text; audit log reviews
+ Cyber attack on a high-value          Medium      Segmented network, MFA, signed and validated inputs,
+ target                                            SIEM, VAPT before pilot and scale-up, CERT-In
+                                                   reporting, tested restores
+ Agency feed approvals take            Medium      Requests filed in November through RMC; status forms
+ time                                              and liaison desks until approved; nothing on the critical
+                                                   path depends on one feed
+ Hardware delays or heat                 Low       Standard parts from several OEMs ordered in January
+ and power issues                                  and April; rental fallback; UPS at every kit; spares pool
+ Vendor lock-in to                       Low       Open standards, RMC-owned tenancy and keys, exit kit,
+ PeopleWave                                        source handover or escrow
+
+
+   Residual risk. Samanvaya can only show what reaches it: a situation no system or person reports
+   remains invisible. The health board and blind-spot alerts make gaps in coverage visible so that
+   RMC can send people where sensors are silent.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                           24
+                                                                              PeopleWave | Samanvaya Proposal
+
+
+
+
+          SECTION 14
+
+ 14       Alignment to Evaluation Criteria
+
+
+The concept note lists the Stage 1, 2 and 3 criteria without published marks. The table maps
+every criterion to where this proposal addresses it.
+
+  Stage      Criterion                        How Samanvaya addresses it                            Section
+
+      1      Eligibility and valid entity     Startup (newly incorporated LLP) and MSME,              2
+                                              Udyam UDYAM-TN-02-0433641, LLPIN
+                                              ADB-4518; DPIIT recognition to be furnished
+                                              before any work order, if required
+      1      Completeness of the              Solution, architecture, privacy, plan, pilot, cost,    2–13
+             application                      risks and entity details in one document
+      1      Relevance to the selected        Single entry for PS-10; other tracks appear only       1, 3
+             problem statement                as vendor-neutral integration points
+      1      Originality, clarity and         Built for §10 and §11: open profile, aggregates         4
+             alignment with objectives        by default, no facial recognition, twelve-day
+                                              operation from the ICCC
+      2      Innovation and originality       Cross-track fusion with an explainable score,          4, 6
+                                              blind-spot alerts for silent feeds, executable SOP
+                                              playbooks, open conformance kit for every team
+      2      Technical feasibility            Mature open-source stack, few services,                 5
+                                              configuration over code, sovereign hosting, load
+                                              test at five times the planning peak
+      2      Problem-solution                 Every gap in Exhibit A mapped to a capability          3, 4
+             alignment
+      2      Scalability and                  Same pattern from one Nagara to 68                     5, 9
+             interoperability                 compartments, 20 junctions and 10 Nagaras;
+                                              CloudEvents, CAP 1.2, OpenAPI 3.1, Place IDs
+      2      Expected impact                  Acknowledgement times, playbook coverage,               11
+                                              noise reduction, no missed critical alerts
+      2      Implementation readiness         Pitch-day prototype, month-by-month plan,              1, 10
+                                              StartupOS (built and deployed, not yet formally
+                                              approved)
+      2      Cost-effectiveness and           |28.7 lakh pilot, |1.32 crore Pushkaralu, 13–17         12
+             sustainability                   paise per pilgrim, capex-light option, |13 lakh a
+                                              year afterwards
+      2      Field reliability; ease of       Degradation table, mini-ICCCs, priority lanes,         5, 9
+             maintenance                      offline maps; open components, configuration
+                                              owned by RMC
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         25
+                                                                             PeopleWave | Samanvaya Proposal
+
+
+
+
+  Stage      Criterion                        How Samanvaya addresses it                          Section
+
+     3       Clarity of solution and          Exhibits A to C: the problem, the operating           3, 4
+             understanding of the             picture, a minute-by-minute surge
+             problem
+     3       Demonstrated                     Seven-step live demonstration; prototype and          10
+             functionality and maturity       production parts stated plainly
+     3       Feasibility in high-footfall     Planning peak of 1 lakh events an hour; desk          5, 7
+             conditions                       caps; floor and mini-ICCC layout
+     3       Benefits, measurable             KPI table with measurement method; go/no-go          11, 7
+             outcomes, relevance to           criteria; roles for RMC, police and every
+             departments                      department
+     3       Integration, scalability,        Exchanges with all twelve tracks and agency          9, 10
+             reliability and timeline         feeds; official calendar
+     3       Data protection, privacy,        DPDP Act and Rules, CERT-In Directions,               7, 8
+             cybersecurity, accessibility,    privacy tiers, §10 compliance table, WCAG 2.1
+             legal compliance                 AA and GIGW 3.0 design
+     3       Cost-effectiveness,              BOQ, unit economics, post-event opex,                 12
+             maintenance and                  status-quo comparison
+             sustainability
+     3       Capability to implement,         AP-local team in Rajamahendravaram;                   1, 9
+             demonstrate, support and         StartupOS; 24x7 cell through the twelve days;
+             maintain                         everyday use afterwards
+     3       Roadmap to the Maha              Readiness pilot on the five live tracks at           10, 11
+             Shivaratri pilot                 Kotilingala, 6 March 2027
+
+
+
+
+                                                                                     Bhargav Nanekalva
+                                                           Founder & CEO, PeopleWave Solutions LLP
+                D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East Godavari, Andhra Pradesh – 533124
+                                                    bhargav@peoplewave.org • +91-9113536167 • peoplewave.org
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       26
+                                                                                PeopleWave | Samanvaya Proposal
+
+
+
+
+         ANNEX
+
+  §
+         Sources
+
+
+ [1] East Godavari District, Godavari Pushkaralu 2027.
+     https://eastgodavari.ap.gov.in/godavari-pushkaralu-2027/
+ [2] The Hindu, AI to help manage crowd during 2027 Pushkaralu, Aug 2026. thehindu.com/. . . /article71388987
+ [3] Times of India, Rs 4,000 crore works for Pushkaralu 2027, Aug 2026.
+     timesofindia.indiatimes.com/. . . /133520365
+ [4] Times of India, 373 ghats and tent cities planned, Feb 2026. timesofindia.indiatimes.com/. . . /128822260
+ [5] Times of India, Infrastructure push across six districts, Jun 2026. timesofindia.indiatimes.com/. . . /131470438
+ [6] PIB, Maha Kumbh 2025 backgrounder (security, Incident Response System), Feb 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/feb/doc2025226509201.pdf
+ [7] MHA, Rajya Sabha reply on the Pushkar Ghat stampede, 5 Aug 2015.
+     https://mha.gov.in/MHA1/Par2017/pdfs/par2015-pdfs/rs-050815/1827.pdf
+ [8] The Hindu, Stampede at Pushkar ghat, Jul 2015. thehindu.com/. . . /article7420848
+ [9] NDTV, Stampede at Godavari Pushkaralu, Jul 2015. ndtv.com/. . . /781220
+[10] ABP Live, Maha Shivratri 2027 date. news.abplive.com/. . . /1827282
+[11] Gazette of India, Digital Personal Data Protection Act 2023.
+     https://egazette.gov.in/WriteReadData/2023/247847.pdf
+[12] PIB, Digital Personal Data Protection Rules 2025, Nov 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
+[13] MeitY, DPDP Rules explanatory note.
+     https://www.meity.gov.in/static/uploads/2024/02/177897517eb68c21f247bc3247a2f506.pdf
+[14] CERT-In, Directions under section 70B(6), 28 Apr 2022.
+     https://cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+[15] NIC, Guidelines for Indian Government Websites and Apps (GIGW 3.0).
+     https://guidelines.india.gov.in/
+[16] CNCF, CloudEvents specification. https://cloudevents.io/
+[17] OASIS, Common Alerting Protocol Version 1.2, 1 Jul 2010.
+     https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html
+[18] PIB, SACHET and cell-broadcast alerts, 29 Apr 2026.
+     https://www.pib.gov.in/PressReleasePage.aspx?PRID=2256706
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             27
+

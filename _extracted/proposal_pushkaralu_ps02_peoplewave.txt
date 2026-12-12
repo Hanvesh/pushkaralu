@@ -1,0 +1,1522 @@
+                                                                                TECHNICAL PROPOSAL
+
+
+
+
+                                                             Abhaya
+                                   Emergency Detection, SOS & Response
+                                                          Coordination
+
+                                                                                                   Prepared for
+                                                     Rajamahendravaram Municipal Corporation (RMC)
+                                                                         Ratan Tata Innovation Hub (RTIH)
+                                                                           Government of Andhra Pradesh
+Godavari Pushkaralu 2027 Innovation Challenge • PS-02 Emergency Detection, Public Safety & Response Coordination
+
+
+
+
+                                                               Submitted by: PeopleWave Solutions LLP
+                                                         D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram,
+                                                                       East Godavari, Andhra Pradesh – 533124
+                             Bhargav Nanekalva, Founder & CEO • bhargav@peoplewave.org • +91-9113536167
+                                                                 Website: peoplewave.org • Date: October 2026
+                                                                                          PeopleWave | Abhaya Proposal
+
+
+
+
+              SECTION 0
+
+    0         Contents
+
+1       Why PeopleWave                                                                                                    2
+
+2       Executive Summary                                                                                                 3
+
+3       Problem Statement                                                                                                 4
+
+4       Solution Overview                                                                                                 6
+        4.1    Location codes: an address for every step . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+        4.2    Raise an SOS from anywhere . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.3    One incident console . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.4    Dispatch, acknowledgement and escalation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.5    Abhaya Mesh: when the network fails. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.6    Optional camera-assisted prompts (approval-gated) . . . . . . . . . . . . . . . . . . . . . . . . . 8
+        4.7    Public alerts and hand-offs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5       Technical Architecture                                                                                            9
+        5.1    Sovereign deployment and graceful degradation . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+6       Triage, Dispatch & Resilience Logic                                                                             11
+
+7       Field Operations, Users & Accessibility                                                                         13
+
+8       Privacy, Security & Compliance                                                                                  15
+        8.1    Compliance with concept-note §10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+9       Integration, Interoperability & Sustainability                                                                  17
+
+10 Implementation Plan & Timeline                                                                                       19
+        10.1 Pitch-day demonstration plan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+11 Pilot Plan & Success Metrics                                                                                         20
+
+12 Indicative Cost & Commercial Model                                                                                   21
+
+13 Risks & Mitigations                                                                                                  23
+
+14 Alignment to Evaluation Criteria                                                                                     24
+
+        Sources                                                                                                         26
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                     1
+                                                                              PeopleWave | Abhaya Proposal
+
+
+
+
+         SECTION 1
+
+  1      Why PeopleWave
+
+
+PeopleWave Solutions LLP is a newly incorporated start-up and registered MSME headquar-
+tered in Bommuru, Rajamahendravaram, the city that hosts Godavari Pushkaralu 2027. This is
+our single entry for PS-02, Abhaya. PeopleWave submits one self-contained entry per problem
+statement, as §13(d) of the concept note allows; each can be awarded and deployed on its own,
+and all of them follow the open Pushkara Interop Profile, so they work equally with other teams’
+winning solutions. A shared platform team builds the common core once (identity, events,
+maps, notifications), and each track has its own lead; Rajamahendravaram-based hiring and
+partner integrators scale field work. Our edge is not scale; it is fit, proximity and a record of
+building government-grade software here.
+Proven in the Andhra Pradesh government ecosystem. The PeopleWave team won the Design
+Spark Challenge 2026, the 48-hour design-led innovation programme run by the Ratan Tata
+Innovation Hub (RTIH) with APIS and the School of Design Thinking for the State of Andhra
+Pradesh, with LW-Connect, a privacy-first learning, mentorship and ecosystem platform. We
+then built that concept into StartupOS (startuposv2.peoplewave.org), a production-grade, role-
+aware innovation and learning-management platform for RTIH spanning founders, mentors,
+hub administrators, regional spoke coordinators and a state (CM Office) oversight view across
+an Amaravati hub and district spokes. StartupOS is built to production grade and deployed;
+final government sign-off is pending amid governance transitions, so we describe it honestly as
+built and deployed, not yet formally approved. It already exercises the engineering Abhaya needs:
+
+ Demonstrated in StartupOS            What it becomes in Abhaya
+
+ Role- and jurisdiction-aware         Dispatchers see their Nagara; responders see only their own tasks;
+ access control                       the ICCC sees every incident without caller details
+ Hub-and-spoke                        10 Nagara edge hubs that keep local dispatch running on their own,
+ multi-tenancy                        under one city-wide incident picture
+ Workflow states with owners          Every incident moves through reported, dispatched, acknowledged,
+ and timers                           on scene and closed, with a clock on each step
+ AI copilot woven into real           Voice transcription, duplicate merging and unit recommendations
+ workflows                            that a dispatcher confirms
+
+The home advantage. Based in Rajamahendravaram, we can walk every ghat and junction with
+RMC and the police to fix location codes, test mesh radios along the river, train dispatchers
+in Telugu and run a 24x7 operations cell through all twelve days without travel overheads.
+Afterwards Abhaya stays with RMC as a permanent public-safety service for festivals and
+floods.
+
+   Scope and stance. PS-02 alone; other tracks appear only as open integration points. Abhaya supports,
+   and never replaces, the police, fire, 108 and disaster-response command chains. Sovereign hosting
+   and human-in-the-loop AI by default; no claims of revenue or team size; every performance figure is a
+   target to validate in the pilot.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      2
+                                                                                     PeopleWave | Abhaya Proposal
+
+
+
+
+          SECTION 2
+
+  2       Executive Summary
+
+
+Abhaya (అభయ, Telugu for “assurance of safety”) is a sovereign-deployable, Telugu-first system
+for hearing about emergencies sooner, knowing exactly where they are and sending the nearest
+suitable team:
+ ■ Locate. A spoken location code and QR on every pole and ghat step block.
+ ■ Raise. QR web SOS (no app), WhatsApp, toll-free IVR, staff app, panic points, lifeguard
+   towers.
+ ■ Triage. One console merges duplicate calls; priority by plain rules a dispatcher checks.
+
+ ■ Dispatch. Nearest suitable unit by travel time; acknowledgement timers and escalation.
+
+ ■ Stay connected. LoRa mesh radios and Nagara edge hubs work when cellular networks fail.
+
+Camera-assisted prompts are optional, off by default and approval-gated (§10). Pilot: live at the
+Kotilingala model compartment, Maha Shivaratri (6 March 2027); scale-up: 68 compartments,
+20 junctions, 10 Nagaras, 26 June to 7 July 2027; then a permanent RMC service. Cost: |21.3
+lakh pilot, |1.70 crore Pushkaralu, 17–21 paise per pilgrim (Section 12).
+
+
+       ≤ 60 s                      ≤ 5 min                      100%                           ≤ 30 s
+      median report to              median dispatch                                          responder acknowl-
+                                                          incidents located TARGET
+      dispatch TARGET              to arrival TARGET                                           edges TARGET
+
+
+
+
+ Entity Details                      Information
+
+ Entity                              PeopleWave Solutions LLP
+ Entity type (application)           Startup (newly incorporated LLP) + MSME
+ MSME / Udyam Reg. No.               UDYAM-TN-02-0433641 (Micro enterprise, Services)
+ Date of incorporation               20 August 2026 (LLPIN ADB-4518)
+ Primary contact                     Bhargav Nanekalva, Founder & CEO
+ Email / Mobile                      bhargav@peoplewave.org • +91-9113536167
+ Website                             https://peoplewave.org
+ Operating address                   D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East
+                                     Godavari, Andhra Pradesh – 533124
+ Problem statement                   PS-02, Godavari Pushkaralu 2027 Innovation Challenge (single entry
+                                     for this track)
+ DPIIT recognition                   To be furnished before any work order, if required
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             3
+                                                                                PeopleWave | Abhaya Proposal
+
+
+
+
+         SECTION 3
+
+  3      Problem Statement
+
+
+The scale. Godavari Pushkaralu returns to Rajamahendravaram from 26 June to 7 July 2027. The
+district administration aims to host it on a scale comparable to Maha Kumbh, with buffer zones,
+traffic management and AI for security and crowd control (district administration). The State
+expects 8–10 crore pilgrims and has planned 4,932 works worth about |4,026 crore (The Hindu;
+TOI). Plans describe 373 ghats, 139 of them new, and tent cities (TOI), later 525 ghats across six
+districts on the river’s 212 km in the State (TOI), with a model ghat in Rajamahendravaram
+built first for others to follow (TOI). Every one of those ghats is a place where a bather can
+slip beyond the safe line, an elder can collapse in the heat or a crowd can press too hard on the
+steps.
+The cost of minutes. On 14 July 2015, the opening day of the last Maha Pushkaralu, a stampede
+at Pushkar Ghat in Rajahmundry killed 27 pilgrims and injured 31 (MHA, Rajya Sabha; The
+Hindu); most victims were elderly women (NDTV). We do not claim that any software would
+have prevented it, and Abhaya is not a crowd-control system (that is PS-01). Its purpose is
+narrower and measurable: shorten the time between something going wrong and the right
+trained person arriving, for the thousands of everyday emergencies of a twelve-day mass
+gathering, and keep the people who respond in contact with each other when the public
+network is full.
+What large events already use. Maha Kumbh 2025 drew more than 66 crore devotees and relied
+on some 2,750 AI-based CCTV cameras, integrated control rooms and BHASHINI-enabled
+services (PIB). Pushkaralu’s concept note (§10) asks for privacy-preserving approaches and
+rules out facial recognition or other intrusive processing without explicit approval. Abhaya
+therefore puts its effort where it costs no privacy: exact locations, fast reporting, clear dispatch
+and resilient radio, with camera assistance as an optional, approval-gated add-on.
+From gaps to design. Exhibit A shows how an incident unfolds today. Each gap, plus the
+planning load below, maps to an Abhaya capability:
+
+ Gap today                            What Abhaya does (section)
+
+ 1. Late detection in the water       Lifeguard tower and panic call points raise a located SOS in one
+                                      press; optional camera prompt (4.2, 4.6)
+ 2. “Where are you?”                  Spoken location code on every pole and step block; QR SOS page
+                                      carries the place (4.1, 7)
+ 3. Calls fail at peak                Mesh radios, Nagara edge hubs and SMS keep dispatch alive (4.5,
+                                      5.1)
+ 4. Many numbers, no shared           One incident console for all channels; duplicate calls merged (4.3, 6)
+ record
+ 5. Nearest free team unknown         Live unit status; recommendation by travel time on the event-day
+                                      network (4.4, 6)
+ 6. No acknowledgement or             Acknowledgement timers, automatic re-paging and escalation;
+ escalation                           ICCC view and post-event data (4.4, 9)
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                          4
+                                                                                                                   PeopleWave | Abhaya Proposal
+
+
+
+
+   Planning load (assumption, not a forecast). There is no published baseline for SOS volume at
+   Pushkaralu. We size Abhaya for 10,000 reports a day and a peak of 1,000 reports an hour across
+   all channels, including duplicates and non-emergency help requests (which are passed to PS-04
+   help desks), and load-test at five times that. Maha Shivaratri pilot data will replace these figures
+   before procurement for scale-up.
+
+
+
+      Exhibit A | The Problem Today (one drowning call, six gaps)
+
+                                                                                                       Who hears about it today
+
+                                                                                                        Police control (100)          అత్యవసర సహాయం
+      2   “Near the steps, by a tree”: every                                                             “someone drowning near the steps”
+          ghat step block looks the same to
+          a caller                                                    Network saturated at peak:         location: ? • call dropped
+                                                                  3
+                                                                      calls drop, messages queue
+                                                                                                   4
+
+                                                                                                        108 ambulance desk
+                                                                                                         “man pulled out, not breathing”
+
+                                                                                                         same incident as the police call? unknown
+
+                                                                                                         ✗ three records, no acknowledgement, no timer
+                                                                                     lifeguard
+                                                                                                        Volunteer group chat
+                                                                                                         “boat needed at the ghat, urgent” • 14 replies
+
+                                                                                                         who is going? nobody confirms
+
+
+                                                                                                   6
+
+                                                                                                        Boats, lifeguards, ambulances
+
+                                                                      safe-bathing barricade                             Positions and availability unknown;
+                  1                  Bather beyond the barricade;                                  5
+                                                                                                                         found by radio roll call
+                                     the lifeguard can only whistle                                          ?
+                                     and wave                                  River Godavari
+
+
+                                 Schematic of today’s typical workflow; synthetic scene, no real persons or data.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                          5
+                                                                                                                 PeopleWave | Abhaya Proposal
+
+
+
+
+          SECTION 4
+
+  4       Solution Overview
+
+
+Abhaya is one incident picture with many ways in and a guaranteed way out. A lifeguard’s
+button, a QR scan and a Telugu phone call about the same bather arrive as one located incident;
+the dispatcher sends the units that can get there first with one confirmation, and Abhaya keeps
+asking until each has acknowledged and arrived. Exhibit B shows the Nagara dispatch console;
+Exhibit C follows one synthetic incident second by second.
+
+   Three design rules. Every report carries a place. No software dispatches, announces or closes
+   anything on its own; a dispatcher confirms. No face is recognised and no pilgrim is tracked: only on-duty
+   units share their position, and camera prompts stay off unless explicitly approved (§10 of the concept
+   note).
+
+
+
+
+      Exhibit B | The Abhaya Dispatch Console (target state; Nagara 3 at 06:42:41 in Exhibit C)
+
+
+       Abhaya              అభయ                      Nagara 3 dispatch • Kotilingala • Dispatcher on duty • 06:42:41                        TE | EN
+
+
+
+                                                                                                                                                    P1
+       Incident queue (5)                Live map • Kotilingala                                                 I-0612 • Drowning
+        P1       Drowning • KT-14                                                                               KT-14 • Kotilingala step block 14
+                                         Timers • I-0612                                                        Plus Code fallback shown on tap
+        3 reports • 0:36                                                                                        Beyond barricade, about 10 m out
+                                          Report            Dispatch             Ack due         On scene
+                                          06:42:05          +36 s                0:30            ETA 1:40       3 reports merged
+        P2       Collapse • KT-31
+                                                                                                                Tower T3 SOS button, 06:42:05
+        acknowledged • 2:10                                                                                     QR on pole KT-14, 06:42:12
+                                                      A3         ghat road (closed to traffic)                  IVR, Telugu, 06:42:19:
+
+        P2       Crowd surge • C-14
+                                                                                                                 ఎవరో నీటిలో మునిగిపోతున్నారు
+        from PS-01 • 0:52
+                                                                                                                 “someone is drowning” (BHASHINI)
+                                         4 min, walk lane
+                                                                                           C-14 amber (PS-01)
+        P3       Missing child • KT-22                         P12                                              Recommended units
+
+        passed to PS-03                                                                                         Boat B2
+                                            KT-12                   KT-14                        KT-16                                              ✓
+                                                                                                                1:40 by water
+
+        P4       Help request • J-4                                                                             108 A3                              ✓
+                                                                                                                4:00 walk lane
+        passed to PS-04
+                                                                                                                Police P12                          ✓
+                                                                            L7                                  lane on steps
+       Merged duplicates today: 41
+                                               1 min 40 s                                                       L7 already on scene (mesh, 06:42:30).
+       Median report to dispatch: 44 s                                                                          Reason: nearest boat with crew; A3
+                                                                                                                avoids C-14.
+             Cellular: degraded             B2                                                           B5
+                                                                I-0612                                           Dispatch            Add unit
+             Mesh: 38 nodes heard        River Godavari
+
+
+
+
+   Target future-state mock; synthetic placeholders only. Unit positions are on-duty responders only; no member of the public is tracked.
+
+
+
+
+Location codes: an address for every step
+Every pole, pillar, ghat step block, toilet block, drinking-water point, lifeguard tower and
+junction gets a short, spoken location code such as KT-14 (Kotilingala, step block 14), printed
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                    6
+                                                                          PeopleWave | Abhaya Proposal
+
+
+
+
+large on a reflective plate with a QR code, the helpline and a Plus Code as a fallback. Codes are
+Pushkara Place IDs from the PS-09 gazetteer, so a caller only has to read the plate aloud, type it
+into WhatsApp or key it on the IVR, and every system in the ICCC resolves it to the same point.
+Plates use digits and unambiguous letters, so they work across languages (Exhibit G). (Serves
+Innovation & Originality; Problem-Solution Alignment.)
+
+Raise an SOS from anywhere
+Pilgrims: a QR on every plate and poster opens a one-tap SOS web page (no app, under 50
+kB, works on 2G) with the place already filled in; a WhatsApp number that accepts the code,
+a location pin or a voice note; and a toll-free voice line in seven languages that asks for the
+code by keypad or speech. Staff and volunteers: a one-tap SOS in the responder app. At the
+water: panic call points at ghats (a weatherproof button, strobe and buzzer, wired or LoRa)
+and an SOS button at every lifeguard tower. Calls to ERSS-112 stay with ERSS; Abhaya offers
+an approved interface for hand-ins and hand-offs rather than a competing number. (Serves
+Problem-Solution Alignment; Expected Impact.)
+
+One incident console
+All channels feed one queue per Nagara, visible city-wide at the ICCC. Abhaya resolves the
+place, merges reports that are the same incident (same type, nearby place, a few minutes
+apart) and proposes a priority from a published rule table: drowning, cardiac or breathing
+emergencies, fire and crowd surge are P1; collapse and injury P2; missing persons are passed to
+PS-03 and information requests to PS-04 help desks. The dispatcher sees why and can change it
+with one tap; the change is logged. Section 6 gives the rules. (Serves Technical Feasibility; Expected
+Impact.)
+
+Dispatch, acknowledgement and escalation
+Rescue boats, lifeguards, police teams, 108 ambulances, fire tenders, SDRF or NDRF teams
+and medical camps share their status and on-duty position through the responder app, a GPS
+tracker or a mesh radio. For each incident Abhaya recommends the nearest suitable units by
+travel time on the event-day network (closed roads, one-way pedestrian routes, crowded zones
+and water routes), never stripping a compartment of its last lifeguard. The dispatcher confirms
+with one press; units must acknowledge within 30 seconds (TARGET) or the task is re-sent and
+the next unit offered, and P1 incidents notify the Nagara commander automatically. (Serves
+Technical Feasibility; Scalability & Interoperability.)
+
+Abhaya Mesh: when the network fails
+Supervisors, lifeguards and boat crews carry small LoRa mesh radios (Meshtastic, open source)
+that relay short text and GPS messages node to node without any cellular network, alongside
+police VHF for voice; relays on towers and masts and a gateway at each Nagara hub carry tasks
+and acknowledgements. Edge hubs keep each Nagara dispatching if the core link drops. (Serves
+Implementation Readiness; Field reliability.)
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                               7
+                                                                                                PeopleWave | Abhaya Proposal
+
+
+
+
+      Exhibit C | Nine Minutes at Step Block KT-14 (synthetic incident at the Kotilingala ghat)
+
+                       A lifeguard on tower T3 sees a bather in difficulty beyond the barricade at KT-
+    06:42:05                                                                                             Tower SOS
+                       14 and presses the tower SOS: incident I-0612 opens as P1 with its place.
+
+                       A pilgrim scans the QR on pole KT-14 and taps “someone in the water”; an-
+    06:42:12                                                                                             QR + IVR
+                       other dials the toll-free line and speaks Telugu. Both merge into I-0612.
+
+                       Lifeguard L7 from tower T3 enters the water with a rescue tube and marks “on
+    06:42:30                                                                                             Mesh
+                       scene” with one press on his mesh radio.
+
+                       The dispatcher confirms the recommendation (Exhibit B): boat B2, 1 min 40 s
+    06:42:41                                                                                             Dispatch
+                       by water, and 108 ambulance A3 by the walk lane.
+
+                       B2 acknowledges on its mesh radio, A3 in the app; police team P12 clears a
+    06:42:51                                                                                             Ack 10 s
+                       lane on the steps. Cellular is congested; nothing waits for it.
+
+                       B2 reaches the spot; L7 and the boat crew bring the bather to the steps. Med-
+    06:44:20                                                                                             On scene
+                       ical camp M2 receives a “prepare to receive” task.
+
+                       The dispatcher approves a CAP alert from a template: “Steps at KT-14 closed
+    06:45:10                                                                                             CAP alert
+                       for a few minutes, please use KT-16”, on the sector PA and signage.
+
+                       A3 reaches the steps through the cleared lane; the bather is handed to the
+    06:47:30                                                                                             To 108
+                       paramedics, who take over care.
+
+                       The dispatcher closes I-0612 with an outcome code; the ICCC receives
+    06:51:00                                                                                             Closed
+                       sos.incident.closed; callers get an SMS: “Help has arrived”.
+
+                       36 s from report to dispatch; boat on scene in 2 min 15 s. Target medians: ≤ 60 s and ≤ 5 min.
+
+
+   Synthetic scenario; codes, times, units and distances are placeholders for illustration.
+
+
+
+
+Optional camera-assisted prompts (approval-gated)
+Where RMC and the police give explicit written approval, Abhaya can take two narrow prompts
+from existing cameras over the water and the steps: a person beyond the safe-bathing barricade
+line and a sudden fall or collapse in a dense crowd. Each prompt is a “please look” card for the
+operator, never an automatic action; no faces are recognised and Abhaya stores no video. The
+function ships switched off and the rest of Abhaya does not depend on it. (Serves Innovation &
+Originality; §10 compliance.)
+
+Public alerts and hand-offs
+When the dispatcher or an authorised officer approves, Abhaya issues CAP 1.2 alerts (Common
+Alerting Protocol, the open OASIS format that NDMA’s SACHET system is based on) to the
+sector PA, digital signage and PS-04 channels, using pre-translated templates such as “Steps at
+KT-14 closed, please use KT-16”. It hands incidents to 108, fire, SDRF and the police control
+room through the interfaces those agencies approve, and missing-person reports to PS-03, with
+the minimum fields each needs. (Serves Scalability & Interoperability.)
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                     8
+                                                                                                        PeopleWave | Abhaya Proposal
+
+
+
+
+          SECTION 5
+
+  5       Technical Architecture
+
+
+Abhaya is built from open-source components and open standards in three tiers: channels
+and devices in the hands of pilgrims and responders; an edge hub in each Nagara that runs
+local dispatch and the mesh gateway; and a core in the AP State Data Centre or state cloud that
+holds the city-wide incident picture and feeds the ICCC. Each tier can run alone for a period, so
+losing a link degrades service gracefully instead of stopping it (Exhibit D). Four core services,
+one database, one message bus.
+
+
+      Exhibit D | Abhaya Architecture (channels, edge and core; cross-cutting controls on the right)
+
+
+                                             CHANNELS                                                           HOSTING
+                QR web SOS • WhatsApp • toll-free IVR in 7 languages • SMS                                 AP State Data Centre
+       staff app • panic call points • lifeguard towers • ERSS-112 hand-in (if approved)                   or state cloud, in India
+
+
+         RESPONDER DEVICES                                       NAGARA EDGE HUB
+                                                                                                                  RBAC
+                app • GPS on duty                              local dispatch • mesh gateway
+                                                                                                               role + Nagara
+                LoRa mesh • VHF                                  SMS • PA and CAP bridge
+
+
+                                          API GATEWAY                                                        ENCRYPTION
+                 OIDC sign-in • device binding • rate limits • signed webhooks                              TLS 1.3 • AES-256
+
+      CORE SERVICES (stateless containers)
+
+           INTAKE               INCIDENTS                   DISPATCH                ALERTS                    AUDIT LOG
+         locate and              triage and                  routing and           CAP 1.2 • PA            dispatches, overrides
+        merge reports           SOP workflow                   timers             SMS • signage
+
+
+
+                                                    DATA                                                     MONITORING
+           PostgreSQL + PostGIS • event stream • unit positions • offline map tiles                         heartbeats • queues
+
+
+                                          INTEGRATION                                                       CERT-In READY
+           OpenAPI 3.1 • CloudEvents • CAP 1.2 • OGC API Features (Place IDs)                               180-day logs • NTP
+
+
+
+            ICCC             OTHER TRACKS                    AGENCIES               BHASHINI                    EXIT KIT
+         PS-10 screens          PS-01, 03, 04, 09          112, 108, fire, SDRF     ASR, MT, TTS            export • IaC • source
+
+
+   Logical architecture; component choices are open-source defaults that RMC’s IT team may substitute. Optional camera prompts run
+                                                    on an edge box at the hub and are off by default.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                 9
+                                                                                   PeopleWave | Abhaya Proposal
+
+
+
+
+ Layer              Components (open source or open standard; licence)
+ Channels           SvelteKit PWA (MIT) SOS page under 50 kB; Asterisk IVR (GPL-2.0); WhatsApp, SMS,
+                    toll-free and masked-call trunks are proprietary services, each with an open fallback (SMS
+                    keywords, IVR, web page)
+ Devices            Kotlin Android app (Apache-2.0 toolchain), SQLCipher store (BSD-style), Headwind MDM
+                    community (Apache-2.0) kiosk mode; Meshtastic LoRa radios, relays and call points (GPL-3.0
+                    firmware, unmodified; India region 865–867 MHz)
+ Edge hub           Mini-PC with k3s (Apache-2.0) running the core in “Nagara mode”; Mosquitto MQTT
+                    (EPL-2.0); Gammu SMS (GPL-2.0)
+ Core               FastAPI (MIT) services; PostgreSQL (PostgreSQL licence) + PostGIS (GPL-2.0); NATS
+                    JetStream (Apache-2.0); Valkey (BSD-3); Flowable (Apache-2.0) SOPs; Traccar (Apache-2.0)
+                    positions; Valhalla (MIT) routing on OpenStreetMap (ODbL); SeaweedFS (Apache-2.0)
+ Maps, identity     MapLibre GL JS and PMTiles (BSD-3) offline maps; Place IDs over OGC API Features; Open
+                    Location Code (Apache-2.0); Keycloak (Apache-2.0) OIDC with role, Nagara and agency
+                    claims, as built in StartupOS
+ Language           BHASHINI (government platform); fallbacks Whisper (MIT) and IndicTrans2 (MIT), licences
+                    checked on model cards
+ Operations         Prometheus, OpenSearch, Trivy, OWASP ZAP (Apache-2.0); Grafana (AGPL-3.0,
+                    unmodified); Wazuh (GPL-2.0); OpenTofu (MPL-2.0) and Ansible (GPL-3.0) as
+                    infrastructure as code
+ Optional           GStreamer (LGPL), OpenCV (Apache-2.0), ONNX Runtime (MIT), YOLOX (Apache-2.0); no
+ prompts            AGPL Ultralytics models
+
+Licences. No component requires a per-user or per-device software licence; copyleft components
+(GPL/AGPL) are used unmodified as separate services, so RMC can own and extend all
+PeopleWave-written code.
+
+Sovereign deployment and graceful degradation
+Sovereign by default. Production, DR and staging run in the AP State Data Centre or a state
+cloud in India. RMC owns the tenancy, keys and admin accounts; PeopleWave works through a
+logged, MFA-protected bastion. Capacity: the planning peak is 1,000 reports an hour (Section 3);
+we load-test at five times that, targeting under 2 seconds from report to the console, under 3
+seconds to recommend units and at least 99.5% core availability (TARGET).
+
+ Condition                   What keeps working                         Fallback
+
+ Cellular saturated         Mesh carries tasks and positions; call      Police VHF; SMS
+                            points on LoRa
+ Hub loses backhaul          Hub dispatches with local maps and         Syncs later; summary by mesh
+                             routing
+ Core unreachable            All ten hubs dispatch independently        ICCC coordinates by radio
+ Device or call-point        Spares at every hub; heartbeats flag       Maintenance task raised
+ failure                     faults
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                            10
+                                                                                                                 PeopleWave | Abhaya Proposal
+
+
+
+
+           SECTION 6
+
+  6        Triage, Dispatch & Resilience Logic
+
+
+The logic that makes Abhaya work is deliberately plain: published rules, a travel-time model
+and timers, each of which a dispatcher can read, check and override. There is no black-box
+model between a call and a dispatch. Every incident passes through five steps (Exhibit E); only
+the last one acts, and only after a person confirms.
+
+
+      Exhibit E | From Report to Response (five steps; a human decides at step 5)
+
+
+           1 LOCATE                     2 MERGE                    3 TRIAGE                4 RECOMMEND                         5 CONFIRM
+
+
+      Best source wins            Same incident if            Rule table                  Nearest suitable                 Person decides
+      1. Place ID from QR or      same type class             type from channel, button   skill filter (boat, lifeguard,   dispatcher confirms units
+      plate                       within 75 m (fire, crowd:   or keywords                 paramedic, fire)                 ack due in 30 s
+      2. Phone GPS, accuracy      150 m)                      P1: life at risk now        ETA on the event-day             re-send, next unit
+      ≤ 25 m                      within 5 minutes            P2: urgent, stable          graph                            escalation ladder
+      3. Plus Code                or same caller number       P3: hand to PS-03, po-      crowd penalty from PS-01         Closed only with an out-
+      4. Spoken code, read        Count of reports raises     lice                        reserve rule: keep last          come code
+      back                        confidence; un-merge in     P4: hand to PS-04 help      lifeguard
+      5. Else ask: “code on the   one tap                     desk                        Top three with reasons
+      nearest pole?”                                          Dispatcher override,
+      Source and confidence                                   logged
+      stored
+
+
+
+
+        Out: CloudEvents to the ICCC (PS-10) • CAP 1.2 alerts after approval • hand-offs to 108, fire, police, PS-03
+
+
+
+   Planning values (25 m, 75 m, 5 minutes, 30 seconds) are starting settings, tuned with the police and RMC in drills; all are configuration,
+                                                                     not code.
+
+
+
+
+Locate. The location code is the backbone. A QR scan or a keyed plate code gives an exact
+Place ID; phone GPS is used only when its reported accuracy is good enough; a spoken code
+is transcribed and read back (“K T one four, Kotilingala?”). Every incident stores where its
+location came from, so the dispatcher knows how far to trust it. Merge. Ten callers about one
+bather must not become ten incidents. Reports of a compatible type, close in place and time,
+join an existing incident; repeated reports raise its confidence and, for P2 incidents, can raise the
+priority. Merging is automatic but reversible, and every report stays visible in the incident card.
+Triage. The default rule table sets dispatch targets per priority: P1 (drowning, not breathing,
+cardiac arrest, fire, crowd surge) ≤ 60 s with a boat or lifeguard plus 108 and the Nagara
+commander notified; P2 (collapse, heat illness, injury, fight) ≤ 2 min; P3 (missing person, theft,
+harassment) handed to PS-03 or the police desk ≤ 5 min; P4 (information, complaints) passed
+to PS-04 help desks.
+Recommend. Abhaya keeps an event-day routing graph in Valhalla: walking paths with the
+police plan’s closures and one-way flows, emergency roads, and water routes for boats. Walking
+speeds fall in crowded zones using PS-01’s aggregate density (planning values: 60% in amber,
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                  11
+                                                                                                                        PeopleWave | Abhaya Proposal
+
+
+
+
+30% in red, closed in black). For each unit with the right skills it computes the travel time,
+adds a small penalty for busy units, applies the reserve rule (never take a compartment’s last
+lifeguard or boat unless a P1 has no alternative) and shows the best three with reasons.
+Acknowledge and escalate. A dispatch is not done until the unit says so (Exhibit F). Mesh tasks
+use a compact format of about 40 bytes (T I0612 P1 DRN KT-14 B2, answered by A I0612 B2),
+well within one LoRa packet.
+
+
+      Exhibit F | Acknowledgement and Escalation Ladder (P1 incident; planning timings)
+
+                         dispatch              1:00 next unit                                       ETA + 2 min, not on scene:
+                           sent                   offered                                            supervisor calls the unit
+
+       Responder task
+                                    0:30 no ack:                ETA: on scene
+                                      re-send                     expected
+
+                       P1: Nagara commander                                                                                             P1 still open:
+                           notified at once                                                                                           ICCC duty officer
+
+            Escalation
+                                           supervisor alerted
+                                          with the incident card
+
+
+                                  push                          VHF voice by the supervisor
+
+             Channels                                                             App push and mesh go out together; SMS follows if neither
+                                       mesh
+                                                                                  is acknowledged within 10 s; from 1 minute a person takes
+                                         SMS                                      over on voice radio.
+
+
+
+                          0 min                    1 min                  2 min                3 min                 4 min                5 min       10 min
+
+
+
+           Timings are planning defaults per priority, set with the police and emergency services and stored as configuration.
+
+
+
+
+Evaluation methodology. Abhaya needs no historic incident log: its rules are checked in three
+rounds: tabletop and synthetic load with recorded calls in seven languages and duplicated reports;
+field drills at Kotilingala in February and from March to June 2027, with role-played casualties,
+mesh-only periods and a network cut; and live pilot incidents at Maha Shivaratri. Each metric
+below is reported per channel and per language with sample sizes.
+
+ Metric                              Definition                                                                                               Pilot target
+
+ Location resolved                   Incidents with a Place ID, GPS fix or Plus Code before                                                       100%
+                                     dispatch
+ Merge precision /                   Merged pairs that were truly one incident / true                                                     ≥ 95% / ≥ 90%
+ recall                              duplicates that were merged
+ Recommendation                      Dispatches where the dispatcher chose a top-three unit                                                       ≥ 80%
+ accepted
+ ETA error                           Median absolute difference between predicted and actual                                                      ≤ 60 s
+                                     arrival
+ Mesh delivery                       Tasks acknowledged over mesh within 60 s during                                                              ≥ 95%
+                                     mesh-only drills
+
+All targets above are TARGETs. The logic never dispatches, closes or announces on its own, never
+identifies a person and never changes a priority without a visible reason.
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                          12
+                                                                                                                PeopleWave | Abhaya Proposal
+
+
+
+
+            SECTION 7
+
+  7         Field Operations, Users & Accessibility
+
+
+Field reliability decides this problem statement: a plate must be readable at dusk by a tired
+visitor, a call point must survive June rain, and dispatch must work when the phone network is
+full.
+Location code plates. Reflective, high-contrast plates (about 20 by 15 cm; material fixed after
+weathering tests) at about 2.2 m on poles, pillars and towers, roughly every 30 m along the
+steps and at every facility and junction: a planning density of 160 per compartment and 30
+per junction. Each shows the code, a QR to the SOS page, the helpline, a Plus Code and
+అభయ. Codes come from the PS-09 gazetteer and avoid ambiguous characters (no 0/O or 1/I)
+(Exhibit G). Panic call points are weatherproof solar posts with a large red button, strobe
+and buzzer on LoRa (or wired where ducting exists); a two-second press-and-hold avoids
+accidental triggers, an amber light confirms help is coming, and a heartbeat every five minutes
+turns a dead unit into a maintenance task.
+
+
+       Exhibit G | Plate, Poster, Call Point and Signage (one code, many ways to ask for help)
+
+      Location code plate (schematic)                                  QR SOS poster                        Panic call point
+                                                                                                                                   solar panel
+
+
+                                                                           ఆపదలో ఉన్నారా?                                          amber light:
+          అభయ ABHAYA
+                                                                           స్కాన్ చేయండి                                           help is coming
+          స్థా న సంకేతం     location code
+                                                                           मुसीबत में? स्कै न करें                                 press and hold 2 s
+                                                                                                                నొక్కండి
+
+
+         KT-14                                                             In danger? Scan for help
+
+                                                                                                              SOS • KT-14
+                                                                                                                                   LoRa, heartbeat
+                                                                                                                                   every 5 min
+
+          Kotilingala • step block 14 • Plus Code • toll-free help
+
+
+
+      reflective, about 2.2 m high, every 30 m                                                                             buzzer and strobe
+                                                                                                                           draw attention
+      same code on WhatsApp, IVR, maps and PA                                 no app • works on 2G
+
+
+
+
+        “Emergency help” signage in seven languages, beside each call point and dispatch post
+
+
+              అత్యవసర సహాయం                             आपातकालीन सहायता                      ୁ ରୀ ସହାୟତା
+                                                                                             ଜର                            அவசர உதவி
+
+
+                 ತುರ್ತು ಸಹಾಯ                               आपत्कालीन मदत                   Emergency Help                    Helpline • 112
+
+
+
+               Schematic plate, poster and call point; codes are placeholders and the QR patterns are decorative, not scannable.
+
+
+
+
+Deployment pattern. Per compartment: plates, two call points, tower SOS buttons, mesh relays,
+two supervisor radios and two handsets; per junction a handset, a radio and plates; per Nagara
+an edge hub with two consoles (Exhibit H). Boats and lifeguards come from the departments;
+Abhaya equips them.
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                   13
+                                                                                                                                  PeopleWave | Abhaya Proposal
+
+
+
+
+      Exhibit H | Deployment Layout (typical compartment; schematic, not to scale)
+
+                             to ICCC and state cloud
+                                                                                       police post and junction plates                  Legend
+                                                                   P
+                                                                                                                                              Location code plate
+
+
+
+
+                                                                approach from Nagara
+         Nagara edge hub                  అభయ
+         two dispatch consoles • mesh gateway •                                                                                               Panic call point
+         SMS modem • PA bridge                                                                                    Medical camp
+                                                                                                                                              Lifeguard tower with
+                                                                                                                                        T
+                                                                                                                                              SOS button
+
+                                                                                                                                              Rescue boat with
+                                                                                                                                        B
+                                                                                                                                              mesh radio
+                                 Fire       108                                                       ghat road, emergency lane
+                                                                                                                                              Mesh relay node
+              Compartment n − 1                            Compartment n                                    Compartment n + 1
+                                                                                                                                              Responder or
+                                                                                                                                              supervisor
+
+
+                                                                                                                                              LoRa mesh link
+               T                                       T                               T                      T
+
+                                                                                                                                              Safe-bathing
+                                                                                                                                              barricade
+
+                                                                                                                                              Staging on the
+                                                                                                                                        108
+                                                                                                                                              emergency lane
+
+
+                                                                                                                                        P     Police post
+                        B1                                                             B2                                   B3
+       River Godavari
+
+
+
+      Schematic only; actual plate, call-point, relay and staging positions will be fixed with RMC, the police and the PS-09 GIS layer.
+
+
+
+
+Users and roles. Abhaya follows the existing command chain; each role sees only what it needs.
+
+ Role (where)                                                   What Abhaya gives them
+ Dispatcher, police or RMC (Nagara                              Queue, map, recommendations, one-press dispatch, alert templates
+ hub)
+ Nagara commander (hub, field)                                  P1 notifications, open incidents and timers, override authority
+ Sector supervisor (compartment)                                Mesh radio with tasks and acknowledgements; own teams; VHF
+ Responders (towers, boats, 108, fire,                          App or radio: task, place, route, one-press status
+ camps)
+ ICCC duty officer (PS-10)                                      City-wide view, escalations, approval of public alerts
+ PeopleWave cell (ICCC, field)                                  Monitoring, spares, mesh and call-point maintenance
+
+Training and drills. Ten bilingual SOP cards drafted with the police, RMC, 108 and fire services.
+Three hours hands-on for dispatchers, 45 minutes for responders, 20 minutes for volunteers;
+train-the-trainer in Telugu. No dispatch post opens without a trained dispatcher on each
+shift. Accessibility-aligned. The SOS page needs no typing (large icon buttons, high contrast,
+screen-reader labels), designed to WCAG 2.1 AA, GIGW 3.0 and IS 17802; the voice line serves
+low-literacy and visually impaired users, SMS and the web page serve deaf users, and call
+points give light and sound feedback. Full WCAG conformance needs manual testing with
+assistive technologies and expert review, commissioned before scale-up.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                                14
+                                                                                PeopleWave | Abhaya Proposal
+
+
+
+
+         SECTION 8
+
+  8      Privacy, Security & Compliance
+
+
+Abhaya handles calls for help and the positions of responders. The principle is simple: collect
+what is needed to send help, show it only to those sending help, and delete it on a published
+schedule. Abhaya watches places, not people.
+Lawful basis (design alignment, not legal advice; RMC’s legal team to confirm). Handling
+an SOS aligns with the legitimate uses in s.7 of the Digital Personal Data Protection Act 2023:
+responding to a medical emergency involving a threat to life or health (s.7(f)) and ensuring
+safety or providing assistance during a disaster or breakdown of public order (s.7(h)) (Gazette).
+Sharing phone location on the SOS page is optional and explained in one line in the caller’s lan-
+guage. On-duty position sharing by responders aligns with the employment-related legitimate
+use (s.7(i)) and is limited to duty hours by design. The DPDP Rules 2025 apply from the pilot
+onwards (PIB; MeitY).
+
+ Data item                     Purpose and who can see it                           Kept until (proposed)
+
+ Caller phone number           Callback and SMS updates; dispatchers see a          Hashed 30 days after
+                               masked number with a call button                     closure, unless a police
+                                                                                    case needs it
+ Report, place, optional       Handling that incident only; the Nagara’s            Voice deleted 7 days
+ phone location, voice         dispatchers and the agency receiving the             after closure; record
+ note                          hand-off                                             sealed
+ Responder on-duty             Recommending units; dispatchers and                  30 days for after-action
+ positions                     supervisors; off-duty positions are never            review, then
+                               collected                                            aggregated
+ Camera prompts (only          Type, camera, zone and time; the operator looks      30 days, then counts
+ if approved)                  at the live view; Abhaya stores no video or stills   only
+ Aggregates and logs           ICCC, PS-01 and planning (non-personal);             Aggregates kept; logs
+                               security audit                                       ≥ 180 days, ≥ 1 year
+                                                                                    where Rule 8(3)
+                                                                                    applies
+
+Security controls. Role-, Nagara- and agency-aware access with MFA; device binding and
+remote wipe; encrypted mesh channels with rotated keys; TLS 1.3 and AES-256 at rest with keys
+under RMC’s control; masked calling; a hash-chained audit log of every view, dispatch, override
+and alert; rate limits and heartbeats against hoaxes and tampering. Medical fields are limited to
+hand-over notes; clinical records stay with health services. VAPT by a CERT-In-empanelled
+auditor before the pilot and before scale-up. Logs are kept 180 days, clocks synchronise to NIC
+or NPL servers and incidents are reported to CERT-In within six hours, per its 2022 Directions
+(CERT-In). DPDP Rule 8(3) requires certain personal data and processing logs to be kept for
+at least one year for specified purposes; Abhaya keeps these in a sealed archive and deletes
+everything else as early as the schedule allows.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       15
+                                                                                      PeopleWave | Abhaya Proposal
+
+
+
+
+Sector rules. Public alerts follow CAP 1.2, the basis of NDMA’s SACHET (OASIS; PIB), within
+the authority RMC and the police delegate. Mesh radios use the 865–867 MHz range Mesh-
+tastic sets for India (Meshtastic), with type approvals and power settings confirmed before
+procurement. SMS templates are DLT-registered. Missing children go at once to PS-03 and the
+police child desk under the Juvenile Justice Act (JJ Act).
+
+Compliance with concept-note §10
+
+
+ §10 requirement              Abhaya position                                                    Documented
+                                                                                                 before
+                                                                                                 deployment
+ Data-protection and          DPDP Act and Rules; CERT-In Directions; AP government IT           Privacy note,
+ cybersecurity compliance     norms as advised by RMC                                            security plan,
+                                                                                                 VAPT report
+ Collection limited to        Minimal fields; optional caller location; responder positions      Data inventory,
+ legitimate needs             on duty only; published schedule                                   retention schedule
+ No facial recognition or     No facial recognition, identification or tracking of the public;   Signed design
+ intrusive processing         camera prompts off by default, enabled only with explicit          statement,
+ without explicit approval    written approval, alert-to-human only, no video stored             configuration audit
+ Open standards,              OpenAPI 3.1 REST, CloudEvents, CAP 1.2, OGC API                    API documentation
+ documented APIs              Features, OIDC; Pushkara Interop Profile                           and sandbox
+ Data ownership               RMC owns all data; PeopleWave processes it only on RMC’s           Data processing
+                              instructions                                                       agreement
+ Software and IP rights       PeopleWave retains platform IP, as the challenge terms             Licence agreement
+                              provide; RMC gets a perpetual, royalty-free licence for RMC
+                              and AP government use; RMC’s configurations and data are
+                              RMC’s
+ Licensing                    OSI-licensed open-source components; no per-user or                Software bill of
+                              per-device licences; proprietary telecom and WhatsApp              materials
+                              services labelled, with open fallbacks
+ Hosting and access           AP State Data Centre or state cloud in RMC’s tenancy; role         Hosting plan,
+                              matrix, MFA, bastion-only vendor access, logged break-glass        access matrix
+ Backups                      Encrypted daily backups, continuous log archiving,                 Backup and DR
+                              second-site copy; restore drills; recovery point ≤ 15 min,         runbook
+                              recovery time ≤ 4 h (TARGET); hubs keep local copies
+ Incident response            24x7 on-call through the event; CERT-In reporting within six       Incident plan,
+                              hours; breach intimation as the DPDP Rules require                 contact tree
+ Exit and handover            Export in open formats, infrastructure as code, source code        Exit plan
+                              handover or escrow, runbooks and credentials to RMC;
+                              certified deletion of vendor copies
+ DPIIT recognition            To be furnished before any work order, if required                 Certificate, when
+                                                                                                 issued
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                16
+                                                                                 PeopleWave | Abhaya Proposal
+
+
+
+
+         SECTION 9
+
+  9      Integration, Interoperability & Sustainability
+
+
+Abhaya is one part of RMC’s command-and-control environment, not another silo. It speaks
+the Pushkara Interop Profile, a short, open, vendor-neutral profile that every PeopleWave
+track follows and that any other team can adopt, so RMC can combine winning solutions from
+different teams:
+ ■ Place IDs: one gazetteer (Nagara, compartment, ghat, facility, asset, junction) published by
+   PS-09 as GeoJSON and OGC API Features; Abhaya’s location codes are these IDs, with Plus
+   Codes for ad-hoc points.
+ ■ Events: CloudEvents 1.0 JSON envelopes on the bus or as signed webhooks, typed
+   in.gov.ap.rmc.pushkaralu.<track>.<entity>.<verb>.v1.
+ ■ Alerts: CAP 1.2 for anything meant for the public or other agencies; APIs: OpenAPI 3.1
+   REST, OAuth2 client credentials through the RMC Keycloak, ISO 8601 times in IST with
+   offset.
+ ■ Privacy tiers on every event (public, aggregate, operational, personal); personal data
+   never leaves the owning track without a lawful purpose. Health: every service exposes
+   /health and a heartbeat event for the ICCC.
+
+ Event type (after prefix)        Producer       Consumers       Tier          Example fields
+ sos.incident.created.v1          Abhaya         PS-10           operational   id, type, priority, place_id,
+                                                                               reports, time
+ sos.incident.dispatched.v1       Abhaya         PS-10           operational   id, unit kinds, ETA seconds
+ sos.incident.closed.v1           Abhaya         PS-10, PS-01    aggregate     id, type, outcome code,
+                                                                               durations
+ sos.unit.status.v1               Abhaya         PS-10           operational   unit, kind, status, on-duty
+                                                                               position
+ sos.alert.issued.v1              Abhaya         PS-04, PS-10    public        CAP 1.2 alert, area as Place IDs,
+                                                                               expiry
+ sos.handoff.lostperson.v1        Abhaya         PS-03           personal      place_id, description, masked
+                                                                               callback
+ sos.hotspot.cell.v1              Abhaya         PS-01, 09, 10   aggregate     cell, hour, counts by type
+ crowd.zone.density.v1            PS-01          Abhaya          aggregate     zone, persons per m2 , level
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                          17
+                                                                              PeopleWave | Abhaya Proposal
+
+
+
+
+ Track                    What Abhaya exchanges (any team’s solution for that track)
+
+ PS-01 Crowd              Density in, for routing penalties and surge incidents; incident hotspots out, as
+                          aggregates
+ PS-03 Lost persons       Missing-person reports handed over with the minimum fields; no other
+                          personal data shared
+ PS-04 Information        Help requests passed to help desks; approved CAP alerts and “nearest help
+                          point” data out
+ PS-05 Mobility           Road closures and emergency lanes in, for ambulance routing; incident-related
+                          diversions out as CAP
+ PS-08 Water quality      Bathing-water alerts in, so a dispatcher can issue an approved bathing-closure
+                          alert
+ PS-09 GIS                Place IDs and plate positions in; incident hotspot layer out
+ PS-10 ICCC               Incident, unit and alert events; health of every service, call point and mesh
+                          relay
+ PS-11 Works and          Call points, plates and relays as assets; faults out as maintenance tasks
+ assets
+
+Emergency agencies. Abhaya does not replace ERSS-112, the national emergency response
+system (MHA), or the 108 and fire control rooms. We propose to integrate through the interfaces
+those agencies approve, subject to RTGS and departmental approval: hand-in of 112 calls located
+at Pushkaralu sites, hand-off of incidents to 108, fire and SDRF with the place and unit status,
+and a read-only incident view for the police control room. Until approved, the fallback is a
+dispatcher at the Nagara hub who relays by phone or radio, with the hand-off time recorded.
+Post-event use. Plates, call points and mesh relays are permanent ghat assets. After Pushkaralu,
+Abhaya runs in “festival mode” for Maha Shivaratri, Karthika masam and Dasara, and in “flood
+mode” for Godavari flood season, when mesh radios and location codes help boat teams and
+relief camps. The same console can serve RMC’s everyday civic emergencies.
+Handover and exit. RMC receives an exit kit: full data export in open formats (CSV, GeoJSON,
+JSON events), the infrastructure as code (OpenTofu and Ansible) to rebuild the stack, the
+source code of PeopleWave-written services by handover or escrow, runbooks, SOP cards and
+admin credentials. A handover rehearsal is part of the post-event milestone. After it, the system
+passes to RMC’s IT cell under a cancellable annual maintenance arrangement (Section 12).
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                     18
+                                                                              PeopleWave | Abhaya Proposal
+
+
+
+
+         SECTION 10
+
+ 10      Implementation Plan & Timeline
+
+
+The plan follows the concept note’s calendar and front-loads what cannot be rushed: the
+location-code survey, agency interfaces, SOPs and drills. Delivery risk is low: four core services
+on mature open-source components, rules as configuration, the same containers at edge and
+core, and a common platform layer shared with PeopleWave’s other tracks.
+
+ Date or period          Milestone                       PeopleWave deliverable
+
+ 15 Oct 2026             Launch of the challenge         PS-02 selected; questions prepared
+ 26 Oct 2026             Clarification session           Questions on sites, agency interfaces, radio use
+                                                         and ICCC
+ 7 Nov 2026              Last date for submission        This proposal and supporting material
+ 10 Nov 2026             Pre-screening and validation    Documents and clarifications on request
+ 12 Nov 2026             Demo and pitch day              Working prototype of the core loop (below)
+ 15 Nov 2026             Results                         –
+ Nov 2026 – Jan          Develop and integrate           Console, intake, SOS page (Nov); routing,
+ 2027                                                    timers, mesh, IVR (Dec); call points, CAP,
+                                                         ICCC events, SOPs, VAPT, Kotilingala code
+                                                         survey (Jan)
+ Feb 2027                Pilot readiness                 Plates, call points and relays installed and
+                                                         range-tested; training; two dry runs
+ 6 Mar 2027 (Maha        Live pilot, Kotilingala model   Hub dispatch, field kits, equipped boats and
+ Shivaratri)             compartment                     towers, daily KPIs
+ Mar – Jun 2027          Evaluate, refine, phase         Pilot report; survey and procurement for 68
+                         deployment                      compartments, 20 junctions, 10 Nagaras; load
+                                                         test; VAPT re-test; three joint drills, one
+                                                         mesh-only
+ 26 Jun – 7 Jul 2027     Twelve-day operation from       24x7 operations cell, field engineers, daily KPI
+                         the ICCC                        reports
+ Jul 2027                De-rig and handover             Post-event report; handover rehearsal; deletion
+                                                         per schedule
+
+
+Pitch-day demonstration plan
+On 12 November we run Exhibit C on real devices with synthetic data: (1) QR SOS from a
+printed plate; (2) a Telugu IVR call; (3) a LoRa panic button; (4) the three merge into one P1;
+(5) confirm units, acknowledgements arrive on mesh and handset; (6) an unacknowledged
+task escalates; (7) a CAP alert and events on a mock ICCC screen; (8) cellular and Wi-Fi off,
+dispatch continues over mesh. We state plainly what is prototype and leave API documentation
+and a sandbox.
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                   19
+                                                                              PeopleWave | Abhaya Proposal
+
+
+
+
+         SECTION 11
+
+ 11      Pilot Plan & Success Metrics
+
+
+Scope. PS-02 is one of the five problem statements the concept note schedules for the live
+pilot at the Kotilingala model compartment around Maha Shivaratri, Saturday 6 March 2027
+(ABP Live). We propose one Nagara edge hub with two dispatch consoles (at Kotilingala or
+in the ICCC), two compartment kits covering the model compartment and its neighbour (320
+plates, four panic call points, tower SOS buttons, mesh relays, supervisor radios and responder
+handsets), two junction kits on the main approaches, ten trackers or radios for boats, lifeguards
+and ambulances, the QR SOS page, WhatsApp and toll-free line, and a feed to the ICCC or a
+standalone screen. Positions, hours and staffing are fixed with RMC, the police, 108 and fire
+services at the January survey.
+Drills and baseline. Two February dry runs (one at night, one with cellular data switched
+off on all responder devices) and a scripted drill on the pilot day itself, so that P1 metrics
+are measured even if no real P1 occurs. Today’s response times are rarely recorded; the first
+drill, run with radios and phones only, gives the baseline. All figures below are TARGETs; RMC
+finalises acceptance criteria before the pilot.
+
+ Measure                               Pilot target     How measured
+
+ Report to dispatch, median               ≤ 60 s        First report timestamp to dispatcher confirmation
+ Dispatch to arrival in the              ≤ 5 min        Confirmation to “on scene” press, checked
+ compartment, median                                    against drill observers
+ Incidents with a resolved                 100%         Location source field on every incident
+ location
+ Acknowledgement within              ≥ 95% of tasks     Task and acknowledgement timestamps
+ 30 s
+ Mesh delivery in mesh-only         ≥ 95% within 60     Scripted tasks sent and acknowledged over LoRa
+ drills                                   s             only
+ Duplicate merging                   ≥ 95% precision    Audit of merged incidents after each day
+ SOS page load on 2G                       ≤5s          Throttled tests on low-end phones at the site
+ Call-point uptime                        ≥ 99%         Heartbeats over the pilot window
+ Core availability                       ≥ 99.5%        Monitoring; hubs keep dispatching if the core is
+                                                        unreachable
+ Dispatcher and responder                ≥ 4 of 5       Short structured debrief after each shift
+ feedback
+
+
+   Go/no-go for scale-up. Every P1 drill dispatched within target with an acknowledged unit;
+   no incident lost between channels; mesh-only operation demonstrated; no open critical or high
+   security finding; the KPIs met or a remediation plan accepted by RMC; and confirmation from the
+   police, 108 and fire services that the SOPs and hand-offs work in practice.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                   20
+                                                                              PeopleWave | Abhaya Proposal
+
+
+
+
+         SECTION 12
+
+ 12      Indicative Cost & Commercial Model
+
+
+All figures are indicative; to be refined with the department; exclude GST, and exclude civil
+works, poles, CCTV, boats, ambulances, electricity and staff salaries. Hardware comes from
+established OEMs and system integrators, named partners confirmed before the pilot; unit
+prices are planning assumptions to be replaced by quotations. Optional camera prompts are
+not costed; if approved, they reuse existing cameras and PS-01 edge capacity.
+
+ Line item (| lakh)                                                             Pilot         Pushkaralu
+                                                                        (Kotilingala)       (incremental)
+
+ Kits, hub/compartment/junction/tracker: pilot 1/2/2/10;                        5.88               106.84
+ scale-up 9/66/18/140
+ Spares: 10 handhelds, 20 radios, 2 laptops                                        –                 3.70
+ Configuration, localisation, integration, load tests                           7.00                16.00
+ Security testing, empanelled auditor (pass-through)                            1.50                 3.00
+ State-cloud hosting (3 months; then 4 months, with DR)                         0.90                 2.40
+ IVR, SMS, WhatsApp, masked calls (pass-through)                                0.60                 4.50
+ BHASHINI (government platform; to be confirmed)                                0.00                 0.00
+ Training and drills                                                            1.50                 6.00
+ Set-up, operations cell, 24x7 support                                          2.00                12.00
+ Subtotal                                                                      19.38               154.44
+ Contingency (10%)                                                              1.94                15.44
+ Total                                                                         21.32               169.88
+
+
+ Kit                        Contents                                                            Unit cost
+
+ Nagara edge hub            Edge mini-PC, UPS, 2 console laptops, 2 mesh gateway or            |2.41 lakh
+                            relay nodes with solar and mast, SMS modem, PA and CAP
+                            interface
+ Compartment kit            2 responder handhelds, 2 supervisor mesh radios, 2 panic call      |1.04 lakh
+                            points, 160 location plates, 20 QR SOS posters, 2 power banks
+ Junction kit               1 handheld, 1 mesh radio, 30 location plates, 10 posters, 1       |0.295 lakh
+                            power bank
+ Unit tracker               Rugged waterproof GPS mesh radio for a boat, lifeguard or          |0.08 lakh
+                            vehicle without a staff handset
+
+Planning prices (|): mini-PC 70,000; UPS 15,000; laptop 55,000; solar mesh relay 15,000; SMS
+modem 8,000; PA interface 8,000; handheld 14,000; mesh radio 6,000; call point 15,000; plate
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                   21
+                                                                              PeopleWave | Abhaya Proposal
+
+
+
+
+150; poster 300; power bank 2,000. Pilot and scale-up together give 10 hubs, 68 compartment
+kits, 20 junction kits, 150 trackers and 11,480 plates.
+Messaging. At the planning load of 10,000 reports a day, three status messages per report for
+twelve days at Meta’s India rate of |0.115 per utility message (Meta) cost about |0.41 lakh; the
+other |4.09 lakh covers toll-free minutes, SMS and masked calls at rates to be confirmed.
+Unit economics. At 8–10 crore footfall the Pushkaralu figure costs about 17–21 paise per
+pilgrim, all-in; pilot and Pushkaralu together come to |191.20 lakh (|1.91 crore). Plates, call
+points, relays and hubs remain as permanent ghat safety infrastructure.
+Capex-light option. Renting the 150 scale-up handhelds and 18 hub laptops for two months
+(planning rates |2,500 per handheld and |4,000 per laptop a month) replaces |30.90 lakh of
+purchases with |8.94 lakh of rental, saving |21.96 lakh, or |24.15 lakh with contingency: a
+Pushkaralu total of |145.73 lakh (|1.46 crore). RMC keeps all fixed assets.
+After the event. Festival and flood mode costs about |13.00 lakh a year: hosting |3.00 lakh,
+support for four festivals and the flood season |6.00 lakh, messaging |1.50 lakh, replacements
+|1.50 lakh, training |1.00 lakh.
+Commercial model. A fixed price for the pilot, with suggested milestones of 40% on installation
+and training sign-off, 40% on pilot completion and 20% on acceptance of the pilot report; for
+scale-up, 40/40/20 on installation, the twelve-day operation and handover, with usage, hosting
+and security testing at actuals; then a cancellable annual maintenance arrangement. Funding
+can combine RTIH pilot support, RMC and departmental budgets and CSR sponsorship of
+plates and call points (concept note §9).
+
+                          Status quo                               With Abhaya
+
+ Location                 “Near the steps”; landmarks              Spoken code on every pole and step
+                          unknown to visitors                      block; QR and call points carry the
+                                                                   place
+ Reporting                Several numbers and chat groups; no      One queue; duplicates merged;
+                          acknowledgement                          acknowledgement and escalation
+ Dispatch                 Radio roll call to find a free, nearby   Nearest suitable unit by travel time;
+                          team                                     one-press dispatch
+ Network failure          Coordination stops when phones fail      Mesh radios and edge hubs keep
+                                                                   dispatch running
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      22
+                                                                                PeopleWave | Abhaya Proposal
+
+
+
+
+         SECTION 13
+
+ 13      Risks & Mitigations
+
+
+
+ Risk                                  Rating      Mitigation
+
+ Mobile networks saturate at            High       Mesh radios and call points on LoRa; edge hubs
+ peak hours                                        dispatch locally; police VHF; no responder step
+                                                   depends on the public network
+ A P1 incident is missed or             High       One queue for all channels; unacknowledged tasks
+ lost between channels                             escalate; daily audit of channel logs against incidents
+ Agency interfaces (112, 108,          Medium      Hub dispatcher relays by phone or radio, hand-off time
+ fire) not approved in time                        recorded; open-standard interfaces ready to switch on
+ Hoax calls or misuse of               Medium      Press-and-hold, rate limits, number checks; nearby staff
+ panic points                                      confirm before large deployments; P1 water calls are
+                                                   never delayed
+ Location codes missing,               Medium      Survey with PS-09 and police; IVR read-back; GPS and
+ damaged or misread                                Plus Code fallbacks; weekly plate checks
+ Wrong unit recommended                Medium      Position age shown; closures loaded daily from the
+ (stale positions, closed                          police plan; dispatcher confirms every dispatch
+ paths)
+ Mesh coverage gaps or                 Medium      Range-tested relay siting; compact messages; channel
+ congestion                                        plan per Nagara; VHF fallback; mesh-only drills
+ Dispatchers or responders             Medium      Short modules, SOP cards, drills; staffing from pilot
+ overloaded or untrained                           data; P4 requests to PS-04; floor support at hubs
+ Privacy breach or misuse of           Medium      On-duty positions only; masked numbers; role-based
+ positions                                         access; encryption; audit log; VAPT
+ Heat, rain, power cuts or             Medium      IP-rated enclosures, solar and battery, UPS; standard
+ hardware delays                                   parts from several OEMs ordered early; rental fallback;
+                                                   spares at hubs
+ Camera prompts not                      Low       Abhaya does not depend on them; if approved, shadow
+ approved, or noisy if                             mode first with a published false-alert rate
+ approved
+ BHASHINI slow or                        Low       Keypad IVR menus, cached prompts, multilingual
+ unavailable                                       operators
+
+
+   Residual risk. Abhaya shortens the time to send help; it cannot shorten the time a boat needs to
+   cross water or a team needs to move through a dense crowd, and it does not prevent incidents. Its
+   measures cover reported incidents only; the pilot will compare Abhaya’s records with police and
+   108 logs to estimate incidents that never reached any channel.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                        23
+                                                                                 PeopleWave | Abhaya Proposal
+
+
+
+
+          SECTION 14
+
+ 14       Alignment to Evaluation Criteria
+
+
+The concept note lists the Stage 1, 2 and 3 criteria without published marks. The table maps
+every criterion to where this proposal addresses it.
+
+  Stage      Criterion                        How Abhaya addresses it                               Section
+
+      1      Eligibility and valid entity     Startup (newly incorporated LLP) and MSME,              2
+                                              Udyam UDYAM-TN-02-0433641, LLPIN
+                                              ADB-4518; DPIIT recognition to be furnished
+                                              before any work order, if required
+      1      Completeness of the              Solution, architecture, privacy, plan, pilot, cost,    2–13
+             application                      risks and entity details in one document
+      1      Relevance to the selected        Single entry for PS-02; other tracks appear only       1, 3
+             problem statement                as vendor-neutral integration points
+      1      Originality, clarity and         Designed for Pushkaralu’s §10 rules: spoken             4
+             alignment with objectives        location codes, merged multi-channel SOS,
+                                              human-confirmed dispatch, no facial
+                                              recognition
+      2      Innovation and originality       Location code on every step block, LoRa panic          4, 6
+                                              points and mesh dispatch, duplicate merging,
+                                              crowd-aware travel-time recommendations,
+                                              escalation ladder
+      2      Technical feasibility            Open-source stack, four core services, edge             5
+                                              hubs, sovereign hosting, load test at five times
+                                              the planning peak
+      2      Problem-solution                 Every gap in Exhibit A mapped to a capability          3, 4
+             alignment
+      2      Scalability and                  Same pattern from one compartment to 68                5, 9
+             interoperability                 compartments, 20 junctions and 10 Nagaras;
+                                              Pushkara Interop Profile, CloudEvents, CAP 1.2,
+                                              OGC API Features
+      2      Expected impact                  Report-to-dispatch and dispatch-to-arrival              11
+                                              times, located incidents, acknowledgement rate,
+                                              mesh delivery
+      2      Implementation readiness         Pitch-day prototype, month-by-month plan,              1, 10
+                                              StartupOS (built and deployed, not yet formally
+                                              approved)
+      2      Cost-effectiveness and           |21.3 lakh pilot, |1.70 crore Pushkaralu, 17–21         12
+             sustainability                   paise per pilgrim, capex-light option, |13.0 lakh
+                                              a year afterwards
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         24
+                                                                                PeopleWave | Abhaya Proposal
+
+
+
+
+  Stage      Criterion                        How Abhaya addresses it                            Section
+
+     2       Field reliability in crowds;     Degradation table, solar call points with            5, 7, 9
+             ease of maintenance              heartbeats, mesh relays, spares; device
+                                              management, standard parts, festival and flood
+                                              modes
+     3       Clarity of solution and          Exhibits A to C: the problem, the console, a          3, 4
+             understanding of the             second-by-second incident
+             problem
+     3       Demonstrated                     Eight-step live demonstration, including               10
+             functionality and maturity       mesh-only dispatch; prototype and production
+                                              parts stated plainly
+     3       Feasibility in high-footfall     Planning peak of 1,000 reports an hour;               5, 7
+             conditions                       deployment pattern per compartment;
+                                              operation without cellular networks
+     3       Benefits, measurable             KPI table with measurement method; go/no-go          11, 7
+             outcomes, relevance to           criteria; roles for police, RMC, 108, fire, SDRF
+             departments                      and the ICCC
+     3       Integration, scalability,        ICCC, PS-01/03/04/05/08/09/11 and agency             9, 10
+             reliability and timeline         interfaces; official calendar
+     3       Data protection, privacy,        DPDP Act and Rules, CERT-In Directions, CAP           7, 8
+             cybersecurity, accessibility,    1.2, radio rules, §10 compliance table,
+             legal compliance                 accessibility-aligned design
+     3       Cost-effectiveness,              BOQ, unit economics, post-event opex,                  12
+             maintenance and                  status-quo comparison
+             sustainability
+     3       Capability to implement,         AP-local team in Rajamahendravaram;                   1, 9
+             demonstrate, support and         StartupOS; shared platform team; 24x7 support
+             maintain                         through the twelve days; continuity afterwards
+     3       Roadmap to the Maha              Calendar to 6 March 2027 at the Kotilingala          10, 11
+             Shivaratri pilot                 model compartment
+
+
+
+
+                                                                                   Bhargav Nanekalva
+                                                           Founder & CEO, PeopleWave Solutions LLP
+                D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East Godavari, Andhra Pradesh – 533124
+                                                    bhargav@peoplewave.org • +91-9113536167 • peoplewave.org
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                        25
+                                                                                    PeopleWave | Abhaya Proposal
+
+
+
+
+         ANNEX
+
+  §
+         Sources
+
+
+ [1] East Godavari District, Godavari Pushkaralu 2027.
+     https://eastgodavari.ap.gov.in/godavari-pushkaralu-2027/
+ [2] The Hindu, AI to help manage crowd during 2027 Pushkaralu, Aug 2026. thehindu.com/. . . /article71388987
+ [3] Times of India, Rs 4,000 crore works for Pushkaralu 2027, Aug 2026.
+     timesofindia.indiatimes.com/. . . /133520365
+ [4] Times of India, 373 ghats and tent cities planned, Feb 2026. timesofindia.indiatimes.com/. . . /128822260
+ [5] Times of India, Early start to Pushkaralu works, Jan 2026. timesofindia.indiatimes.com/. . . /127318995
+ [6] Times of India, Infrastructure push across six districts, Jun 2026. timesofindia.indiatimes.com/. . . /131470438
+ [7] MHA, Rajya Sabha reply on the Pushkar Ghat stampede, 5 Aug 2015.
+     https://mha.gov.in/MHA1/Par2017/pdfs/par2015-pdfs/rs-050815/1827.pdf
+ [8] The Hindu, Stampede at Pushkar ghat, Jul 2015. thehindu.com/. . . /article7420848
+ [9] NDTV, Stampede at Godavari Pushkaralu, Jul 2015. ndtv.com/. . . /781220
+[10] PIB, Maha Kumbh 2025 backgrounder, Feb 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/feb/doc2025226509201.pdf
+[11] ABP Live, Maha Shivratri 2027 date. news.abplive.com/. . . /1827282
+[12] Gazette of India, Digital Personal Data Protection Act 2023 (s.7).
+     https://egazette.gov.in/WriteReadData/2023/247847.pdf
+[13] PIB, Digital Personal Data Protection Rules 2025, Nov 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
+[14] MeitY, DPDP Rules explanatory note.
+     https://www.meity.gov.in/static/uploads/2024/02/177897517eb68c21f247bc3247a2f506.pdf
+[15] CERT-In, Directions under section 70B(6), 28 Apr 2022.
+     https://cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+[16] OASIS, Common Alerting Protocol Version 1.2, 1 Jul 2010.
+     https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html
+[17] PIB, SACHET and cell-broadcast alerts, 29 Apr 2026.
+     https://www.pib.gov.in/PressReleasePage.aspx?PRID=2256706
+[18] Meshtastic, LoRa configuration and region table (India 865–867 MHz).
+     https://meshtastic.org/docs/configuration/radio/lora/
+[19] India Code, Juvenile Justice (Care and Protection of Children) Act 2015.
+     https://www.indiacode.nic.in/handle/123456789/2148
+[20] MHA, Emergency Response Support System (ERSS-112).
+     https://www.mha.gov.in/en/commoncontent/emergency-response-support-system-erss
+[21] Meta, WhatsApp Business Platform pricing (India, from 1 Oct 2026).
+     https://developers.facebook.com/docs/whatsapp/pricing
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             26
+

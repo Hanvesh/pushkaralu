@@ -1,0 +1,1539 @@
+                                                                 TECHNICAL PROPOSAL
+
+
+
+
+                                          Nirmala
+             Waste Collection & Cleanliness Operations
+
+
+                                                                                     Prepared for
+                                       Rajamahendravaram Municipal Corporation (RMC)
+                                                          Ratan Tata Innovation Hub (RTIH)
+                                                             Government of Andhra Pradesh
+Godavari Pushkaralu 2027 Innovation Challenge • PS-07 Waste Collection & Environmental Cleanliness
+
+
+
+
+                                                 Submitted by: PeopleWave Solutions LLP
+                                          D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram,
+                                                        East Godavari, Andhra Pradesh – 533124
+              Bhargav Nanekalva, Founder & CEO • bhargav@peoplewave.org • +91-9113536167
+                                                   Website: peoplewave.org • Date: October 2026
+                                                                                         PeopleWave | Nirmala Proposal
+
+
+
+
+              SECTION 0
+
+    0         Contents
+
+1       Why PeopleWave                                                                                                  2
+
+2       Executive Summary                                                                                               3
+
+3       Problem Statement                                                                                               4
+
+4       Solution Overview                                                                                               6
+        4.1    Sense: tags on every bin, sensors on the ones that matter . . . . . . . . . . . . . . . . . . . . . 7
+        4.2    Report: crews and pilgrims, one task per problem. . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.3    Nirmalya: offerings kept out of the river and out of the landfill . . . . . . . . . . . . . . . . . . . . 7
+        4.4    River: booms, boats and floating-waste hotspots . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.5    Dispatch and routing around the crowd . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.6    Proof of service and tonnage by stream . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+        4.7    The Nirmala Score and the ICCC . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5       Technical Architecture                                                                                          9
+        5.1    Sovereign deployment and graceful degradation . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+6       Forecasting, Triage, Routing & the Nirmala Score                                                              11
+
+7       Field Operations, Users & Accessibility                                                                       13
+
+8       Privacy, Security & Compliance                                                                                16
+        8.1    Compliance with concept-note §10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+9       Integration, Interoperability & Sustainability                                                                18
+
+10 Implementation Plan & Timeline                                                                                     20
+        10.1 Pitch-day demonstration plan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+11 Pilot Plan & Success Metrics                                                                                       21
+
+12 Indicative Cost & Commercial Model                                                                                 22
+
+13 Risks & Mitigations                                                                                                24
+
+14 Alignment to Evaluation Criteria                                                                                   25
+
+        Sources                                                                                                       27
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                   1
+                                                                               PeopleWave | Nirmala Proposal
+
+
+
+
+         SECTION 1
+
+  1      Why PeopleWave
+
+
+PeopleWave Solutions LLP is a newly incorporated start-up and registered MSME headquar-
+tered in Bommuru, Rajamahendravaram, the city that hosts Godavari Pushkaralu 2027. This is
+our single entry for PS-07, Nirmala. PeopleWave submits one self-contained entry per problem
+statement, as §13(d) of the concept note allows; each can be awarded and deployed on its own,
+and all of them follow the open Pushkara Interop Profile (Section 9), so they work equally with
+other teams’ winning solutions. A shared platform team builds the common core once (identity,
+events, maps, notifications) and each track has its own lead; Rajamahendravaram-based hiring
+and partner integrators scale the field work. Our edge is not scale; it is fit, proximity and a
+record of building government-grade software here.
+Proven in the Andhra Pradesh government ecosystem. The PeopleWave team won the Design
+Spark Challenge 2026, the 48-hour design-led innovation programme run by the Ratan Tata
+Innovation Hub (RTIH) with APIS and the School of Design Thinking for the State of Andhra
+Pradesh, with LW-Connect, a privacy-first learning, mentorship and ecosystem platform. We
+then built that concept into StartupOS (startuposv2.peoplewave.org), a production-grade, role-
+aware innovation and learning-management platform for RTIH spanning founders, mentors,
+hub administrators, regional spoke coordinators and a state (CM Office) oversight view across
+an Amaravati hub and district spokes. StartupOS is built to production grade and deployed;
+final government sign-off is pending amid governance transitions, so we describe it honestly as
+built and deployed, not yet formally approved. It already exercises the engineering Nirmala needs:
+
+ Demonstrated in StartupOS            What it becomes in Nirmala
+
+ Role-aware access,                   An inspector sees her compartment; 10 Nagara hubs keep
+ hub-and-spoke tenancy                dispatching alone; the ICCC sees all 68
+ Workflow engine with timers          Every overflow or litter report becomes a task with an owner,
+ and escalation                       deadline and escalation
+ Privacy-safe aggregate views         Compartment cleanliness scores and tonnage for PS-10 and the
+ by role                              public, with no worker or pilgrim data
+ AI copilot woven into real           Photo triage and fill forecasts that a supervisor confirms before a
+ workflows                            crew or vehicle moves
+
+The home advantage. Based in Rajamahendravaram, we can walk the Kotilingala ghats with
+RMC’s public-health wing, ride along on collection routes, train crews in Telugu and staff a
+24x7 cell through all twelve days without travel overheads. After the event we remain in the
+city, so Nirmala can stay as RMC’s everyday collection-monitoring system.
+
+   Scope and stance. This document covers PS-07 alone; other tracks appear only as integration points
+   through open interfaces. Open source first, sovereign hosting under RMC’s control, and a human
+   decision before any crew, vehicle or public message is dispatched. We make no claims of revenue or
+   large team size; every performance figure here is a target.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       2
+                                                                                  PeopleWave | Nirmala Proposal
+
+
+
+
+          SECTION 2
+
+  2       Executive Summary
+
+
+Nirmala (నిర్మల, Telugu for “pure” or “spotless”) is an open-source, Telugu-first, sovereign-
+deployable system that shows RMC where waste is building up, sends the nearest crew and
+proves the clean-up:
+ ■ Sense. Fill sensors on large bins; a QR and NFC tag with a Place ID on every bin.
+ ■ Report. Crew and pilgrim photos, triaged by an open model and confirmed by a supervisor.
+
+ ■ Dispatch. Tasks with deadlines; routes re-planned around crowds (PS-01) and closures
+   (PS-05).
+ ■ Prove. Tag scan and before-and-after photos close each task; tonnage weighed by stream.
+
+ ■ Protect the river. నిర్మాల్యం (nirmalya, offerings) composted; floating waste logged.
+
+A per-compartment Nirmala Score goes to the ICCC (PS-10). Pilot: live at the Kotilingala
+model compartment, Maha Shivaratri (6 March 2027); scale-up: 68 compartments, 20 junctions,
+10 Nagaras, 26 June to 7 July 2027; then RMC’s everyday collection-monitoring service. Cost:
+|22.1 lakh pilot, |1.67 crore Pushkaralu, 17–21 paise per pilgrim (Section 12).
+
+
+      ≤ 45 min                        100%                     −50%                             4+1
+      median report-to-             pickups with tag-         bin-overflow min-              waste streams
+
+       clear TARGET               scan proof TARGET            utes TARGET               weighed, incl. nirmalya
+
+
+
+
+ Entity Details                      Information
+
+ Entity                              PeopleWave Solutions LLP
+ Entity type (application)           Startup (newly incorporated LLP) + MSME
+ MSME / Udyam Reg. No.               UDYAM-TN-02-0433641 (Micro enterprise, Services)
+ Date of incorporation               20 August 2026 (LLPIN ADB-4518)
+ Primary contact                     Bhargav Nanekalva, Founder & CEO
+ Email / Mobile                      bhargav@peoplewave.org • +91-9113536167
+ Website                             https://peoplewave.org
+ Operating address                   D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East
+                                     Godavari, Andhra Pradesh – 533124
+ Problem statement                   PS-07, Godavari Pushkaralu 2027 Innovation Challenge (single entry
+                                     for this track)
+ DPIIT recognition                   To be furnished before any work order, if required
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                              3
+                                                                                                                   PeopleWave | Nirmala Proposal
+
+
+
+
+            SECTION 3
+
+  3         Problem Statement
+
+
+The scale. Godavari Pushkaralu returns to Rajamahendravaram from 26 June to 7 July 2027
+(district administration). The State expects 8–10 crore pilgrims and has planned 4,932 works
+worth about |4,026 crore (The Hindu; TOI). Plans describe 373 ghats, 139 of them new, and
+tent cities (TOI), later 525 ghats across six districts on the river’s 212 km in the State (TOI),
+with a model ghat in Rajamahendravaram built first for others to follow (TOI). Every one of
+those pilgrims eats, drinks, makes offerings and leaves waste behind, within a few hundred
+metres of the river they came to honour.
+
+
+      Exhibit A | The Problem Today (one ghat morning, six gaps)
+
+                                               5                                                            How it is managed today
+                                                   Fixed route; the tipper waits behind a closed
+                                                                                                             Inspector’s phone, 06:40
+             tipper                                road while bins fill
+                                                                                                             “Bin full near the steps, send
+                                                                                                             someone”
+
+                                                   2    Plates and water sachets after free                                   “Which bin? Which ghat?”
+                                                        meals; reported by word of mouth, no
+                                                        location
+                                                                                                             12 missed calls • no location
+
+
+        1    Bin overflowing for an hour;
+             nobody knows until someone                                                                      Paper attendance and work register
+             walks past                                                            free meals
+
+                                                                                                             Crew 4: present, ghat 3 “cleaned”
+                                                                                                        6    Tipper 2: 3 trips (no weights)
+                          BIN                                                                                Nirmalya: not recorded
+                                                                3
+
+                                                                     Flowers and offerings
+                                                       చెత్త         mixed with plastic, left
+                                                                     on the steps
+                                                                                                             Control room
+
+
+                                                                                                                                No view of fill, backlog,
+                                                                                                                                proof of cleaning or tonnage
+
+                                                   4
+                                                        Floating waste; boat re-                                   ?            by stream
+                                                        movals not logged
+
+                                                                                       River Godavari
+
+
+
+                                 Schematic of today’s typical workflow; synthetic scene, no real persons or data.
+
+
+
+
+What 2015 taught. Before the last Pushkaralu, officials expected about 30,000 tonnes of solid
+waste at the bathing ghats of Andhra Pradesh and Telangana over twelve days; Andhra Pradesh
+alone deployed 15,000 sanitation workers and set up 15,000 red and blue trash cans for dry and
+wet waste, and experts warned that offerings add a great deal of waste and that heavy rain
+could wash garbage into the river (TOI, 2015). During the event the Chief Minister noted litter
+piled across the ghats, soiled plates and water sachets thrown on roads after free meals, and
+fire personnel cleaning the ghats every hour, with Kotilingala and Pushkar ghats among the
+most crowded (NDTV, 2015). In ordinary times NGO surveys put the city’s collection at about
+250 tonnes a day, of which plastic was a major share (The Hindu, 2014).
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                          4
+                                                                                PeopleWave | Nirmala Proposal
+
+
+
+
+What Maha Kumbh 2025 added. Prayagraj deployed 22,000 sanitation workers, 20,000 trash
+bins and 37.75 lakh liner bags, quick response teams for waste removal after major bathing
+days, and two trash-skimmer machines that removed 10–15 tonnes of waste a day from the
+rivers, with organic waste composted and plastic sent for recycling (PIB). The lesson is that
+people and equipment exist; what is usually missing is a live picture of where waste is building
+up, who is clearing it and whether it was cleared.
+The rules have tightened. The Solid Waste Management Rules 2026, in force since 1 April
+2026, require four-stream segregation at source (wet, dry, sanitary and special-care waste),
+reporting through a central online portal, and advance intimation to the local body of any event
+or gathering of more than 100 persons at an unlicensed place (CPCB SWM portal); identified
+single-use plastic items have been banned since 1 July 2022 (PIB). Pushkaralu operations will
+need evidence of segregation and of tonnage by stream, not just clean photographs.
+From gaps to design. Exhibit A showed a typical morning on a ghat today. Each of its six gaps,
+plus the concept note’s requirement of reliability under local conditions, maps to a Nirmala
+capability:
+
+ Gap today                           What Nirmala does (section)
+
+ 1. Overflow seen only by            Fill sensors on sample bins and a forecast for every tagged bin (4.1, 6)
+ chance
+ 2. Litter reported by word of       Photo reports by QR and WhatsApp, triaged by model and
+ mouth                               supervisor, merged into one task (4.2)
+ 3. Offerings mixed into             Separate nirmalya points with their own bins, collection and
+ general waste                       composting stream (4.3)
+ 4. Floating waste not logged        Booms, boat collection log and river hotspots shared with PS-08 (4.4)
+ 5. Fixed routes blocked by          Routes re-planned every two hours from fill, PS-01 crowd levels and
+ crowds                              PS-05 closures (4.5)
+ 6. No proof, no tonnage, no         Tag scan with photos, weighbridge log by stream, Nirmala Score for
+ shared view                         PS-10 (4.6, 4.7)
+ Networks saturate at peak           Offline-first apps, Nagara edge hubs and LoRaWAN sensors that do
+                                     not need the mobile network (5.1)
+
+
+   Planning load (assumption, not a forecast). The 2015 estimate implies about 0.5 kg of ghat waste
+   per expected pilgrim. At 8–10 crore pilgrims that ratio gives 40,000–50,000 tonnes along the whole
+   river in the State; Rajamahendravaram’s share is not published. We therefore size Nirmala for a
+   planning peak, in RMC’s area, of 1,500 tonnes a day, 10,000 tagged bins and collection points, 200
+   vehicles and boats, and 30,000 tag scans and 5,000 reports a day, and load-test at three times that.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                           5
+                                                                                                         PeopleWave | Nirmala Proposal
+
+
+
+
+          SECTION 4
+
+  4       Solution Overview
+
+
+Nirmala is one live task board for every piece of waste work, fed by sensors, crews and
+pilgrims and closed only by proof. A container at the ghat head fills faster after each bathing
+slot; Nirmala forecasts when it will overflow, proposes a pickup, routes the nearest vehicle
+around closed roads, merges the pilgrim photo that arrives a few minutes later into the same
+task, and closes it only when the crew scans the bin’s tag and an “after” photo passes checks.
+Exhibit B shows the supervisor console; Exhibit C follows one synthetic morning minute by
+minute.
+
+   Three design rules. Nirmala tracks bins, vehicles and tasks, never people: no continuous tracking of
+   sanitation workers, no facial recognition and no identification of pilgrims in photos, in line with §10 of
+   the concept note. Every model output is a suggestion that a supervisor confirms. Every collection is
+   recorded by waste stream, so segregation can be proven, not just requested.
+
+
+
+
+      Exhibit B | The Nirmala Supervisor Console (target state; Nagara 4 control post at 05:24 in Exhibit C)
+
+
+       Nirmala             నిర్మల                       Nagara 4 • Compartment K-07 • Sanitary inspector • 05:24                         TE | EN
+
+
+
+                                    Compartment K-07 • live                                              Nirmala Score, K-07
+              Live map
+
+        Task queue
+                                     OK    plan   dispatch N nirmalya - - route                          81            of 100 • was 88
+                                                                                                                       at 05:00
+
+
+                                          TR                                                             Timeliness
+        Bins and sensors
+                                                                                                         Overflow
+                                                                            closed to vehicles (PS-05)
+        Vehicles                                                                                         Proof
+                                                                                                         Segregation
+        Nirmalya points
+
+        River log                                                          C03 • 92%                     Vehicles
+                                           N                                           N
+                                                                                                         TR-12 tipper • re-routed via service
+        Weighbridge                                                                                      lane • ETA 6 min
+                                                                                                         AT-04 auto-tipper • 2 of 9 stops
+        Shift report
+                                    River Godavari • boom B1                                             BT-1 boat • at boom B1
+
+
+        కోటిలింగాల ఘాట్
+        Kotilingala ghat, K-07      Task queue • supervisor confirms                                     Today by stream (t)
+                                    T-5521 • Container C03 • forecast full 05:31
+                                                                                        DUE 05:40
+                                    +1 pilgrim photo merged (0.91) • ETA 05:27
+           Sync: online
+
+        LoRaWAN gateways: 2/2
+                                    T-5524 • Nirmalya point N2 at 80% • crew 2         ASSIGNED
+        Offline queue: 0            T-5526 • Photo: floating waste at boom B1 (0.74)        Review          W         D      S      SC         N
+
+
+
+
+   Target future-state mock: synthetic placeholders only. W wet, D dry, S sanitary, SC special care, N nirmalya.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                              6
+                                                                       PeopleWave | Nirmala Proposal
+
+
+
+
+Sense: tags on every bin, sensors on the ones that matter
+Every bin, container, nirmalya point and collection point gets a weatherproof QR and NFC tag
+carrying its Pushkara Place ID from the PS-09 gazetteer, so a crew can scan it and a pilgrim’s
+photo can be tied to it. About 300 large containers at ghat heads, food-distribution points and
+Nagara yards also carry a battery-powered ultrasonic fill sensor on LoRaWAN, which reports
+every 10–15 minutes without using the crowded mobile network. The remaining bins are
+forecast from their sensed neighbours, footfall and the time since their last tag scan (Section 6).
+(Serves Innovation & Originality; Technical Feasibility.)
+
+Report: crews and pilgrims, one task per problem
+Crews report from a Telugu-first, voice-guided app; pilgrims scan QR posters that open a
+no-install web page or WhatsApp with the place already filled in, and send a photo in any of
+seven languages. An open, permissively licensed image model suggests the type (overflowing
+bin, litter pile, floating waste, nirmalya pile, debris, nothing to do) and a supervisor confirms.
+Reports within 25 metres and 20 minutes of an open task are merged into it, so twenty photos
+of one spill create one job, and the pilgrim gets an acknowledgement and, if wanted, a “cleared”
+message. (Serves Problem-Solution Alignment; Expected Impact.)
+
+Nirmalya: offerings kept out of the river and out of the landfill
+Flowers, leaves, coconuts and cloth offered at the river are a large, clean and compostable stream
+if they are kept separate. Nirmala treats nirmalya points as their own asset class: marked bins
+at every ghat head with signage in seven languages (Exhibit F), their own collection rounds and
+their own line on the weighbridge, sent to RMC’s compost facility or an authorised processor.
+Plastic covers found in nirmalya bins are logged as a contamination rate, which tells RMC
+where to put volunteers and announcements. (Serves Innovation & Originality; Sustainability.)
+
+River: booms, boats and floating-waste hotspots
+Floating booms just downstream of bathing areas, where RMC and the river authorities place
+them, are tagged like bins. Boat crews log each removal with a tap (location, estimated kilo-
+grams, type), and pilgrim photos of floating waste become river tasks. Hotspots and removal
+tonnage go to PS-08 (water quality) and PS-10, and to the trash skimmer operator if one is
+deployed. (Serves Expected Impact.)
+
+Dispatch and routing around the crowd
+Collection vehicles carry a GPS tracker or run the open Traccar client on the driver’s handset
+during the shift only. Every two hours, and whenever a red task appears, Nirmala re-plans
+routes with an open vehicle-routing solver using vehicle capacity, predicted fill, PS-01 crowd
+levels and PS-05 closures and vehicle-free windows; where trucks cannot enter, it assigns hand-
+cart crews to bring waste to the nearest container. The supervisor approves each plan; drivers
+get turn-by-turn stops with Telugu voice prompts. (Serves Technical Feasibility; Scalability.)
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                             7
+                                                                                                 PeopleWave | Nirmala Proposal
+
+
+
+
+Proof of service and tonnage by stream
+A task closes only with an NFC or QR scan at the bin, a before-and-after photo pair inside
+the bin’s geofence, and a check that the “after” photo shows the place clean. A supervisor
+audits a random 10% sample. At transfer points, a small adapter reads the weighbridge display,
+and each load is recorded by vehicle and stream (wet, dry, sanitary, special care, nirmalya),
+the evidence that the SWM Rules 2026 and post-event audits ask for. (Serves Problem-Solution
+Alignment; Legal compliance.)
+
+The Nirmala Score and the ICCC
+Each compartment, junction and Nagara has a 0–100 Nirmala Score built from timeliness,
+overflow minutes, proof coverage and segregation, with the reasons shown (Section 6). PS-10
+receives scores, backlogs and tonnage as open events; if the ICCC platform is late, Nirmala’s
+own dashboard runs on an ICCC screen. After the event the same score supports RMC’s
+ward-level monitoring and its evidence for city cleanliness assessments. (Serves Scalability &
+Interoperability; Post-event use.)
+
+
+      Exhibit C | Nineteen Minutes (synthetic morning at the Kotilingala ghat head)
+
+                   After the first bathing slot, the sensor on container C03 at the ghat head reads
+    05:10                                                                                                Sensor
+                   71% and rising about 1.4 points a minute; the forecast says full at 05:31.
+
+                   Nirmala proposes pickup task T-5521, due 05:40. The sanitary inspector ap-
+    05:12                                                                                                Approve
+                   proves it with one tap on the console (Exhibit B).
+
+                   PS-05 shows the ghat road closed to vehicles. The solver routes tipper TR-12
+    05:14                                                                                                Re-route
+                   by the service lane, ETA 05:27; the driver hears the new stops in Telugu.
+
+                   A pilgrim scans a QR poster and sends a photo of litter around C03. The model
+    05:16          tags it “litter pile” (0.91); it merges into T-5521 and she gets an acknowledge-      Photo
+                   ment.
+                   The crew 3 lead scans C03’s NFC tag and takes a “before” photo; the crew
+    05:22                                                                                                Crew scan
+                   sweeps the spill into dry-waste bags.
+
+                   TR-12 arrives and lifts the container; the sensor drops to 6%. The forecast now
+    05:27                                                                                                Vehicle
+                   puts C03’s next pickup at about 07:45.
+
+                   Second scan and “after” photo pass the geofence and clean-check; T-5521
+    05:31                                                                                                Verified
+                   closes. The ICCC receives task.closed; the pilgrim gets “cleared”.
+
+                   Boat BT-1 logs 38 kg of flowers and plastic removed at boom B1; the flowers
+    05:45                                                                                                River log
+                   join the nirmalya stream for composting.
+
+                   TR-12 weighs in at the transfer point: 3.4 t, dry stream, linked to its nine stops.
+    06:30                                                                                                Weighed
+                   K-07’s Nirmala Score recovers from 81 to 88.
+                   19 minutes from forecast to a verified clean, before the container overflowed; target median ≤
+                   45 min report-to-clear.
+
+
+   Synthetic scenario; codes, times, weights and scores are placeholders for illustration.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                       8
+                                                                                                   PeopleWave | Nirmala Proposal
+
+
+
+
+          SECTION 5
+
+  5       Technical Architecture
+
+
+Nirmala uses mature open-source components and open standards in three tiers: devices
+on bins, vehicles and in crews’ hands; an edge hub at each Nagara control post that receives
+LoRaWAN sensor data and keeps the local task board running when the city network is
+congested; and a core in the AP State Data Centre or state cloud. There are only four core
+services, and most behaviour (thresholds, deadlines, score weights, escalation contacts) is
+configuration rather than code (Exhibit D).
+
+
+      Exhibit D | Nirmala Architecture (devices, edge and core; cross-cutting controls on the right)
+
+
+                               SENSING AND CHANNELS                                                          HOSTING
+       fill sensors (LoRaWAN) • QR/NFC bin tags • vehicle GPS • weighbridge adapter                     AP State Data Centre
+               crew app • supervisor console • QR posters • WhatsApp • boat log                         or state cloud, in India
+
+
+               FIELD DEVICES                             NAGARA EDGE HUB
+                                                                                                               RBAC
+             offline task list • tag scan                 LoRaWAN server • MQTT
+                                                                                                          role + jurisdiction
+              photos • voice prompts                       local task board • sync
+
+
+                                            API GATEWAY                                                   ENCRYPTION
+                 OIDC sign-in • device binding • rate limits • signed webhooks                           TLS 1.3 • AES-256
+
+      CORE SERVICES (stateless containers)
+
+           TASKS                FORECAST                TRIAGE             ROUTING                         AUDIT LOG
+         deadlines                  fill and         photo model           fleet • VRP                  append-only, chained
+      proof • escalation          time-to-full      merge • checks       score • tonnage
+
+
+
+                                                 DATA                                                     MONITORING
+       PostgreSQL + PostGIS • SensorThings time series • event stream • photo store                     heartbeats • batteries
+
+
+                                            INTEGRATION                                                 CERT-In READY
+      OpenAPI 3.1 • CloudEvents • OGC SensorThings and API Features • GeoJSON                            180-day logs • NTP
+
+
+
+           ICCC              OTHER TRACKS             RMC SWM              BHASHINI                          EXIT KIT
+       PS-10 screens        PS-01 • 05 • 08 • 09    reports • portal     WhatsApp • SMS                 export • IaC • source
+
+
+                   Logical architecture; component choices are open-source defaults that RMC’s IT team may substitute.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                              9
+                                                                              PeopleWave | Nirmala Proposal
+
+
+
+
+ Layer              Components (open source or open standard; licence)
+ Devices            Rugged Android handsets under Headwind MDM (Apache-2.0); Kotlin app (Apache-2.0
+                    toolchain), SQLCipher store (BSD-style); NFC Forum tags with QR; OEM LoRaWAN fill
+                    sensors and GPS trackers (firmware proprietary; open protocols)
+ Edge hub           k3s (Apache-2.0); ChirpStack LoRaWAN server (MIT); Eclipse Mosquitto MQTT (EPL-2.0);
+                    Valkey cache (BSD-3, chosen over Redis after its 2024 licence change)
+ Core services      Python/FastAPI (MIT); Flowable (Apache-2.0) deadlines and escalation; FROST-Server
+                    (LGPL-3.0) OGC SensorThings; Traccar (Apache-2.0); VROOM and OSRM (BSD-2) on
+                    OpenStreetMap (ODbL); OR-Tools (Apache-2.0)
+ Image model        RT-DETR (Apache-2.0) fine-tuned on our own pilot photos, annotated in CVAT (MIT),
+                    served by ONNX Runtime (MIT); AGPL-3.0 Ultralytics YOLO models deliberately not used
+ Data and maps      PostgreSQL (PostgreSQL licence) + PostGIS (GPL-2.0); NATS JetStream (Apache-2.0);
+                    SeaweedFS (Apache-2.0); MapLibre GL JS and PMTiles (BSD-3); Apache Superset
+                    (Apache-2.0)
+ Identity and       Keycloak (Apache-2.0); Prometheus, OpenSearch, Trivy (Apache-2.0); Wazuh (GPL-2.0);
+ ops                OpenTofu (MPL-2.0) and Ansible (GPL-3.0) as infrastructure as code
+ Language,          BHASHINI (government platform); WhatsApp via an approved provider (proprietary; open
+ messaging          fallback: the no-install web page and DLT-registered SMS)
+
+
+
+Sovereign deployment and graceful degradation
+Sovereign by default. Production, disaster-recovery and staging run in the AP State Data
+Centre or a state cloud in India, as RMC directs. RMC owns the tenancy, the encryption keys
+and the administrator accounts; PeopleWave works through an RMC-approved bastion with
+multi-factor sign-in, and every session is logged. Capacity: we load-test at three times the
+planning peak of Section 3, targeting under 60 seconds from sensor reading or photo to a task
+on the console, under 2 minutes to re-plan a Nagara’s routes and at least 99.5% core availability
+(TARGET).
+
+ Condition                   What keeps working                    Fallback
+
+ Nagara hub loses            Sensors still reach the hub over      Hub syncs on reconnect; SMS
+ backhaul                    LoRaWAN; the local task board and     summary to the ICCC
+                             crew apps keep working
+ Mobile data                 Crew apps queue scans and photos      Upload over hub Wi-Fi; radio or
+ congested                   offline with timestamps               phone to the supervisor
+ Core or routing             Last approved routes and fixed        Supervisor re-assigns from the hub
+ unavailable                 rounds continue                       board
+ Sensor or tag fails         Bin falls back to its neighbours’     Battery and heartbeat alarms; spare
+                             forecast and fixed rounds             sensors at hubs
+ Image model                 Every photo goes straight to human    Model is never on the critical path
+ unavailable                 review
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                     10
+                                                                                                                      PeopleWave | Nirmala Proposal
+
+
+
+
+                        SECTION 6
+
+  6                     Forecasting, Triage, Routing & the Nirmala Score
+
+
+Four pieces of logic make Nirmala work. Each is simple, explainable and open source, each
+produces a suggestion that a supervisor accepts or changes, and all are calibrated on pilot data
+before scale-up.
+
+Fill sensing and time-to-full
+From echo to fill level. An ultrasonic sensor under the lid measures the distance to the waste;
+Nirmala converts it to a fill percentage from the bin’s geometry, takes the median of three pings,
+rejects spikes (an open lid, a hand) and smooths the level and its rate of rise. Forecast. The fill
+rate of each bin is modelled as its own base rate multiplied by a footfall factor (the PS-01 count
+for its zone, or the bathing-slot calendar when PS-01 is unavailable) and a location factor (ghat
+head, food point, road, toilet block). This gives a time-to-full with an uncertainty band. Bins
+without sensors borrow the rate of sensed “sibling” bins in the same zone, scaled by volume
+and reset at every tag scan; their band widens with time since the last scan.
+When to act. A pickup is proposed when time-to-full is less than the travel time of the nearest
+suitable vehicle or crew plus service time and a safety margin, or when the ladder in Exhibit E
+reaches Red. All thresholds below are planning thresholds to be set with RMC’s public-health
+wing and calibrated in the pilot.
+
+
+                 Exhibit E | From Sensor Reading to Pickup (container C03, synthetic; the ladder on the right)
+
+                                                                                                          Action ladder (planning)
+                                                                                                           GREEN
+
+
+
+
+                                                                                                                   below 60% and full in more than 90 min: no
+                                                                                                                   action
+
+
+                                                                 forecast full 05:31
+                                                                                                           AMBER
+
+
+
+
+                       100
+                                                                                                                   60–80% or full in 45–90 min: add to the
+                                                                                                                   next route plan
+                             Red 80%
+                        80
+      fill level (%)
+
+
+
+
+                                                                                                                   above 80%, full in under 45 min, or a con-
+                             Amber 60%
+                                                                                                           RED
+
+
+
+
+                                                                                                                   firmed overflow photo: propose a pickup
+                        60
+                                                 05:12                                                             now
+                                  spike rejected task         05:27 lifted
+                                                              by TR-12
+                                                                                                                   overflow for over 15 min, or on steps or an
+                                                                                                           BLACK
+
+
+
+
+                        40
+                                                                                                                   emergency route: escalate to the Nagara
+                                             bathing slot
+                                                                                                                   officer
+                        20
+                                                                                                          Every Red or Black step is a proposal; the supervi-
+                         0                                                                                sor dispatches.
+                         04:30           05:00              05:30              06:00   06:30
+
+
+
+                                  Synthetic readings for one container; thresholds are planning values to be calibrated in the pilot.
+
+
+
+
+Photo triage, merging and clean-checks
+A permissively licensed detector (RT-DETR, Apache-2.0) is fine-tuned on photos from RMC
+crews and drills, annotated in CVAT; public research datasets are used, if at all, only for bench-
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                            11
+                                                                            PeopleWave | Nirmala Proposal
+
+
+
+
+marking after licence checks. Photos are resized and stripped of metadata on the phone. The
+model classifies waste only; it never identifies anyone.
+Six classes each map to a default task: overflowing bin (Red pickup at the nearest tagged bin),
+litter pile (crew sweep), nirmalya pile (nirmalya round), floating waste (river task), debris or bulky
+item (supervisor decides) and nothing to do (low-priority human review).
+Confidence and the human. At 0.85 or above the class is pre-selected for a one-tap confirmation;
+from 0.5 to 0.85 the top two classes are offered; below 0.5 the photo is reviewed manually; only
+exact duplicates are discarded. Merging: a new report within 25 metres and 20 minutes of an
+open task of a compatible class joins that task. Clean-check: an “after” photo is accepted if
+taken inside the bin’s geofence, two or more minutes after the “before” photo, not a re-used
+image (perceptual hash) and rated clean; any failure goes to the supervisor rather than blocking
+the crew.
+
+Routing around closures and crowds
+Routing is a capacitated vehicle-routing problem with time windows, solved by VROOM on
+an OSRM graph from OpenStreetMap. Each pickup has a priority and a latest time from its
+time-to-full; each vehicle a capacity, a shift and a transfer point. PS-05 closures and vehicle-free
+windows remove road segments while they apply; PS-01 Red zones are avoided; hand-cart
+crews are small “vehicles” on the pedestrian graph. Plans are recomputed every two hours and
+on every Red task, and the supervisor approves the change (“three stops added, one moved”).
+OR-Tools builds the nightly baseline rounds.
+
+The Nirmala Score
+For each compartment, junction and Nagara, over a rolling two hours:
+
+                               Score = 100 − 30 T + 25 O + 25 P + 20 G
+                                                                            
+
+
+where T is the share of tasks closed after their deadline, O the share of bin-minutes spent in
+overflow, P the share of scheduled pickups without accepted proof and G the share of loads or
+nirmalya bins flagged as mixed, each between 0 and 1. The console shows the top deductions
+in words (“2 late tasks, container C03 overflowed 12 minutes”). Weights are settings agreed
+with RMC. No part of the logic scores individual workers, identifies pilgrims, or dispatches,
+penalises or announces without a person’s decision. All metrics below are TARGETs.
+
+ Metric                   Definition                                                     Pilot target
+
+ Fill accuracy            Sensor level against a manual check of the same bin            within ±10
+                                                                                           points
+ Time-to-full error       Forecast against actual time of reaching 100%                 median ≤ 15
+                                                                                           min
+ Triage accuracy          Model class confirmed unchanged by the supervisor                ≥ 85%
+ Clean-check              Accepted “after” photos upheld in the 10% audit                  ≥ 95%
+ precision
+ Re-plan time             Red task to approved new route for a Nagara                     ≤ 2 min
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                   12
+                                                                      PeopleWave | Nirmala Proposal
+
+
+
+
+         SECTION 7
+
+  7      Field Operations, Users & Accessibility
+
+
+Waste work at Pushkaralu is done by thousands of sanitation workers, many of them hired
+for the event, in heat, rain and dense crowds, often with a basic phone or none. Nirmala is
+designed for them first: one team lead per crew carries a handset, every screen speaks Telugu,
+every action is a scan or a large button, and nothing a worker does depends on reading English
+or on a mobile signal at that moment.
+Who uses what.
+ ■ Crew team lead (one per crew of four to six): crew app with today’s round, scan-to-start
+   and scan-to-close, photos, voice prompts.
+ ■ Sanitary inspector or supervisor (per compartment): console or tablet; approves tasks and
+   routes, audits proof.
+ ■ Driver and boat crew: route with Telugu voice stops; one-tap river log; vehicle tracked only
+   on shift.
+ ■ Transfer-point operator: confirms each weighbridge load and its stream on a tablet.
+
+ ■ Nagara officer and ICCC sanitation desk: scores, backlogs, escalations, tonnage, shift
+   reports.
+ ■ Pilgrims and volunteers: QR posters and WhatsApp to report; nirmalya and twin-bin
+   signage to segregate.
+
+Telugu-first, voice-guided, seven languages. The crew app is Telugu-first with an English
+toggle, icons for every task type and short spoken prompts (“scan the bin”, “take the after
+photo”), so a lead who reads little can still close tasks. Pilgrim-facing pages, WhatsApp replies
+and signage cover Telugu, Hindi, Odia, Tamil, Kannada, Marathi and English; fixed texts are
+written and checked by people in advance, and BHASHINI, which offers text translation in 36
+Indian languages through open APIs (BHASHINI), translates free-text notes for supervisors.
+Training and drills. Train-the-trainer sessions for RMC’s sanitary inspectors; a 45-minute
+hands-on module for team leads (scan, photo, close, offline mode), a 30-minute module for
+drivers and boat crews, and a one-page picture card for every worker. Three drills before the
+pilot cover a bathing-slot surge, a network cut and a closed road; three joint drills with the
+ICCC follow before Pushkaralu. Hired crews are trained on joining, with a buddy lead on their
+first shift.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                           13
+                                                                                                                       PeopleWave | Nirmala Proposal
+
+
+
+
+      Exhibit F | What Crews and Pilgrims See (crew app, bin set and report poster)
+
+     Crew app (team lead)                             Bin set at every ghat head                                                            Report poster
+
+
+         Crew 3 • K-07 • 05:22
+                                                                                                                                             చెత్త కనిపిస్తే
+                                                                                                                                             స్కాన్ చేయండి
+        T-5521 • Container C03
+                                                                                                                                             कचरा दिखे तो स्कै न करें
+         DUE 05:40                                         తడి చెత్త                  పొడి చెత్త                   నిర్మాల్యం               See waste?
+                                                                                                                                            Scan, send a
+        Spill around the bin; vehicle TR-12                                           सूखा कचरा                   पूज ा सामग्री             photo
+                                                          गीला कचरा
+        arriving 05:27
+                                                              Wet                          Dry                      Offerings
+               ట్యాగ్ స్కాన్ చేయండి
+               Scan tag (NFC or QR)
+
+
+
+
+           before ✓                 after
+
+                                                            K07-B14                     K07-B15                     K07-N02                         K07-P22
+                                                                                                                                                 no app needed
+                       పని పూర్తి
+
+                                                      Every bin carries a QR and NFC tag with its Place ID. Offerings (nirmalya) are
+                                                      a separate, compostable stream; sanitary-waste bins sit at toilet blocks (PS-06).
+
+      Nirmalya point signage in seven languages
+
+          నిర్మాల్యం            पूजा सामग्री      ୂ ଜା ସାମଗ
+                                                  ପ       ୍ର ୀ        பூஜை பொருட்கள்                    ಪೂಜಾ ಸಾಮಗ್ರಿ              पूजा साहित्य      Offerings
+
+
+
+               Schematic app, bins and poster; codes are placeholders and the QR patterns are decorative, not scannable.
+
+
+
+
+Accessibility-aligned. Large touch targets and high-contrast screens for outdoor glare; colour
+always paired with text, icon or shape (including on bins, for colour-blind users); voice prompts
+for low-literacy users; the pilgrim web page follows WCAG 2.1 AA and GIGW practice with
+large text and screen-reader labels. Full WCAG conformance needs manual testing with assistive
+technologies and expert review, which we will commission before scale-up.
+Deployment pattern. Per compartment: twin bins along the ghat head, nirmalya points at
+each flight of steps, sensed containers by the service lane, QR posters at every bin cluster, and
+one supervisor post; per Nagara: an edge hub, two LoRaWAN gateways and the control post
+(Exhibit G). Positions are fixed with RMC and drawn from the PS-09 layer.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                                   14
+                                                                                                                         PeopleWave | Nirmala Proposal
+
+
+
+
+      Exhibit G | Deployment Layout (typical ghat compartment; schematic, not to scale)
+
+
+                                                                                                                               Legend
+        Nirmala control post                                                      LoRaWAN gateway                                    Twin bins, wet and
+                                                                                                     to transfer point               dry
+        supervisor console • edge hub •
+        spare sensors and handsets                                                                  and weighbridge
+
+                                                                                                                                     Nirmalya point
+
+
+                           service lane (vehicle windows from PS-05)                   TR-12                                         Container with fill
+                                                                                                                                     sensor
+
+             C01                                                C02                                          C03
+                                                                                                                                     QR report poster
+
+
+
+           food point                                                                                toilets (PS-06)                 LoRaWAN gateway
+
+
+                                                            holding area                                                             Hand-cart route to
+                                                                                                                                     containers
+                                                              నిర్మాల్యం
+     ghat head
+                                                                                                                                     Floating boom, boat
+                       N                                          N                                      N                           log
+
+
+                                                                                                                                     Vehicle on shift (GPS)
+
+
+
+                                                                                               boom B1                        Every item carries a tag with
+      River Godavari       flow →                                                                                             its Place ID
+                                                                           boat
+
+
+
+                                     Schematic only; actual positions will be fixed with RMC and the PS-09 GIS layer.
+
+
+
+
+Worker dignity and safety. Workers are not tracked; handsets record scans and photos, not
+continuous location. Scores describe places, not people. Shift lengths, rest breaks, drinking
+water and protective equipment stay under RMC’s supervision; the console shows a heat-hour
+reminder and lets a lead raise a safety issue in one tap.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                         15
+                                                                               PeopleWave | Nirmala Proposal
+
+
+
+
+         SECTION 8
+
+  8      Privacy, Security & Compliance
+
+
+Most of Nirmala’s data is about things: bins, fill levels, vehicles, routes and tonnes. The
+personal data it touches is small but real (crew leads’ sign-ins and scans, drivers on shift,
+pilgrims’ photos and phone numbers), so the rule is track bins, not people; keep personal
+data in the operational tier; delete it on a published schedule.
+Lawful basis (design alignment, not legal advice; RMC’s legal team to confirm). Staff data
+rests on the legitimate uses that s.7 of the Act allows for State functions and employment, and
+pilgrim reports on the reporter’s consent, given by choosing to send a photo after a short notice
+in their language, under the Digital Personal Data Protection Act 2023 (Gazette) and the DPDP
+Rules 2025, notified in November 2025 with most obligations applying from around May 2027,
+before the event (PIB; MeitY). Nirmala applies them from the pilot.
+
+ Data item                     Purpose and who can see it                          Kept until (proposed)
+
+ Bin, sensor, route,           Operations, planning, reporting; non-personal;      Kept as RMC records
+ tonnage data                  aggregates are public-tier
+ Vehicle positions             Routing and proof of collection; supervisors;       90 days, then route
+                               only while the vehicle is on shift                  summaries only
+ Crew lead sign-ins and        Proof of service per task and place; supervisors,   Event end plus 6
+ tag scans                     never public; not used to rank individuals          months
+ Pilgrim photos                Triage and task evidence; staff only, never         30 days after task
+                               published                                           closure
+ Pilgrim phone number          Acknowledge and say “cleared”; hashed in            30 days after last
+ (WhatsApp, SMS)               analytics                                           message
+ Logs                          Security audit                                      ≥ 180 days; ≥ 1 year
+                                                                                   where DPDP Rule 8(3)
+                                                                                   applies
+
+Security. Role- and jurisdiction-aware access with MFA for supervisors; device binding, kiosk
+mode and remote wipe for handsets; TLS 1.3, AES-256 at rest and keys under RMC’s control;
+signed sensor uplinks (LoRaWAN AES-128 session keys) and signed webhooks; an append-
+only, hash-chained audit log of every approval, closure and data export; rate limits and number
+checks against spam reports; and VAPT by a CERT-In-empanelled auditor before the pilot and
+before scale-up. Logs are kept 180 days, clocks synchronise to NIC or NPL servers and incidents
+are reported to CERT-In within six hours, per its 2022 Directions (CERT-In).
+Sector law. Nirmala records collection by the four streams the Solid Waste Management Rules
+2026 define, plus nirmalya as a tracked sub-stream of wet waste, and produces the tonnage and
+processing summaries RMC needs for portal reporting and for event intimations under the
+same Rules (CPCB SWM portal); contamination flags show where banned single-use plastic
+items are turning up. Biomedical waste from medical camps stays outside Nirmala under its
+own rules and agencies.
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      16
+                                                                              PeopleWave | Nirmala Proposal
+
+
+
+
+Compliance with concept-note §10
+
+
+ §10 requirement                  Nirmala position                                   Documented
+                                                                                     before deployment
+
+ Data-protection and              DPDP Act and Rules; CERT-In Directions; AP         Privacy note,
+ cybersecurity compliance         government IT norms as advised by RMC              security plan,
+                                                                                     VAPT report
+ Collection limited to            Bins and vehicles, not people; no continuous       Data inventory,
+ legitimate needs                 worker location; photos and numbers on a 30-day    retention schedule
+                                  clock
+ No facial recognition or         No facial recognition, identification or video     Signed design
+ intrusive processing             analytics; the photo model classifies waste only   statement,
+ without explicit approval                                                           configuration audit
+ Open standards,                  OpenAPI 3.1, CloudEvents, CAP 1.2, OGC             API documentation
+ documented APIs                  SensorThings and API Features, GeoJSON, OIDC,      and sandbox
+                                  LoRaWAN
+ Data ownership                   RMC owns all data; PeopleWave processes it only    Data processing
+                                  on RMC’s instructions                              agreement
+ Software and IP rights           PeopleWave retains platform IP, as the challenge   Licence agreement
+                                  terms provide; RMC gets a perpetual,
+                                  royalty-free licence for RMC and AP government
+                                  use, with source handover or escrow; RMC’s
+                                  configurations, models trained on RMC data, and
+                                  data are RMC’s
+ Licensing                        OSI-licensed open-source components named in       Software bill of
+                                  Section 5; no per-user or per-device licence       materials
+ Hosting and access               AP State Data Centre or state cloud in RMC’s       Hosting plan,
+                                  tenancy; role matrix, MFA, bastion-only vendor     access matrix
+                                  access, logged break-glass
+ Backups                          Encrypted daily backups, continuous log            Backup and DR
+                                  archiving, second-site copy; restore drills;       runbook
+                                  recovery point ≤ 15 min, recovery time ≤ 4 h
+                                  (TARGET)
+ Incident response                24x7 on-call through the event; CERT-In            Incident plan,
+                                  reporting within six hours; breach intimation as   contact tree
+                                  the DPDP Rules require
+ Exit and handover                Exit kit: data export in open formats,             Exit plan
+                                  infrastructure as code, source and runbooks,
+                                  credentials to RMC; certified deletion of vendor
+                                  copies
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                     17
+                                                                                   PeopleWave | Nirmala Proposal
+
+
+
+
+         SECTION 9
+
+  9      Integration, Interoperability & Sustainability
+
+
+Nirmala is one part of RMC’s command-and-control environment, not another silo. It exchanges
+the minimum over open interfaces, and no other track is on its critical path: if a feed is missing,
+Nirmala falls back to its own calendar, fixed rounds and roads.
+The Pushkara Interop Profile. All twelve PeopleWave entries follow one short, open, vendor-
+neutral profile, so RMC can mix solutions from any teams: Place IDs from the PS-09 gazetteer
+(Nagara, compartment, ghat, facility or asset), served as GeoJSON and OGC API Features,
+with Plus Codes for ad-hoc points; events as CloudEvents 1.0 JSON envelopes on a message bus
+or signed webhooks, typed in.gov.ap.rmc.pushkaralu.<track>.<entity>.<verb>.v1; alerts
+for the public or other agencies in CAP 1.2, compatible with NDMA’s SACHET system (PIB);
+APIs in OpenAPI 3.1 with OAuth2 client credentials through RMC’s Keycloak and ISO 8601
+times in IST; sensor time series through OGC SensorThings; a privacy tier on every event (public,
+aggregate, operational, personal); and health: every service exposes /health and a heartbeat
+event for PS-10.
+
+ Event type (. . . waste.*)    Consumers         Tier          Example payload fields
+ bin.fill.observed.v1          PS-10, PS-09      aggregate     placeId, fillPct, timeToFullMin, observedAt
+ task.created.v1               PS-10             operational   taskId, class, placeId, priority, dueAt, source
+ task.closed.v1                PS-10, PS-11      operational   taskId, closedAt, durationMin, proofHash,
+                                                               auditFlag
+ vehicle.position.v1           PS-10, PS-05      operational   vehicleId, lat, lon, speed, routeId (on shift only)
+ compartment.score.v1          PS-10, PS-04      aggregate     placeId, score, deductions[], window
+ tonnage.recorded.v1           PS-10, PS-11      aggregate     siteId, stream, tonnes, vehicleId, loadId
+ floating.removed.v1           PS-08, PS-10      aggregate     placeId, kgEstimate, type, crewType
+ service.heartbeat.v1          PS-10             public        service, version, status, queueDepth
+
+Producer of all events above is Nirmala; the full prefix is in.gov.ap.rmc.pushkaralu.waste.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                            18
+                                                                             PeopleWave | Nirmala Proposal
+
+
+
+
+ Track                 What is exchanged (by problem statement, with any team’s solution)
+
+ PS-01 Crowd           Zone counts and density levels in, for the footfall factor and to avoid Red zones
+                       on routes
+ PS-05 Traffic         Road closures, diversions and vehicle-free windows in; collection-vehicle
+                       positions out, so marshals expect them
+ PS-06 Sanitation      Sanitary-waste pickups at toilet blocks shared as tasks; shared crews where RMC
+                       assigns them
+ PS-08 Water           Floating-waste hotspots and removals out; bathing-water advisories in, to
+ quality               prioritise ghats
+ PS-09 GIS             Place IDs, compartment and ghat polygons in; bin, container and nirmalya-point
+                       layer and status out
+ PS-10 ICCC            Scores, backlogs, overdue tasks, tonnage and heartbeats out; escalations and
+                       instructions in
+ PS-11 Works and       Bins, sensors and vehicles as tagged assets; contractor SLA evidence (closures,
+ assets                tonnage) out
+ PS-02, PS-04          Fire or hazard in waste raised to PS-02 as an incident; nirmalya-point and bin
+                       locations to PS-04 for pilgrims
+
+Open-source licence position. No component requires a per-user or per-device software licence;
+copyleft components (GPL/AGPL) are used unmodified as separate services, so RMC can own
+and extend all PeopleWave-written code. Proprietary items are limited to device firmware,
+telecom and WhatsApp, each with an open fallback (Section 5).
+SOPs, roles and operations. Eight bilingual SOP cards drafted with RMC’s public-health wing:
+shift start and round, red task, overflow escalation, photo report, nirmalya round, river log,
+weighbridge entry and offline mode. Through the twelve days a PeopleWave cell sits at the ICCC
+around the clock, with field engineers covering Nagara clusters from our Rajamahendravaram
+base and spare sensors and handsets at every hub; a daily stand-up reviews scores and overdue
+tasks, and changes are frozen except security fixes.
+After Pushkaralu. The platform, right-sized, becomes RMC’s everyday collection-monitoring
+service: sensors move to markets, bus stands, temple streets and other high-use points; vehicle
+tracking and weighbridge logs continue; the Nirmala Score runs per ward; and the same kit
+is redeployed for Maha Shivaratri, Karthika masam and other festivals. Handover and exit:
+data export in open formats (CSV, GeoJSON, SensorThings), infrastructure as code (OpenTofu
+and Ansible), source handover or escrow, runbooks, trained RMC administrators, and a 90-day
+assisted transition if RMC chooses another operator.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                    19
+                                                                                  PeopleWave | Nirmala Proposal
+
+
+
+
+         SECTION 10
+
+ 10      Implementation Plan & Timeline
+
+
+The plan follows the concept note’s calendar and keeps the build small, so most effort goes into
+tagging, training and drills.
+
+ Date or period            Milestone                    PeopleWave deliverable
+
+ 15 Oct 2026               Launch of the                PS-07 selected; questions prepared
+                           challenge
+ 26 Oct 2026               Clarification session        Questions on bins, fleet, transfer points, compost
+                                                        facility, ICCC
+ 7 Nov 2026                Last date for                This proposal and supporting material
+                           submission
+ 10 Nov 2026               Pre-screening and            Documents and clarifications on request
+                           validation
+ 12 Nov 2026               Demo and pitch day           Working prototype of the core loop (below)
+ 15 Nov 2026               Results                      –
+ Nov 2026 – Jan 2027       Develop and integrate        Tags, app, task board (Nov); sensors, forecast,
+                                                        routing (Dec); photo model, weighbridge, ICCC
+                                                        events, SOPs, VAPT (Jan)
+ Feb 2027                  Pilot readiness              Tag every bin in the compartment, fit sensors and
+                                                        gateways, train crews, two dry runs
+ Maha Shivaratri, 6        Live pilot at the            Full loop on 120 bins, 20 sensors, 3 vehicles, a boat;
+ Mar 2027                  Kotilingala model            daily KPIs
+                           compartment
+ Mar – Jun 2027            Evaluate, refine, phase      Pilot report; model retrained; tagging for 68
+                           deployment                   compartments, 20 junctions, 10 Nagaras; load test;
+                                                        VAPT re-test; three joint drills
+ 26 Jun – 7 Jul 2027       Twelve-day operation         24x7 operations cell, field engineers, daily score and
+                           from the ICCC                tonnage reports
+ Jul 2027                  De-rig and handover          Post-event report; sensors redeployed in the city;
+                                                        handover
+
+
+Pitch-day demonstration plan
+On 12 November we run the loop of Exhibit C on real devices with synthetic data: (1) a bin
+with a live sensor fills and its forecast moves; (2) a Red task is approved; (3) a road closes and
+the route re-plans; (4) a QR photo report is classified and merged; (5) the crew app scans the
+NFC tag and closes the task with photos; (6) a weighbridge load and the Nirmala Score reach
+a mock ICCC screen; (7) the network is cut and scans sync on reconnect. We will say plainly
+what is prototype and what is production-ready.
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                        20
+                                                                              PeopleWave | Nirmala Proposal
+
+
+
+
+         SECTION 11
+
+ 11      Pilot Plan & Success Metrics
+
+
+Scope. PS-07 is one of the five problem statements the concept note schedules for the live pilot
+at the Kotilingala model compartment around Maha Shivaratri, Saturday 6 March 2027 (ABP
+Live). We propose a window of about two weeks around the festival, subject to RMC: 120 bins
+tagged, 20 sensors on the largest containers, 6 nirmalya points, 2 LoRaWAN gateways, GPS on
+3 vehicles and 1 boat, 12 handsets, a weighbridge adapter, 60 QR posters, one control post with
+an edge hub, and an ICCC feed. Positions are fixed with RMC at the February survey.
+Baseline and drills. Two February dry runs (network cut; closed road). For the first three pilot
+days crews work their usual rounds while sensors and tags only record, giving a measured
+baseline; Nirmala dispatch then runs for the rest. All figures below are TARGETs; RMC finalises
+acceptance criteria before the pilot.
+
+ Measure                               Pilot target     How measured
+
+ Report-to-clear, litter and          median ≤ 45       Task timestamps from creation to accepted proof
+ overflow                                min
+ Bin-overflow minutes,                ≥ 50% below       Sensor time above 100% per bin-day, baseline
+ sensed bins                            baseline        days against dispatch days
+ Scheduled pickups with                   100%          Tag scan and photo pair per pickup; 10%
+ proof                                                  supervisor audit
+ Route coverage                     100% of planned     Planned stops against vehicle positions and scans
+                                         stops
+ Tonnage recorded by stream           100% of loads     Weighbridge log against vehicle trips
+ Segregated share (wet,             baseline, then ≥    Weighbridge streams and contamination flags
+ nirmalya)                           10 points up
+ Nirmalya kept out of the           baseline in pilot   Nirmalya tonnage against boom and boat
+ river                                                  removals
+ Photo triage accepted                    ≥ 85%         Supervisor confirmations
+ unchanged
+ Sensor data availability                 ≥ 95%         Heartbeats received against expected
+ Core availability                       ≥ 99.5%        Monitoring; apps keep working offline
+
+
+   Go/no-go for scale-up. Response and proof KPIs met or a remediation plan accepted by RMC;
+   no open critical or high security finding; sensors surviving the pilot without loss above 5%; and
+   feedback from inspectors, crew leads and drivers showing that the SOPs and the app work in
+   practice.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                   21
+                                                                       PeopleWave | Nirmala Proposal
+
+
+
+
+         SECTION 12
+
+ 12      Indicative Cost & Commercial Model
+
+
+All figures are indicative; to be refined with the department; exclude GST, and exclude bins
+and containers, collection vehicles and their fuel, booms and boats, civil works, electricity and
+the wages of RMC and contracted sanitation staff. Hardware is sourced from established OEMs
+and system integrators to PeopleWave’s specification, with named partners confirmed before
+the pilot; unit prices are planning assumptions to be replaced by quotations.
+
+ Line item (| lakh)                                                      Pilot        Pushkaralu
+                                                                 (Kotilingala)      (incremental)
+
+ QR and NFC bin tags at |50: 120; then 6,000                             0.06                 3.00
+ Ultrasonic LoRaWAN fill sensors at |9,000: 20; then 280                 1.80                25.20
+ LoRaWAN gateways at |60,000: 2; then 18                                 1.20                10.80
+ GPS trackers at |4,000 installed: 4; then 150                           0.16                 6.00
+ Rugged handsets at |14,000: 12; then 250                                1.68                35.00
+ Nagara edge hub with UPS at |80,000: 1; then 9                          0.80                 7.20
+ Weighbridge adapter and tablet at |40,000: 1; then 3                    0.40                 1.20
+ Nirmalya signs at |3,000 (6; 200), QR posters at |250 (60;              0.33                13.50
+ 3,000)
+ Spares pool: 30 sensors, 25 handsets, 15 trackers                          –                 6.80
+ Platform configuration, localisation, integration, load tests           6.00                14.00
+ Photo model annotation and training                                     1.50                 2.50
+ Security testing, empanelled auditor (pass-through)                     1.50                 3.00
+ State-cloud hosting (3 months; then 4 months with DR)                   0.90                 2.40
+ Connectivity and messaging (pass-through)                               0.25                 3.50
+ Training and drills                                                     1.50                 6.00
+ On-site set-up, operations cell and 24x7 support                        2.00                12.00
+ Subtotal                                                               20.08               152.10
+ Contingency (10%)                                                       2.01                15.21
+ Total                                                                  22.09               167.31
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                            22
+                                                                                PeopleWave | Nirmala Proposal
+
+
+
+
+ Kit                         Contents                                                             Unit cost
+
+ Compartment kit             3 handsets, 4 fill sensors, about 90 bin tags, 3 nirmalya signs,    |1.02 lakh
+ (typical)                   40 QR posters
+ Nagara kit                  Edge hub with UPS, 2 LoRaWAN gateways, 3 handsets for               |2.42 lakh
+                             the control post
+
+Scale-up adds 67 compartment and 9 Nagara kits, 22 handsets for junction leads and boat crews,
+12 sensors for Nagara yards and the remaining posters. Connectivity covers about 420 SIMs
+for three months at a planning |200 a month (|2.52 lakh); the rest is WhatsApp, SMS and IVR
+usage at provider rates to be confirmed.
+Unit economics. At 8–10 crore footfall the Pushkaralu figure is about 17–21 paise per pilgrim;
+pilot and Pushkaralu together come to |189.40 lakh (|1.89 crore). Tags, sensors and gateways
+are under a quarter of the total.
+Capex-light option. Renting the 250 scale-up handsets and 25 spares for two months at a
+planning |2,400 per handset a month (|13.20 lakh) instead of buying them (|38.50 lakh) saves
+|25.30 lakh, or |27.83 lakh with contingency: a Pushkaralu total of |139.48 lakh (|1.39 crore).
+RMC still keeps the sensors, gateways, hubs and trackers for everyday use.
+After the event. The everyday collection-monitoring service costs about |13.90 lakh a year:
+hosting |3.00 lakh; maintenance and support, including up to four festival deployments, |6.00
+lakh; SIM data for the gateways and up to 80 RMC vehicles |2.40 lakh (sensors use LoRaWAN,
+not SIMs); sensor batteries and replacements |1.50 lakh; refresher training |1.00 lakh.
+Commercial model. A fixed price for the pilot, with suggested milestones of 40% on installation
+and training sign-off, 40% on pilot completion and 20% on acceptance of the pilot report; for
+scale-up, the same 40/40/20 pattern (installation, end of the twelve days, post-event report) for
+services, with hardware at quoted prices and connectivity, hosting and security testing passed
+through at actuals; afterwards, a cancellable annual maintenance arrangement. Funding can
+combine RTIH pilot support, RMC and Swachh Bharat budgets and CSR sponsorship of sensors
+or nirmalya points, as §9 of the concept note envisages.
+
+                          Status quo                                 With Nirmala
+
+ Knowing where            Walk-past checks and phone calls           Fill forecasts, sensors and located
+ waste is                                                            photo reports
+ Sending crews and        Fixed rounds, blocked by closures          Tasks with deadlines; routes
+ vehicles                                                            re-planned around closures and
+                                                                     crowds
+ Proof of cleaning        Paper registers                            Tag scan and before-and-after photos,
+                                                                     audited
+ Offerings and the        Mixed into general waste or the river      Separate nirmalya stream, boom and
+ river                                                               boat log
+ Reporting                No tonnage by stream                       Weighbridge log in four streams plus
+                                                                     nirmalya; scores for the ICCC
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      23
+                                                                                PeopleWave | Nirmala Proposal
+
+
+
+
+         SECTION 13
+
+ 13      Risks & Mitigations
+
+
+
+ Risk                                  Rating      Mitigation
+
+ Vehicles cannot reach bins             High       Vehicle windows agreed with police and PS-05;
+ during peak bathing hours                         hand-cart crews to containers by the service lane; routes
+                                                   avoid PS-01 Red zones; extra containers sized from pilot
+                                                   fill rates
+ Mobile networks saturate at            High       Sensors on LoRaWAN; offline-first crew app; Nagara
+ peak                                              hub boards; last approved routes continue; SMS and
+                                                   radio fallback
+ Crews or contractors do not           Medium      One handset per crew lead, Telugu voice prompts,
+ adopt the app                                     scan-and-button design; contractor SLAs refer to
+                                                   Nirmala proof; buddy leads; floor support at Nagara
+                                                   posts
+ Workers see the system as             Medium      No continuous worker tracking; scores describe places,
+ surveillance                                      not people; explained to unions and crews in training;
+                                                   policy signed by RMC
+ Sensors stolen, damaged,              Medium      Mount under reinforced lids; IP67 enclosures; heartbeat
+ flooded or knocked by bin                         and tamper alarms; 10% spares; bins fall back to
+ handling                                          forecasts and fixed rounds
+ Photo model errors; hoax or           Medium      Supervisor confirms every class; merging, rate limits
+ repeated reports                                  and number checks; model retrained on drill images
+                                                   and never on the critical path
+ Nirmalya contaminated                 Medium      Clear signage in seven languages; volunteers at peak;
+ with plastic                                      contamination flags guide announcements via PS-04;
+                                                   sorting at the compost facility
+ Heavy rain or river rise              Medium      River tasks raised on rainfall and boom photos;
+ during the event                                  ghat-edge pickups brought forward; sensors and tags
+                                                   rated for wet use
+ ICCC (PS-10) or other tracks          Medium      API sandbox from January 2027; own console on an
+ not ready                                         ICCC screen
+ Privacy breach or misuse of             Low       Staff-only photos, 30-day deletion, metadata stripped,
+ photos                                            encryption, role-based access, audit log, VAPT
+ Hardware delivery delays                Low       Standard parts from several OEMs, ordered in January
+                                                   and April; handset rental fallback
+
+
+   Residual risk. Waste dropped where no bin, poster or crew is nearby can go unseen; two super-
+   vised walk-through audits a day on fixed transects estimate what the system misses, reported with
+   every KPI.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       24
+                                                                                 PeopleWave | Nirmala Proposal
+
+
+
+
+          SECTION 14
+
+ 14       Alignment to Evaluation Criteria
+
+
+The concept note lists the Stage 1, 2 and 3 criteria without published marks. The table maps
+every criterion to where this proposal addresses it.
+
+  Stage      Criterion                        How Nirmala addresses it                              Section
+
+      1      Eligibility and valid entity     Startup (newly incorporated LLP) and MSME,               2
+                                              Udyam UDYAM-TN-02-0433641, LLPIN
+                                              ADB-4518; DPIIT recognition to be furnished
+                                              before any work order, if required
+      1      Completeness of the              Solution, architecture, privacy, plan, pilot, cost,    2–13
+             application                      risks and entity details in one document
+      1      Relevance to the selected        Single entry for PS-07; other tracks appear only       1, 3
+             problem statement                as vendor-neutral integration points
+      1      Originality, clarity and         Bins and vehicles tracked, not people; nirmalya          4
+             alignment with objectives        as its own stream; proof of service; no facial
+                                              recognition
+      2      Innovation and originality       Time-to-full forecasts for unsensed bins, merged       4, 6
+                                              photo reports, crowd- and closure-aware
+                                              re-routing, nirmalya stream, Nirmala Score
+      2      Technical feasibility            Four services on mature open-source parts;               5
+                                              LoRaWAN sensors; offline-first app; sovereign
+                                              hosting; load test at three times the planning
+                                              peak
+      2      Problem-solution                 Every gap in Exhibit A mapped to a capability          3, 4
+             alignment
+      2      Scalability and                  Same kit from one compartment to 68                    5, 9
+             interoperability                 compartments, 20 junctions and 10 Nagaras;
+                                              Pushkara Interop Profile, CloudEvents,
+                                              SensorThings, CAP
+      2      Expected impact                  Report-to-clear, overflow minutes, proof                11
+                                              coverage, tonnage and segregation by stream
+      2      Implementation readiness         Pitch-day prototype, sprint plan, StartupOS            1, 10
+                                              (built and deployed, not yet formally approved)
+      2      Cost-effectiveness and           |22.1 lakh pilot, |1.67 crore Pushkaralu, 17–21         12
+             sustainability                   paise per pilgrim, capex-light option, |13.9 lakh
+                                              a year afterwards
+      2      Field reliability in crowds;     Degradation table, rugged sensors and spares,         5, 7, 9
+             ease of maintenance              hand-cart fallback; device management,
+                                              standard parts, everyday use
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         25
+                                                                                PeopleWave | Nirmala Proposal
+
+
+
+
+  Stage      Criterion                        How Nirmala addresses it                            Section
+
+     3       Clarity of solution and          Exhibits A to C: the problem, the console, a          3, 4
+             understanding of the             minute-by-minute morning
+             problem
+     3       Demonstrated                     Seven-step live demonstration with a real              10
+             functionality and maturity       sensor and tag; prototype and production parts
+                                              stated plainly
+     3       Feasibility in high-footfall     Planning peak of 1,500 tonnes and 5,000 reports       5, 7
+             conditions                       a day; deployment pattern per compartment;
+                                              offline operation
+     3       Benefits, measurable             KPI table with measurement method; go/no-go           11, 7
+             outcomes, relevance to           criteria; roles for RMC’s public-health wing,
+             departments                      contractors and the ICCC
+     3       Integration, scalability,        ICCC and PS-01/05/06/08/09/11 interfaces;             9, 10
+             reliability and timeline         official calendar
+     3       Data protection, privacy,        DPDP Act and Rules, CERT-In Directions, SWM           7, 8
+             cybersecurity, accessibility,    Rules 2026, §10 compliance table,
+             legal compliance                 accessibility-aligned design
+     3       Cost-effectiveness,              BOQ, unit economics, post-event opex,                  12
+             maintenance and                  status-quo comparison
+             sustainability
+     3       Capability to implement,         AP-local team in Rajamahendravaram;                   1, 9
+             demonstrate, support and         StartupOS; 24x7 support through the twelve
+             maintain                         days; continuity afterwards
+     3       Roadmap to the Maha              Calendar to 6 March 2027 at the Kotilingala          10, 11
+             Shivaratri pilot                 model compartment
+
+
+
+
+                                                                                    Bhargav Nanekalva
+                                                           Founder & CEO, PeopleWave Solutions LLP
+                D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East Godavari, Andhra Pradesh – 533124
+                                                    bhargav@peoplewave.org • +91-9113536167 • peoplewave.org
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       26
+                                                                                    PeopleWave | Nirmala Proposal
+
+
+
+
+         ANNEX
+
+  §
+         Sources
+
+
+ [1] East Godavari District, Godavari Pushkaralu 2027.
+     https://eastgodavari.ap.gov.in/godavari-pushkaralu-2027/
+ [2] The Hindu, AI to help manage crowd during 2027 Pushkaralu, Aug 2026. thehindu.com/. . . /article71388987
+ [3] Times of India, Rs 4,000 crore works for Pushkaralu 2027, Aug 2026.
+     timesofindia.indiatimes.com/. . . /133520365
+ [4] Times of India, 373 ghats and tent cities planned, Feb 2026. timesofindia.indiatimes.com/. . . /128822260
+ [5] Times of India, Early start to Pushkaralu works, Jan 2026. timesofindia.indiatimes.com/. . . /127318995
+ [6] Times of India, Infrastructure push across six districts, Jun 2026. timesofindia.indiatimes.com/. . . /131470438
+ [7] Times of India, Pushkaralu stare at 30k tonne waste, Jul 2015. timesofindia.indiatimes.com/. . . /48026617
+ [8] NDTV, Keep Pushkaram ghats clean, Jul 2015. ndtv.com/. . . /784038
+ [9] The Hindu, Godavari towns in grip of plastic toxicants, Nov 2014. thehindu.com/. . . /article6622479
+[10] PIB, Maha Kumbh 2025 backgrounder, Feb 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/feb/doc2025226509201.pdf
+[11] CPCB, Centralised Portal for Solid Waste Management (SWM Rules 2026). https://swmp.cpcb.gov.in/
+[12] PIB, Ban on single use plastic in India, Jul 2022.
+     https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/jul/doc20227169001.pdf
+[13] ABP Live, Maha Shivratri 2027 date. news.abplive.com/. . . /1827282
+[14] Gazette of India, Digital Personal Data Protection Act 2023.
+     https://egazette.gov.in/WriteReadData/2023/247847.pdf
+[15] PIB, Digital Personal Data Protection Rules 2025, Nov 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
+[16] MeitY, DPDP Rules explanatory note.
+     https://www.meity.gov.in/static/uploads/2024/02/177897517eb68c21f247bc3247a2f506.pdf
+[17] CERT-In, Directions under section 70B(6), 28 Apr 2022.
+     https://cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+[18] BHASHINI, About. https://bhashini.gov.in/en/about
+[19] PIB, SACHET and cell-broadcast alerts, 29 Apr 2026.
+     https://www.pib.gov.in/PressReleasePage.aspx?PRID=2256706
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             27
+

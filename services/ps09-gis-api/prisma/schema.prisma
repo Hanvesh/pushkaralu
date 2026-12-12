@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("PS09_DATABASE_URL")
+}
+
+model Place {
+  id String @id
+  parentPlaceId String?
+  placeType String
+  nameTe String
+  nameEn String
+  accessClassification String
+  lifecycleState String
+  geometryGeoJson Json
+  geometryVersion Int @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([accessClassification,placeType])
+}
+model PlaceChange {
+  id String @id @default(cuid())
+  placeId String
+  action String
+  actorSubject String
+  reason String
+  previousVersion Int
+  createdAt DateTime @default(now())
+}
+model OutboxEvent {
+  id String @id @default(cuid())
+  aggregateType String
+  aggregateId String
+  eventType String
+  payload Json
+  occurredAt DateTime @default(now())
+  publishedAt DateTime?
+}

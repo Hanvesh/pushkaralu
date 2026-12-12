@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("PS01_DATABASE_URL")
+}
+
+model Zone {
+  id String @id
+  placeId String @unique
+  nameTe String
+  nameEn String
+  usableAreaSqm Float
+  jurisdictionCode String
+  version Int @default(1)
+  observations CrowdObservation[]
+  approvals CrowdActionApproval[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model CrowdObservation {
+  id String @id @default(cuid())
+  zoneId String
+  densityPerSqm Float
+  inflowPerMinute Int
+  outflowPerMinute Int
+  confidence Float
+  freshnessSeconds Int
+  observedAt DateTime
+  sourceDeviceId String
+  zone Zone @relation(fields:[zoneId],references:[id])
+  createdAt DateTime @default(now())
+  @@index([zoneId,observedAt])
+}
+model CrowdActionApproval {
+  id String @id @default(cuid())
+  zoneId String
+  action String
+  reason String
+  actorSubject String
+  actorRoles String[]
+  expectedVersion Int
+  approvedAt DateTime @default(now())
+  previousHash String?
+  eventHash String
+  zone Zone @relation(fields:[zoneId],references:[id])
+  @@index([zoneId,approvedAt])
+}
+model OutboxEvent {
+  id String @id @default(cuid())
+  aggregateType String
+  aggregateId String
+  eventType String
+  payload Json
+  occurredAt DateTime @default(now())
+  publishedAt DateTime?
+  attempts Int @default(0)
+  @@index([publishedAt,occurredAt])
+}

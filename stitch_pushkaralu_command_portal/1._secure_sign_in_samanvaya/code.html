@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="te"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>సురక్షిత లాగిన్ | Godavari Pushkaralu 2027 — Samanvaya Operations Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'critical-black': '#111827',
+        'on-critical-black': '#FFFFFF',
+        'light-primary': '#0F2544',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#041B3A',
+        'light-secondary': '#166491',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CBE6FF',
+        'light-on-secondary-container': '#001E30',
+        'light-tertiary': '#9B4500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCA',
+        'light-on-tertiary-container': '#331200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#F8F9FB',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F8',
+        'light-surface-container': '#E9ECF2',
+        'light-surface-container-high': '#E1E5ED',
+        'light-surface-container-highest': '#D8DDE7',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#E1E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#6B7280',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B3C7EE',
+        'dark-primary': '#B3C7EE',
+        'dark-on-primary': '#041B3A',
+        'dark-primary-container': '#1C3150',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#8FCDFF',
+        'dark-on-secondary': '#001E30',
+        'dark-secondary-container': '#004B71',
+        'dark-on-secondary-container': '#CBE6FF',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#331200',
+        'dark-tertiary-container': '#763300',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E5',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#0D0E10',
+        'dark-surface-bright': '#292A2C',
+        'dark-surface-container-lowest': '#0D0E10',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F2229',
+        'dark-surface-container-high': '#292D36',
+        'dark-surface-container-highest': '#343944',
+        'dark-on-surface': '#E3E2E5',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#E3E2E5',
+        'dark-inverse-on-surface': '#1B1B1E',
+        'dark-inverse-primary': '#0F2544',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans Telugu"', 'sans-serif'],
+        'title': ['"Noto Sans Telugu"', 'sans-serif'],
+        'body': ['"Noto Sans Telugu"', 'sans-serif'],
+        'label': ['"Noto Sans Telugu"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="portal-root" class="min-h-[1024px] flex flex-col justify-between bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Accessibility & Language Utility Bar -->
+    <header class="w-full bg-light-primary text-light-on-primary border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shield</span>
+          <div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg">ఆంధ్రప్రదేశ్ ప్రభుత్వం • గోదావరి పుష్కరాలు 2027</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-container">Government of Andhra Pradesh • Integrated Command &amp; Control Centre</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="region" aria-label="Accessibility and language controls">
+          <!-- Text size controls -->
+          <div class="inline-flex items-center rounded border border-light-secondary bg-light-primary-container text-light-on-primary-container">
+            <button type="button" onclick="setTextScale(&#39;normal&#39;)" aria-label="Standard text size" class="min-h-11 px-gutter-sm font-label text-label-md hover:bg-light-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">A</button>
+            <button type="button" onclick="setTextScale(&#39;large&#39;)" aria-label="Large text size" class="min-h-11 px-gutter-sm font-label text-label-lg border-l border-light-outline-variant hover:bg-light-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">A+</button>
+          </div>
+
+          <!-- High contrast toggle -->
+          <button type="button" id="contrast-btn" onclick="toggleContrast()" aria-pressed="false" class="inline-flex items-center gap-gutter-xs min-h-11 px-gutter-sm rounded border border-light-secondary bg-light-primary-container text-light-on-primary-container hover:bg-light-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">contrast</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">అధిక కాంట్రాస్ట్ / Contrast</span>
+          </button>
+
+          <!-- Screen-reader mode toggle -->
+          <button type="button" id="sr-btn" onclick="toggleScreenReaderMode()" aria-pressed="false" class="inline-flex items-center gap-gutter-xs min-h-11 px-gutter-sm rounded border border-light-secondary bg-light-primary-container text-light-on-primary-container hover:bg-light-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">record_voice_over</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">స్క్రీన్ రీడర్ / SR Mode</span>
+          </button>
+
+          <!-- Language switch -->
+          <div class="inline-flex rounded border border-light-secondary overflow-hidden" role="group" aria-label="Language selection">
+            <button type="button" id="lang-te" onclick="setLang(&#39;te&#39;)" aria-pressed="true" class="min-h-11 px-gutter-md bg-light-secondary text-light-on-secondary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">తెలుగు</button>
+            <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" aria-pressed="false" class="min-h-11 px-gutter-md bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">English</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Auth Workspace -->
+    <main class="flex-1 flex items-center justify-center p-gutter-lg">
+      <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Portal Identity & Authorized Use Notice -->
+        <section class="lg:col-span-5 space-y-gutter-lg">
+          <div class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+            <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container mb-gutter-md">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">సమన్వయ పోర్టల్ • SAMANVAYA ICCC</span>
+            </div>
+
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary text-balance mb-gutter-sm">
+              <span class="lang-te">గోదావరి పుష్కరాలు 2027 — సమన్వయ ఆపరేషన్స్ పోర్టల్</span>
+              <span class="lang-en" hidden>Godavari Pushkaralu 2027 — Samanvaya Operations Portal</span>
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              <span class="lang-te">12 స్వతంత్ర కార్యాచరణ వ్యవస్థలను ఒకే సురక్షిత కమాండ్ మరియు కంట్రోల్ వీక్షణలో అనుసంధానించే అధికారిక పోర్టల్.</span>
+              <span class="lang-en" hidden>Unified command-and-control portal integrating 12 independently deployed civic, crowd, emergency, and public-health systems.</span>
+            </p>
+
+            <dl class="mt-gutter-lg pt-gutter-md border-t border-light-outline-variant space-y-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">సమయం / Current Time</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">14 Jul 2027 • 14:35:18 IST</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">గుర్తింపు ప్రదాత / Identity Provider</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">AP-Gov SSO / RMC IAM v4.2</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">ఫెడరేటెడ్ సిస్టమ్స్ / Connected</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">12/12 Registered</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Short Privacy and Authorized-Use Notice -->
+          <aside class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant" aria-label="Authorized use and privacy notice">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-warning shrink-0" aria-hidden="true">policy</span>
+              <div class="space-y-gutter-xs">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">
+                  <span class="lang-te">గోప్యత &amp; అధికారిక వినియోగ గమనిక</span>
+                  <span class="lang-en" hidden>Privacy &amp; Authorized-Use Notice</span>
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  <span class="lang-te">ఈ పోర్టల్ అధికారిక ప్రభుత్వ మరియు RMC అధికారుల కోసం మాత్రమే. అన్ని చర్యలు మరియు వ్యక్తిగత డేటా యాక్సెస్ అభ్యర్థనలు ఆడిట్ చేయబడతాయి. అనధికార ప్రవేశం చట్టపరమైన చర్యలకు లోబడి ఉంటుంది.</span>
+                  <span class="lang-en" hidden>Authorized Government &amp; RMC personnel only. Every session, command approval, and masked-PII access request is permanently audited. Unauthorized access is punishable under law.</span>
+                </p>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <!-- Right Column: Sign-In & MFA Card -->
+        <section class="lg:col-span-7">
+          <div class="p-gutter-xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+            <div class="flex items-center justify-between gap-gutter-md pb-gutter-md mb-gutter-lg border-b border-light-outline-variant">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+                  <span class="lang-te">అధికారిక గుర్తింపు లాగిన్ (SSO + MFA)</span>
+                  <span class="lang-en" hidden>Government / RMC Identity Sign-In</span>
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  <span class="lang-te">దశ 1 మరియు దశ 2 ధృవీకరణ పూర్తి చేయండి</span>
+                  <span class="lang-en" hidden>Complete primary credentials and multi-factor verification</span>
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">lock</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">TLS 1.3</span>
+              </span>
+            </div>
+
+            <form class="space-y-gutter-lg" onsubmit="return false;">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div>
+                  <label for="gov-id" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface mb-gutter-xs">
+                    <span class="lang-te">ప్రభుత్వ / RMC ఉద్యోగి ఐడీ *</span>
+                    <span class="lang-en" hidden>Government / RMC Officer ID *</span>
+                  </label>
+                  <input id="gov-id" type="text" value="AP-ICCC-1042" autocomplete="username" class="w-full min-h-11 px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-secondary focus:ring-2 focus:ring-light-secondary" required>
+                </div>
+
+                <div>
+                  <label for="nagara-select" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface mb-gutter-xs">
+                    <span class="lang-te">నియమించబడిన నగరం / సెక్టార్</span>
+                    <span class="lang-en" hidden>Assigned Nagara / Sector</span>
+                  </label>
+                  <select id="nagara-select" class="w-full min-h-11 px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-2 focus:ring-light-secondary">
+                    <option value="RJM">రాజమహేంద్రవరం (RJM) — Central ICCC</option>
+                    <option value="KVR">కొవ్వూరు (KVR) — West Bank Sector</option>
+                    <option value="NRS">నరసాపురం (NRS) — Delta Sector</option>
+                    <option value="BDC">భద్రాచలం (BDC) — Upstream Sector</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="role-select" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface mb-gutter-xs">
+                  <span class="lang-te">కార్యాచరణ పాత్ర / Operational Role</span>
+                  <span class="lang-en" hidden>Operational Role (RBAC Scope)</span>
+                </label>
+                <select id="role-select" class="w-full min-h-11 px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-2 focus:ring-light-secondary">
+                  <option>1. ICCC కమాండర్ / ICCC Commander</option>
+                  <option>2. ICCC డ్యూటీ అధికారి / ICCC Duty Officer</option>
+                  <option>3. నగర / సెక్టార్ ఆపరేషన్స్ అధికారి / Nagara Operations Officer</option>
+                  <option>4. పోలీస్ &amp; ట్రాఫిక్ అధికారి / Police &amp; Traffic Officer</option>
+                  <option>5. ఆరోగ్యం &amp; నీటి నాణ్యత అధికారి / Health &amp; Water-Quality Officer</option>
+                  <option>6. పారిశుధ్య సూపర్‌వైజర్ / Sanitation &amp; Waste Supervisor</option>
+                  <option>7. ఎమర్జెన్సీ డిస్పాచర్ / Emergency Dispatcher</option>
+                  <option>8. GIS అడ్మినిస్ట్రేటర్ / GIS Administrator</option>
+                  <option>9. ప్రజా సమాచార ఆమోద అధికారి / Public-Information Approver</option>
+                  <option>10. పనులు &amp; ఆస్తుల అధికారి / Works &amp; Asset Officer</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="gov-pass" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface mb-gutter-xs">
+                  <span class="lang-te">పాస్‌వర్డ్ / Password</span>
+                  <span class="lang-en" hidden>Password</span>
+                </label>
+                <input id="gov-pass" type="password" value="••••••••••••••" autocomplete="current-password" class="w-full min-h-11 px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-secondary focus:ring-2 focus:ring-light-secondary" required>
+              </div>
+
+              <!-- MFA Verification Block -->
+              <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant space-y-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">phonelink_lock</span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">
+                      <span class="lang-te">రెండవ దశ ధృవీకరణ (MFA)</span>
+                      <span class="lang-en" hidden>Multi-Factor Verification (MFA)</span>
+                    </h3>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Token: AP-OTP • +91 ••••• ••891</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-md">
+                  <div class="flex-1 min-w-48">
+                    <label for="mfa-code" class="sr-only">6-digit MFA code</label>
+                    <input id="mfa-code" type="text" inputmode="numeric" maxlength="6" value="482910" aria-describedby="mfa-help" class="w-full min-h-11 px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-title-md tracking-widest text-light-primary tabular-nums focus:border-light-secondary focus:ring-2 focus:ring-light-secondary">
+                  </div>
+                  <button type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">key</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">హార్డ్‌వేర్ టోకెన్ / FIDO2 Key</span>
+                  </button>
+                </div>
+                <p id="mfa-help" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  <span class="lang-te">ICCC టోకెన్ యాప్ లేదా నమోదిత ప్రభుత్వ మొబైల్ నుండి 6-అంకెల కోడ్ నమోదు చేయండి.</span>
+                  <span class="lang-en" hidden>Enter the 6-digit code from your ICCC Authenticator or registered government mobile.</span>
+                </p>
+              </div>
+
+              <!-- Submit Action -->
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">
+                  Source: AP-IAM | Updated: 14:35 IST | Confidence: Verified
+                </span>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm min-h-11 px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">
+                    <span class="lang-te">ధృవీకరించి పోర్టల్‌లో ప్రవేశించండి</span>
+                    <span class="lang-en" hidden>Verify &amp; Enter Command Portal</span>
+                  </span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-light-outline-variant bg-light-surface-container-low px-gutter-lg py-gutter-sm">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">
+          Godavari Pushkaralu 2027 • Samanvaya ICCC v2.7 • Audit Logging Active
+        </p>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">
+          Helpdesk: ICCC-NOC Ext. 1080 • WCAG 2.1 AA Compliant
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      var teEls = document.querySelectorAll('.lang-te');
+      var enEls = document.querySelectorAll('.lang-en');
+      teEls.forEach(function(el) { el.hidden = (lang !== 'te'); });
+      enEls.forEach(function(el) { el.hidden = (lang !== 'en'); });
+      document.getElementById('lang-te').setAttribute('aria-pressed', lang === 'te');
+      document.getElementById('lang-en').setAttribute('aria-pressed', lang === 'en');
+    }
+    function setTextScale(scale) {
+      document.documentElement.style.fontSize = (scale === 'large') ? '18px' : '16px';
+    }
+    function toggleContrast() {
+      var btn = document.getElementById('contrast-btn');
+      var active = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!active));
+      document.body.classList.toggle('contrast-125', !active);
+    }
+    function toggleScreenReaderMode() {
+      var btn = document.getElementById('sr-btn');
+      var active = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!active));
+    }
+  </script>
+
+
+</body></html>

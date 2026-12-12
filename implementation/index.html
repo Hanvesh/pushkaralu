@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="te">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Godavari Pushkaralu 2027 operational prototype" />
+  <title>Samanvaya | Godavari Pushkaralu 2027</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">ప్రధాన విషయానికి వెళ్ళండి / Skip to main content</a>
+  <header class="topbar">
+    <button class="menu-button" id="menuButton" aria-label="Open navigation">☰</button>
+    <div class="brand"><span class="brand-mark">GP</span><span><strong>గోదావరి పుష్కరాలు 2027</strong><small>Godavari Pushkaralu · Samanvaya Operations</small></span></div>
+    <div class="topbar-tools"><span class="network"><i></i> Network healthy</span><time id="clock">20 Jul 2027 · 09:42 IST</time><button class="text-button" id="languageToggle">తెలుగు / EN</button><button class="user-button">ICCC Commander ▾</button></div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <p class="nav-label">కమాండ్ కేంద్రం / COMMAND CENTRE</p>
+      <nav id="navigation"></nav>
+      <div class="sidebar-footer"><strong>All data is fictional demonstration data.</strong><span>Aggregate & operational data only</span><span class="mono">Projection freshness: 12 sec</span></div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <section class="page-heading"><div><p class="eyebrow" id="sectionEyebrow">ICCC · GOVERNED READ PROJECTION</p><h1 id="pageTitle">సమన్వయ అవలోకనం <span>/ Command overview</span></h1><p id="pageDescription">Cross-domain operational state. Actions open an approval record; source systems remain authoritative.</p></div><button class="button secondary" id="refreshButton">↻ Refresh projections</button></section>
+      <section id="content" aria-live="polite"></section>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+  <dialog id="confirmationDialog" aria-labelledby="dialogTitle"><form method="dialog"><header><p class="eyebrow">HUMAN APPROVAL REQUIRED</p><h2 id="dialogTitle">Confirm operational decision</h2><button class="close" value="cancel" aria-label="Close">×</button></header><div id="dialogBody"></div><footer><button value="cancel" class="button secondary">Cancel</button><button id="confirmAction" value="default" class="button danger">Confirm and record approval</button></footer></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

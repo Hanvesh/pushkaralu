@@ -1,0 +1,1421 @@
+                                                              TECHNICAL PROPOSAL
+
+
+
+
+                                  Kalayika
+                Privacy-First Lost-Person Reunification
+
+
+                                                                                   Prepared for
+                                   Rajamahendravaram Municipal Corporation (RMC)
+                                                       Ratan Tata Innovation Hub (RTIH)
+                                                          Government of Andhra Pradesh
+Godavari Pushkaralu 2027 Innovation Challenge • PS-03 Lost-Person Identification & Reunification
+
+
+
+
+                                             Submitted by: PeopleWave Solutions LLP
+                                       D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram,
+                                                     East Godavari, Andhra Pradesh – 533124
+          Bhargav Nanekalva, Founder & CEO • bhargav@peoplewave.org • +91-9113536167
+                                               Website: peoplewave.org • Date: October 2026
+                                                                                        PeopleWave | Kalayika Proposal
+
+
+
+
+              SECTION 0
+
+    0         Contents
+
+1       Why PeopleWave                                                                                                  2
+
+2       Executive Summary                                                                                               3
+
+3       Problem Statement                                                                                               4
+
+4       Solution Overview                                                                                               6
+        4.1    Kalayika Band: a way home on the wrist . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+        4.2    Report anywhere: missing and found . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.3    Human-in-the-loop matching . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.4    Search and sector broadcast . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.5    Verified reunification and safeguarding . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.6    ICCC integration and dashboards . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+        4.7    Offline-first operation and post-event continuity . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5       Technical Architecture                                                                                          9
+        5.1    Sovereign deployment and graceful degradation . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+6       Matching Engine & Evaluation Methodology                                                                       11
+
+7       Field Engineering & Multilingual Experience                                                                   13
+
+8       Data, Privacy, Security & Sovereignty                                                                         15
+        8.1    Compliance with concept-note §10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+9       Integration & Operations                                                                                       17
+
+10 Implementation Plan & Timeline                                                                                     18
+        10.1 Pitch-day demonstration plan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+11 Pilot Plan & Success Metrics                                                                                       19
+
+12 Indicative Cost & Commercial Model                                                                                 20
+
+13 Risks & Mitigations                                                                                                22
+
+14 Alignment to Evaluation Criteria                                                                                   23
+
+        Sources                                                                                                       25
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                   1
+                                                                                 PeopleWave | Kalayika Proposal
+
+
+
+
+         SECTION 1
+
+  1      Why PeopleWave
+
+
+PeopleWave Solutions LLP is a newly incorporated start-up and registered MSME headquar-
+tered in Bommuru, Rajamahendravaram, the city that hosts Godavari Pushkaralu 2027. We
+apply for one problem statement only, PS-03, with Kalayika. Our edge is not scale; it is fit,
+proximity and a record of building government-grade software here.
+Proven in the Andhra Pradesh government ecosystem. The PeopleWave team won the Design
+Spark Challenge 2026, the 48-hour design-led innovation programme run by the Ratan Tata
+Innovation Hub (RTIH) with APIS and the School of Design Thinking for the State of Andhra
+Pradesh, with LW-Connect, a privacy-first learning, mentorship and ecosystem platform. We
+then built that concept into StartupOS (startuposv2.peoplewave.org), a production-grade, role-
+aware innovation and learning-management platform for RTIH spanning founders, mentors,
+hub administrators, regional spoke coordinators and a state (CM Office) oversight view across
+an Amaravati hub and district spokes. StartupOS is built to production grade and deployed;
+final government sign-off is pending amid governance transitions, so we describe it honestly as
+built and deployed, not yet formally approved. It already exercises the engineering Kalayika needs:
+
+ Demonstrated in StartupOS            What it becomes in Kalayika
+
+ Role- and jurisdiction-aware         Officers see their sector; the ICCC sees counts and timers, not names
+ access control
+ Hub-and-spoke                        10 Nagara hubs and 68 compartment desks as spokes that can each
+ multi-tenancy                        work alone
+ Privacy-safe aggregate views         Separation hotspots for PS-01 and PS-10 without personal data
+ by role
+ AI copilot woven into real           Voice transcription and ranked matches that an officer confirms
+ workflows
+
+The home advantage. Based in Rajamahendravaram, we can survey Kendra sites with RMC
+and the police, install and test equipment, train help-desk teams in Telugu and run a 24x7
+operations cell through all twelve days without travel overheads. After the event we remain
+in the city, so Kalayika can stay with RMC as a permanent lost-and-found service for Maha
+Shivaratri, Karthika masam and other festivals.
+
+   Scope and stance. PS-03 only: PS-01, PS-04, PS-09 and PS-10 appear only as integration points.
+   Sovereign, government-controlled hosting and human-in-the-loop AI by default. We make no claims of
+   revenue or large team size; every performance figure in this proposal is a target to validate in the pilot.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                            2
+                                                                                    PeopleWave | Kalayika Proposal
+
+
+
+
+             SECTION 2
+
+  2          Executive Summary
+
+
+Kalayika (కలయిక , Telugu for “coming together” or “reunion”) is a privacy-first, Telugu-first,
+sovereign-deployable system for reuniting separated children, elders and other vulnerable
+pilgrims with their families:
+ ■ Tag. Free waterproof band; QR and short code linked to the guardian’s mobile.
+ ■ Report. Missing and found, via Kendra, app, WhatsApp or voice, in seven languages.
+
+ ■ Match. Officer-verified, cross-script ranking of candidates; no facial recognition.
+
+ ■ Search. Approved announcements in the person’s language on the sector PA; signage.
+
+ ■ Hand back. OTP or stub, ID check, photo and sign-off; JJ Act reporting built in.
+
+Kalayika works offline and feeds the ICCC (PS-10) through open APIs. Pilot: Kotilingala model
+compartment, Maha Shivaratri (6 March 2027); scale-up: 68 compartments, 20 junctions, 10
+Nagaras, 26 June to 7 July 2027; then a permanent RMC service. Cost: |21.2 lakh pilot, |1.83
+crore Pushkaralu, 18–23 paise per pilgrim (Section 12).
+
+
+       ≤ 30 min                       < 30 s                         0                                7
+     median time-to-reunify for    to issue and link a     wrong handovers; every            languages, voice-first,
+
+     a banded child TARGET        Kalayika Band TARGET     release verified TARGET            through BHASHINI
+
+
+
+
+ Entity Details                      Information
+
+ Entity                              PeopleWave Solutions LLP
+ Entity type (application)           Startup (newly incorporated LLP) + MSME
+ MSME / Udyam Reg. No.               UDYAM-TN-02-0433641 (Micro enterprise, Services)
+ Date of incorporation               20 August 2026 (LLPIN ADB-4518)
+ Primary contact                     Bhargav Nanekalva, Founder & CEO
+ Email / Mobile                      bhargav@peoplewave.org • +91-9113536167
+ Website                             https://peoplewave.org
+ Operating address                   D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East
+                                     Godavari, Andhra Pradesh – 533124
+ Problem statement                   PS-03, Godavari Pushkaralu 2027 Innovation Challenge (single entry)
+ DPIIT recognition                   To be furnished before any work order, if required
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                  3
+                                                                               PeopleWave | Kalayika Proposal
+
+
+
+
+         SECTION 3
+
+  3      Problem Statement
+
+
+The scale. Godavari Pushkaralu returns to Rajamahendravaram from 26 June to 7 July 2027 (dis-
+trict administration). The State expects 8–10 crore pilgrims and has planned 4,932 works worth
+about |4,026 crore, with AI for crowd management (The Hindu; TOI). Plans describe a Maha
+Kumbh-scale event with 373 ghats, 139 of them new, and tent cities (TOI), later 525 ghats across
+six districts on the river’s 212 km in the State (TOI), with a model ghat in Rajamahendravaram
+built first for others to follow (TOI).
+Separation is certain at this density. Maha Kumbh 2025 drew more than 66 crore devotees
+and reunited 54,357 separated individuals through Digital Khoya-Paya Kendras (Economic
+Times), using QR-code hoardings, glow-in-the-dark accessories and digital lost-and-found
+camps (Economic Times; PIB) and BHASHINI voice registration with real-time translation
+(PIB), alongside some 2,750 AI-based CCTV cameras. Pushkaralu’s concept note (§10) rules
+out facial recognition or other intrusive processing without explicit approval, so Kalayika keeps
+what worked and relies on bands, attributes and human verification instead.
+Why speed matters for safety. On 14 July 2015, the opening day of the last Maha Pushkaralu,
+a stampede at Pushkar Ghat in Rajahmundry killed 27 pilgrims and injured 31 (MHA, Rajya
+Sabha; The Hindu); most victims were elderly women (NDTV). We do not claim a reunification
+system would have prevented it. The rationale is narrower: families searching for a lost relative
+move against the crowd, so faster reunification and sector-specific announcements should
+shorten those counter-flows, an effect the pilot can observe but we do not assume.
+From gaps to design. Exhibit A shows how a separation unfolds today. Each of its six gaps,
+plus the concept note’s cross-cutting requirement of reliability under local conditions, maps to
+a Kalayika capability:
+
+ Gap today                           What Kalayika does (section)
+
+ 1. One-language                     Approved announcements in the person’s language, signage,
+ announcements                       seven-language voice line (4.4, 7)
+ 2. Guardian unreachable            Band with QR and short code, paired stub and masked call-bridge
+                                    (4.1)
+ 3. Child cannot give an             Attribute and cross-script name matching across every desk (4.3, 6)
+ address
+ 4. Handover on recognition         OTP or stub, ID sighting, photo, sign-off; two-person rule for children
+ alone                              (4.5)
+ 5. Paper registers never meet      One shared record for all Kendras and channels, matched in seconds
+                                    (4.2)
+ 6. No shared view or data           ICCC feed, SLA timers, hotspots; permanent RMC service (4.6, 9)
+ Networks saturate at peak           Offline-first Kendras, local sync, SMS and paper fallbacks (4.7, 5)
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         4
+                                                                                                            PeopleWave | Kalayika Proposal
+
+
+
+
+   Planning load (assumption, not a forecast). If Pushkaralu saw the same ratio as Maha Kumbh
+   2025 (about 8 reunions per lakh visitors), 8–10 crore visitors would imply roughly 6,600–8,200
+   reunions, compressed into 12 days and peaking on auspicious days. We therefore size Kalayika
+   for a planning peak of 2,000 cases a day and 300 an hour, and size Kendra staffing with RMC and
+   the police from pilot data.
+
+
+
+      Exhibit A | The Problem Today (one separation, six gaps)
+
+                                                                                                 Help desks today
+                                                       2   Parents’ phone is dead; nothing
+                        One-language announcements:        on the child to call or scan
+                    1
+                        an Odia-speaking family or a                                              Desk 2 • ghat steps               సహాయ కేంద్రం
+                        hard-of-hearing elder misses
+                        them                                                                       found: boy, about 7, language not understood
+
+                                                                                             4     released “on recognition”, no ID check
+
+
+
+                                           separated
+                                                                                             5        ✗ the two paper registers never meet
+
+
+                                                                                                  Desk 5 • bus stand
+
+                                                                                                   missing: “our son, 7, since morning”
+       3   Child (7) separated near the
+           steps; cannot give an address                                                           announced in one language; no follow-up
+
+
+
+                                                              ghat steps
+
+                                                                                                  Control room
+
+
+                                                                                                                     No shared view, no timers and
+                                                                                             6                       no hotspot data for next year
+                                                                                                        ?
+                                                                           River Godavari
+
+
+
+                                 Schematic of today’s typical workflow; synthetic scene, no real persons or data.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                5
+                                                                                                              PeopleWave | Kalayika Proposal
+
+
+
+
+         SECTION 4
+
+  4      Solution Overview
+
+
+Kalayika is one shared case record with many front doors. A volunteer may find a child at a
+junction while his mother reports him missing by voice at a desk two sectors away; Kalayika
+puts both reports side by side within seconds, ranks the likely matches, tells the right sector in
+the right language, and refuses to close the case until the handover is verified. Exhibit B shows
+the Kendra console; Exhibit C follows one synthetic case minute by minute.
+
+   Three design rules. No personal data is printed on the person. No software decides a match or a
+   handover; an accountable officer does. No face is ever matched by software: photos are optional,
+   consent-based and shown only to people, in line with §10 of the concept note.
+
+
+
+
+      Exhibit B | The Kalayika Kendra Console (target state; Kendra 5 at 06:26 in Exhibit C)
+
+
+       Kalayika            కలయిక                                           Kendra 5 • Sector 4 • Officer on duty • 06:26                TE | EN
+
+
+
+
+                                      Case M-2041 • Missing child                                OPEN 2 min        Sector status
+            Open cases
+                                                                                                                   Open cases: 7
+                                      Son, ରମେଶ (Ramesh) • 7 yrs • about 115 cm                                    Over 1 hour: 1
+        New report
+                                      Blue shirt, grey shorts • speaks Odia • Ganjam, Odisha                       Median today: 26 min
+
+        Found persons                 Reported 06:24 by his mother (Odia voice)
+
+        Band lookup                   Ranked candidates • officer verifies
+
+        Announcements
+                                       F-3107 • found at Kendra 3 • 06:12, Sector 3                  0.98
+                                       Band K7-2Q4X linked • boy, 6–8 • blue shirt
+                                       name heard as “Ramesh” • Odia • 0.6 km                        Verify
+        Handover                                                                                                   S1     S2    S3      S4    S5
+
+        JJ Act reports                 F-3110 • found at Junction J4 • 06:19                         0.58
+                                       No band • boy, 6–8 • blue shirt
+                                                                                                    Review
+        Shift handover                 name रमेश • speaks Hindi • 1.9 km                                           Announcements
+                                       F-3099 • found at Kendra 1 • 05:52                            0.31          Sector 3 PA • Odia
+
+        సహాయ కేంద్రం                   No band • boy, 8–10 • white shirt                                            PLAYED 06:21
+                                       name “Rajesh” • speaks Telugu • 3.2 km
+                                                                                                    Review
+        Kalayika Kendra 5
+                                                                                                                   Sector 4 PA • Odia
+                                      Consent photo: shown to people only, never machine-matched.                   PLAYED 06:21
+                                      Police desk notified 06:24 • escalation timer 1 h 58 min
+           Sync: online
+                                                                                                                   Signage, Kendra 3:
+        Offline queue: 0                                                                                           “Band . . . 4X waiting here”
+                                       Call (masked)                 Announce              Escalate
+        Printer: ready
+
+
+
+
+   Target future-state mock — synthetic placeholders only; language toggle shown as TE | EN.
+
+
+
+
+Kalayika Band: a way home on the wrist
+A free, waterproof, tamper-evident wristband for children and vulnerable elders, issued at
+railway stations, bus stands, parking areas, Nagaras and ghat approaches. It carries a QR code, a
+short code (such as K7-2Q4X), the helpline and the Kendra symbol, and no name, address or phone
+number. Issue takes under 30 seconds (TARGET): scan, enter the guardian’s mobile, confirm the
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                              6
+                                                                     PeopleWave | Kalayika Proposal
+
+
+
+
+OTP, tick age band, language and home state, fasten; the guardian keeps a paired stub with the
+same code. An official scan opens a found-case with a masked call-bridge, so the officer never
+sees the number; a public scan opens a data-free page pointing to the nearest Kendra and the
+helpline. (Serves Innovation & Originality; Problem-Solution Alignment.)
+
+Report anywhere: missing and found
+Families and finders use the nearest door: a Kendra tablet, the police and volunteer field app, a
+WhatsApp bot, a toll-free voice line, QR posters that open the bot with the poster’s location
+pre-filled, or QR-numbered paper forms when all else fails. All seven languages (Telugu, Hindi,
+Odia, Tamil, Kannada, Marathi, English) are voice-first: BHASHINI transcribes and translates,
+and an officer or an IVR read-back confirms the fields before filing. Every report gets a case
+code by SMS or WhatsApp. (Serves Problem-Solution Alignment; Expected Impact.)
+
+Human-in-the-loop matching
+Each new report is compared within seconds with every open report of the opposite kind across
+all Kendras, on band and mobile links, age, gender, height, clothing colours, language, home
+district, companions, walkable place and time, and cross-script phonetic names. The officer
+sees ranked candidates with plain-language reasons and decides. There is no automated facial
+recognition and no face template is ever computed (Section 6). (Serves Innovation & Originality;
+Technical Feasibility.)
+
+Search and sector broadcast
+Alerts widen in rings, from the last-seen sector to its neighbours. Announcements use pre-
+translated, approved templates in the person’s language and Telugu, voiced by BHASHINI or
+pre-recorded clips, approved by the officer and played only in the relevant PA zone; crowd-
+safety messages always take priority. Signage shows “ready at Kendra” case codes, never
+names. Kalayika processes no video; an authorised ICCC operator may open a logged, targeted
+CCTV review request and look at footage manually. (Serves Expected Impact; Scalability &
+Interoperability.)
+
+Verified reunification and safeguarding
+A case closes only after guardian OTP or paired stub, photo ID sighted (type and last four
+digits only), the person’s recognition, a consented handover photo and officer sign-off; for
+children a second sign-off by a woman police officer or child-protection staff is enforced by the
+software. The Juvenile Justice Act 2015 requires anyone who finds an apparently lost child to
+report within 24 hours to Childline 1098, the police, the Child Welfare Committee (CWC) or the
+District Child Protection Unit (DCPU), and makes non-reporting an offence (JJ Act, ss. 31–34).
+Kalayika runs a 24-hour clock on every found-child case, pre-fills the report and the Mission
+Vatsalya portal entry for the authorised official, and routes unclaimed children to the CWC;
+vulnerable elders go to medical camps, and unresolved cases escalate to the police at thresholds
+the police set. (Serves Legal compliance; Expected Impact.)
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                            7
+                                                                                              PeopleWave | Kalayika Proposal
+
+
+
+
+ICCC integration and dashboards
+Kalayika publishes OpenAPI REST, signed webhooks and a versioned event schema
+(case.opened, case.matched, case.reunited, case.escalated, kendra.status) to the PS-10
+ICCC: open cases by sector, SLA timers, time-to-reunify, Kendra load, band issue by entry
+point, and separation hotspots as aggregated GeoJSON cells for crowd teams (PS-01). Names
+and photos never leave the case service; if the ICCC platform is late, Kalayika’s own dashboard
+runs on an ICCC screen. (Serves Scalability & Interoperability.)
+
+Offline-first operation and post-event continuity
+Each Kendra tablet keeps an encrypted local store and keeps registering, matching against the
+sector cache and printing slips when the network drops, syncing through the Nagara edge
+hub when links return, with SMS and paper as fallbacks. After Pushkaralu the same platform,
+right-sized to a few hub Kendras and a band stock, becomes RMC’s permanent lost-and-found
+service for Maha Shivaratri, Karthika masam and other festivals (Section 8 sets the deletion
+schedule). (Serves Implementation Readiness; Sustainability.)
+
+
+      Exhibit C | Twenty-Four Minutes (synthetic case at the Kotilingala ghat)
+
+                   A volunteer fastens Band K7-2Q4X on Ramesh (7) at the railway-station counter;
+    05:40                                                                                             Band desk
+                   the father’s mobile is verified by OTP in 26 s and he keeps the paired stub.
+
+                   Ramesh, who speaks only Odia, loses his parents in the crowd on the Kotilin-
+    06:10                                                                                             Separated
+                   gala ghat steps. His father’s phone battery is dead.
+
+                   A police volunteer scans the band with the field app: found-case F-3107 opens
+    06:12                                                                                             Field app
+                   in Sector 3. The masked call to the father’s number fails.
+
+                   He is walked to Kalayika Kendra 3 and waits in the child-friendly corner with a
+    06:15                                                                                             Kendra 3
+                   woman volunteer; the officer adds clothing and language.
+
+                   The officer approves an Odia announcement for Sectors 3–4 from a pre-
+    06:16                                                                                             PA • Odia
+                   translated template; staff in adjacent sectors receive a push alert.
+
+                   His mother, searching in Sector 4, hears the announcement in her own language
+    06:21                                                                                             PA heard
+                   and goes to the nearest Kalayika desk, Kendra 5.
+
+                   She reports him missing by speaking Odia; BHASHINI transcribes, the officer
+    06:24                                                                                             Voice
+                   confirms the fields, and the father’s number links the report to the band.
+
+                   The console ranks F-3107 first (Exhibit B); she confirms the consent photo and
+    06:26                                                                                             Verify
+                   attributes, and a volunteer escorts her to Kendra 3.
+
+                   Verified handover: stub matches band, ID sighted (not stored), Ramesh’s recog-
+    06:34                                                                                             Reunited
+                   nition noted, handover photo, two sign-offs. The ICCC receives case.reunited.
+
+                   24 minutes from separation to verified reunion; target median ≤ 30 min when banded.
+
+
+   Synthetic scenario; names, codes, times and distances are placeholders for illustration.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                     8
+                                                                                                  PeopleWave | Kalayika Proposal
+
+
+
+
+          SECTION 5
+
+  5       Technical Architecture
+
+
+Kalayika is built from open-source components and open standards in three tiers: devices at
+Kendras, band desks and in the field; an edge hub in each Nagara that keeps a sector working
+when the city network is congested; and a core in the AP State Data Centre or state cloud that
+matches across the whole event and feeds the ICCC. Every tier can run on its own for a period,
+so the failure of one link degrades service gracefully rather than stopping it (Exhibit D).
+
+
+      Exhibit D | Kalayika Architecture (devices, edge and core; cross-cutting controls on the right)
+
+
+                                             CHANNELS                                                        HOSTING
+               band scan • Kendra tablet • field app • QR posters • paper forms                         AP State Data Centre
+               WhatsApp bot • toll-free IVR in 7 languages • SMS • masked calls                         or state cloud, in India
+
+
+             KENDRA DEVICES                               NAGARA EDGE HUB
+                                                                                                               RBAC
+             offline store • local match                   sector cache • LAN sync
+                                                                                                          role + jurisdiction
+               slips • stubs • consent                     PA bridge • SMS modem
+
+
+                                           API GATEWAY                                                    ENCRYPTION
+                   OIDC sign-in • device binding • rate limits • request signing                         TLS 1.3 • AES-256
+
+      CORE SERVICES (stateless containers)
+
+           CASES                MATCHING            BROADCAST              HANDOVER                        AUDIT LOG
+         missing and               rank and           PA • push             OTP • stub                  append-only, chained
+        found reports               explain         SMS • signage           JJ Act clock
+
+
+
+                                               DATA                                                       MONITORING
+                PostgreSQL + PostGIS • event stream • encrypted media vault                            uptime • queues • sync
+
+
+                                         INTEGRATION                                                    CERT-In READY
+             OpenAPI 3.1 REST • signed webhooks • event schema • GeoJSON                                 180-day logs • NTP
+
+
+
+           ICCC              OTHER TRACKS           POLICE • 1098           BHASHINI                         EXIT KIT
+       PS-10 screens          PS-01 • 04 • 09        CWC • DCPU           ASR • MT • TTS                   export • escrow
+
+
+                   Logical architecture; component choices are open-source defaults that RMC’s IT team may substitute.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                              9
+                                                                               PeopleWave | Kalayika Proposal
+
+
+
+
+ Layer               Components (open source or open standard)
+
+ Devices             Android tablets and rugged handhelds in kiosk mode under device management;
+                     Kotlin app with an encrypted SQLite store; Bluetooth thermal printers
+ Edge hub            Mini-PC per Nagara running the core containers in “sector mode”; Wi-Fi and LAN;
+                     audio interface to the PA mixer; GSM modem
+ Core                Containerised Python services; PostgreSQL with PostGIS; Redis Streams; encrypted
+                     object store for photos
+ Identity            Keycloak (OIDC) with role and jurisdiction claims, device binding and MFA, the
+                     access model already built in StartupOS
+ Language and        BHASHINI ASR, translation and TTS; pre-rendered template audio cached at hubs;
+ messaging           DLT-registered SMS, WhatsApp utility templates, toll-free IVR with masked calling
+
+
+Sovereign deployment and graceful degradation
+Sovereign by default. Production, disaster-recovery and staging run in the AP State Data
+Centre or a state cloud in India, as RMC directs. RMC owns the tenancy, the encryption keys
+and the administrator accounts; PeopleWave works through an RMC-approved bastion with
+multi-factor sign-in, and every session is logged. Capacity: the planning peak is 300 cases an
+hour (Section 3); we load-test at five times that, targeting under 5 seconds to rank candidates,
+under 60 seconds from report to sector alert and at least 99.5% core availability (TARGET).
+
+ Condition                   What keeps working                     Fallback
+
+ Nagara hub loses            Kendras in that Nagara register,       Hub syncs on reconnect; SMS
+ backhaul                    match and announce                     summary to ICCC
+ Kendra loses local          Tablet registers, prints and matches   Structured SMS to the hub; police
+ network                     its sector cache                       radio
+ Device or power             QR-numbered paper forms; bands         Hub spares; forms keyed in within
+ failure                     scannable by any device                the hour
+ Public networks             Kendras, PA and signage continue       Posters and announcements point to
+ congested                                                          Kendras
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                     10
+                                                                               PeopleWave | Kalayika Proposal
+
+
+
+
+          SECTION 6
+
+  6       Matching Engine & Evaluation Methodology
+
+
+Matching is the part of any lost-person system most likely to be over-claimed, so this section
+states what Kalayika’s engine does, how we will measure it and what it will not do. It is
+deliberately simple and explainable: deterministic normalisation, blocking and a calibrated
+weighted score, with an officer deciding every outcome and no face data of any kind.
+Five steps per report. (1) Normalise the report into structured fields, with clothing colours
+from a 12-colour icon palette. (2) Block: keep only open reports of the opposite kind whose
+places and times are walkable from each other on the sector graph; band or mobile links bypass
+blocking. (3) Score each candidate on the signals below. (4) Explain the top reasons in plain
+language (“same band”, “name sounds the same”, “found 0.6 km away, 2 minutes later”). (5)
+Decide: the officer marks Verify, Review or Not a match, and every decision is logged and later
+used to calibrate the weights.
+
+ Signal                      How it is compared
+
+ Band ID, guardian           Exact link on the band code or hashed number; decisive, yet still
+ mobile                      officer-verified
+ Names                       Cross-script phonetic key and similarity on the folded form (Exhibit E);
+                             initials and surname-first order handled
+ Age, gender, height         Ordinal bands; adjacent bands earn partial credit, since reported ages are
+                             approximate
+ Clothing colours            Top and bottom colours; near colours (“saffron”, “orange”) earn partial
+                             credit
+ Language, home             Equality, with partial credit for neighbouring districts; strong for out-of-state
+ district                   pilgrims
+ Place, time,                Walking reach with a margin rules out impossible pairs; group members’
+ companions                  names help elders
+
+Evaluation methodology. There is no real data before the pilot, and we will not pretend
+otherwise. Evaluation runs in three rounds: a synthetic benchmark of name variants and noisy
+reports in all seven languages, built with native speakers, who also review the folding rules
+line by line; role-played drills at Kendras from March to June 2027; and live pilot cases, where
+the ground truth is the verified handover. Results are reported per language and per group
+(children, elderly) with sample sizes, so that weaker performance for any language is visible
+and fixed before scale-up. The targets below are set before the pilot and judged on its data
+(Exhibit E shows the name-folding step).
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       11
+                                                                                                           PeopleWave | Kalayika Proposal
+
+
+
+
+      Exhibit E | Cross-Script Name Matching (one name, four spellings, one key)
+
+        Telugu • typed at Kendra 3              Hindi • spoken on the IVR   Odia • mother’s voice report        English • volunteer field app
+
+
+               రమేష్                                    रमेश                      ରମେଶ                       Ramesh / Rameshu
+                        transliterate to one common
+                        romanisation (ISO 15919)
+
+
+               ramēs.                                ramēś                       ramēśa                     ramesh, rameshu
+
+
+      Fold what speech and spelling blur: vowel length (ē → e); sibilants (ś, s., sh
+      → s); final inherent -a and Telugu -u; aspiration (bh → b); v and w.
+                                                                                                            rames ⇒ key RMS
+
+
+                                                                                   ✓ same key • similarity 0.95
+      రమేష్ ≡ रमेश ≡ ରମେଶ ≡ Ramesh
+                                                                                  Counter-example: Rajesh → rajes → key RJS: no name match;
+                                                                                  the other signals are still scored.
+
+
+
+                Synthetic names; folding rules shown are a simplified subset of the rule set to be tuned with native speakers.
+
+
+
+
+ Metric                              Definition                                                                                Pilot target
+
+ Top-3 / top-1                       True match ranked in the top three / first, for cases with                             ≥ 90% / ≥ 75%
+ accuracy                            both a missing and a found report
+ Time to candidate                   From the second report being saved to the candidate                                            ≤ 10 s
+                                     appearing at both Kendras
+ Officer load                        Average non-matching candidates shown per case (fatigue                                           ≤4
+                                     guard)
+ Voice-field accuracy                Voice-extracted fields the officer did not need to correct, by                             Baseline in
+                                     language                                                                                      pilot
+ Wrong verifications                 Officer-verified matches that later prove wrong                                                     0
+
+
+   What the engine will not do. No facial recognition or face templates; no automated match or
+   handover decisions; no location tracking (the band is a passive printed code, with no GPS or
+   Bluetooth); no reuse of case data beyond reunification and agreed aggregate reporting. All targets
+   above are TARGETs.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                           12
+                                                                                                                         PeopleWave | Kalayika Proposal
+
+
+
+
+            SECTION 7
+
+  7         Field Engineering & Multilingual Experience
+
+
+Field reliability decides this problem statement. A Kendra on a riverbank in late June must
+work in heat, rain and humidity, with an unreliable network, tired volunteers and frightened
+families who may speak none of the languages on the signboard. Kalayika is therefore designed
+from the wrist outwards: a band that survives a holy dip, desks that work on battery and paper,
+and conversations that start with voice in the pilgrim’s own language.
+The band, specified for the river. Waterproof, tear-resistant synthetic (laminated polypropylene
+or vinyl, to be selected through immersion and wear tests before the pilot) with a single-use,
+tamper-evident snap that must be cut to remove; skin-safe and adjustable for a child’s or an
+adult’s wrist; two colours to help volunteers spot children and vulnerable elders quickly. The
+print carries a high-error-correction QR code, a six-character short code without ambiguous
+characters (no 0/O or 1/I), the helpline, the Kendra symbol and కలయిక . Codes are pre-printed
+in batches, linked to a guardian at issue and deactivated after the event (Exhibit F).
+Issue at the speed of a queue. Assisted lanes target under 30 seconds per band (about 100 an
+hour per lane, TARGET). Where queues build, volunteers only fasten bands and hand over the
+stub, and guardians complete the OTP link on their own phones while walking; tour and bus
+groups can pre-register bands through their group leader. An unlinked band still works: a
+public scan directs the finder to a Kendra, and the guardian’s stub proves the link there.
+
+
+        Exhibit F | The Kalayika Band and the Reporting Channels (one code, six front doors, one record)
+
+      Kalayika Band (schematic)                                                       Six front doors, one case record
+      single-use snap      QR + short code only: no name, address or phone
+                                                                                      Kendra tablet • ghats, compartments and Na-
+                                                                                      garas; missing and found
+
+
+                                 K7-2Q4X                    toll-free                 Field app • police and volunteers scan bands
+                                                            helpline                  and file found reports
+                                  కలయిక         KALAYIKA
+                                                                                      WhatsApp bot • text or voice note, location pin,             ONE
+                                                                                      case updates                                                CASE
+                                               same code, paired                                                                                 RECORD
+
+                                                                                      Toll-free IVR • voice-first in 7 languages, read-          M- and F-
+                                                                                      back, callback                                              codes
+                                 Guardian stub
+                                                                                      QR posters • open the bot with the poster’s
+                                 K7-2Q4X                                              location pre-filled
+                                 Keep it with you. At any Kendra it
+                                 shows this band is yours, even if your
+                                 phone is dead.                                       SMS and paper • structured SMS and QR-
+                                                                                      numbered forms as fallback
+      Waterproof synthetic • skin-safe • child and elder colours • no electronics,
+      no tracking • deactivated after the event
+
+                                                          Kendra signage in seven languages
+        తప్పిపోయారా?
+        ఇక్కడ సంప్రదించండి                                   సహాయ కేంద్రం             सहायता केंद्र             ସହାୟତା କେନ୍ଦ୍ର            உதவி மையம்
+
+        Lost? Contact here                                  ಸಹಾಯ ಕೇಂದ್ರ                 मदत केंद्र               Help Centre               खोया-पाया केंद्र
+
+
+                  Schematic band, stub and poster; codes are placeholders and the QR patterns are decorative, not scannable.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                         13
+                                                                                                                               PeopleWave | Kalayika Proposal
+
+
+
+
+Voice-first, Telugu-first, seven languages. Every public channel starts with a language choice
+by keypad or speech and then lets the reporter talk. BHASHINI, which offers text translation
+in 36 Indian languages and speech-to-speech in 23 through open APIs (BHASHINI), handles
+transcription and translation; Kalayika reads the extracted fields back (“a boy of about seven,
+blue shirt, from Ganjam?”) before filing. Kendra screens are Telugu-first with a TE | EN toggle
+and pictograms for clothing, colours and age bands, so a volunteer can capture a description
+without sharing a language. Announcement texts are written and checked by people in each
+language in advance; only slots such as the first name, age band, colour and Kendra number
+are synthesised, which keeps machine translation off the loudspeakers.
+Accessibility-aligned. Large touch targets and high-contrast screens for outdoor glare; colour
+always paired with text or shape; the voice line for low-literacy and visually impaired users;
+SMS and signage for deaf and hard-of-hearing users; seating, water and shade at hub Kendras
+for elderly pilgrims. Full WCAG conformance needs manual testing with assistive technologies
+and expert review, which we will commission before scale-up.
+Deployment pattern. One Kalayika desk per compartment, one hub Kendra per Nagara with a
+child-friendly corner, band desks at railway, bus, parking and junction approaches, field staff
+with the app at every junction, and QR posters along the approaches (Exhibit G). Each desk is
+linked to its hub over local Wi-Fi or LAN and is mapped to the PA zones it may address.
+
+
+      Exhibit G | Deployment Layout (typical compartment; schematic, not to scale)
+
+                              to ICCC and state cloud
+                                                                                    junction: police and field app                    Legend
+                                                                 J                                                                         Kalayika desk in each
+                                                                                                                                      K
+                                                                                                                                           compartment
+         Nagara hub Kendra           సహాయ కేంద్రం
+                                                                                      Band desk
+                                                             approach from Nagara
+
+
+
+
+         child-friendly corner • edge hub • PA bridge                                                           Medical camp               Nagara hub Kendra
+         • women staff
+
+                                                                                                                                           Band desk at
+                                                                                                                                      B    approaches
+
+                                                                                                                                           Field staff with the
+                                                                                                                                           app
+               K                                   K                                 ghat road                        K
+                                                                                                                                           QR poster
+
+              Compartment n − 1                         Compartment n                                    Compartment n + 1
+                                                                                                                                           PA zone for
+                                                                                                                                           announcements
+                    PA zone 1                             PA zone 2                                            PA zone 3
+                                                                                                                                           Existing CCTV,
+                                                                                                                                           operator review only
+
+
+                                                                                                                                           Local Wi-Fi or LAN to
+                                                                                                                                           the hub
+
+
+
+                                                                                                                                       J   Junction with police
+
+
+       River Godavari
+
+
+
+
+          Schematic only; actual Kendra, band-desk and PA positions will be fixed with RMC, the police and the PS-09 GIS layer.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                              14
+                                                                             PeopleWave | Kalayika Proposal
+
+
+
+
+         SECTION 8
+
+  8      Data, Privacy, Security & Sovereignty
+
+
+Kalayika handles the personal data of children and vulnerable adults at the moment they are
+most exposed. The principle is simple: collect only what helps reunite, show it only to those
+who need it, and delete it on a published schedule.
+Lawful basis (design alignment, not legal advice; RMC’s legal team to confirm). Band regis-
+tration rests on the guardian’s informed consent, captured with an OTP after a short notice
+in the guardian’s language; for a child the parent or lawful guardian consents, in line with
+the verifiable parental consent required by s.9 of the Digital Personal Data Protection Act 2023
+(Gazette). For found persons who cannot consent, processing is limited to what protects and
+reunites them, which aligns with the Act’s legitimate uses for life-threatening emergencies
+and for assistance during disasters or breakdowns of public order (s.7), and with the DPDP
+Rules 2025, whose Fourth Schedule exempts processing restricted to tracking a child’s real-time
+location for her safety from the parental-consent requirement (PIB; MeitY). Most substantive
+Rules take effect around May 2027, before the event; Kalayika applies them from the pilot.
+
+ Data item                     Purpose and who can see it                        Kept until (proposed)
+
+ Band code and                 Reach the guardian; officers get only a masked    Link deactivated at
+ guardian mobile               call button                                       event end
+ (hashed, encrypted)
+ Case attributes, names        Matching, announcements; sector officers and      Case closure, then
+ as given                      police child desk                                 sealed archive
+ Consent photo                 Human confirmation; the two Kendras               Earliest point RMC’s
+ (optional)                    involved                                          legal team confirms
+ Voice recordings              Transcription; officer playback                   Deleted once fields are
+                                                                                 confirmed
+ Handover record (ID           Accountability; supervisors, police, CWC on       As the JJ Act or a police
+ type and last four digits,    request                                           case requires
+ sign-offs, photo)
+ Aggregates and logs           ICCC, PS-01 and planning (non-personal);          Aggregates kept; logs
+                               security audit                                    ≥ 180 days, ≥ 1 year
+                                                                                 where Rule 8(3)
+                                                                                 applies
+
+Retention and security. DPDP Rule 8(3) requires certain personal data and processing logs
+to be kept for at least one year for specified purposes and then erased; Kalayika keeps these
+in a sealed archive opened only on a lawful request and deletes everything else as early as
+the schedule allows. Controls: role- and jurisdiction-aware access with MFA; device binding,
+kiosk mode and remote wipe; TLS 1.3, AES-256 and field-level encryption for numbers and
+photos with keys under RMC’s control; masked calling; an append-only, hash-chained audit
+log of every view, decision and handover; rate limits against hoax reports; and VAPT by a
+CERT-In-empanelled auditor before the pilot and before scale-up. Logs are kept 180 days,
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                    15
+                                                                              PeopleWave | Kalayika Proposal
+
+
+
+
+clocks synchronise to NIC or NPL servers and incidents are reported to CERT-In within six
+hours, per its 2022 Directions (CERT-In).
+
+Compliance with concept-note §10
+
+
+ §10 requirement                  Kalayika position                                    Documented
+                                                                                       before deployment
+
+ Data-protection and              DPDP Act and Rules; CERT-In Directions; AP           Privacy note,
+ cybersecurity compliance         government IT norms as advised by RMC                security plan,
+                                                                                       VAPT report
+ Collection limited to            Minimal fields; no name on the band; no              Data inventory,
+ legitimate needs                 Aadhaar number stored; published schedule            retention schedule
+ No facial recognition or         No facial recognition, face templates, video         Signed design
+ intrusive processing             analytics or tracking; photos for human              statement,
+ without explicit approval        confirmation only; CCTV reviewed manually by         configuration audit
+                                  ICCC operators
+ Open standards,                  OpenAPI 3.1 REST, HMAC-signed webhooks,              API documentation
+ documented APIs                  JSON event schema, GeoJSON, OIDC, CAP-ready          and sandbox
+                                  alerts
+ Data ownership                   RMC owns all data; PeopleWave processes it only      Data processing
+                                  on RMC’s instructions                                agreement
+ Software and IP rights           PeopleWave retains platform IP, as the challenge     Licence agreement
+                                  terms provide; RMC gets a perpetual,
+                                  royalty-free licence for RMC and AP government
+                                  use; RMC’s configurations and data are RMC’s
+ Licensing                        OSI-licensed open-source components; no              Software bill of
+                                  proprietary runtime lock-in                          materials
+ Hosting and access               AP State Data Centre or state cloud in RMC’s         Hosting plan,
+                                  tenancy; role matrix, MFA, bastion-only vendor       access matrix
+                                  access, logged break-glass
+ Backups                          Encrypted daily backups, continuous log              Backup and DR
+                                  archiving, second-site copy; restore drills;         runbook
+                                  recovery point ≤ 15 min, recovery time ≤ 4 h
+                                  (TARGET)
+ Incident response                24x7 on-call through the event; CERT-In              Incident plan,
+                                  reporting within six hours; breach intimation as     contact tree
+                                  the DPDP Rules require
+ Exit and handover                Export in open formats, source-code escrow,          Exit plan
+                                  runbooks and credentials to RMC; certified
+                                  deletion of vendor copies
+ DPIIT recognition                To be furnished before any work order, if required   Certificate, when
+                                                                                       issued
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       16
+                                                                             PeopleWave | Kalayika Proposal
+
+
+
+
+         SECTION 9
+
+  9      Integration & Operations
+
+
+Kalayika is one component of RMC’s command-and-control environment, not another silo:
+each interface exchanges the minimum over documented open interfaces, and none is on the
+critical path.
+
+ System                      What is exchanged                                      How
+
+ ICCC (PS-10)                Case events, SLA timers, Kendra status, band counts;   Webhooks, REST,
+                             role-gated drill-down                                  event schema
+ Crowd (PS-01), GIS          Hotspot cells out, congestion alerts in; sector,       GeoJSON over REST
+ (PS-09)                     compartment, PA-zone layers in, Kendra layer out
+ Pilgrim information         Nearest Kendra, helpline and “how to get a band” in    REST
+ (PS-04)                     seven languages
+ Police control room         Child cases visible from minute one; escalations at    Police-preferred
+                             agreed thresholds                                      interface
+ Childline 1098, CWC,       Pre-filled JJ Act s.32 reports; unclaimed children      Report export, portal
+ DCPU                       produced before the CWC                                 entry
+ BHASHINI; telecom          Speech, translation, synthesis; OTP and case SMS,       Provider APIs, RMC
+                            WhatsApp, IVR, masked calls                             accounts
+
+Child-protection systems. The Mission Vatsalya portal now integrates the earlier Khoya-Paya
+and TrackChild services, and Child Helpline 1098 runs 24x7, integrated with ERSS-112 and
+Women Helpline 181 (Mission Vatsalya; ERSS-112). Kalayika prepares complete reports for the
+authorised officials and records when they filed them. Its alerts are CAP-ready, like SACHET
+cell broadcast (PIB), but public alerts should carry only general advice, never individual cases.
+SOPs and roles. Ten bilingual SOP cards drafted with RMC, the police and the DCPU: band
+issue, missing report, found person, announcement approval, adult handover, child handover
+(two-person rule), unclaimed child to the CWC, vulnerable elder to the medical camp, police
+escalation, and offline mode. The Kendra officer (RMC) owns cases; a child-protection officer
+(woman police or DCPU) gives the second sign-off; volunteers issue bands and escort; police
+scan bands at junctions; an ICCC supervisor watches timers and hotspots; the PeopleWave cell
+provides support and spares.
+Training and drills. Train-the-trainer sessions for RMC and police master trainers; a 90-minute
+hands-on module for Kendra officers and a 30-minute module for volunteers, in Telugu with
+English materials; joint drills with the ICCC and the police before the pilot and three times
+before Pushkaralu. No desk opens without a trained officer on each shift.
+Operations and maintenance. Through the twelve days a PeopleWave cell sits at the ICCC
+around the clock, with field engineers covering Nagara clusters from our Rajamahendravaram
+base and spares at every hub; a daily stand-up reviews KPIs, backups are restore-tested nightly
+and changes are frozen except security fixes. Afterwards the system passes to RMC’s IT cell in
+“festival mode” under an annual maintenance arrangement (Section 12).
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                   17
+                                                                                 PeopleWave | Kalayika Proposal
+
+
+
+
+         SECTION 10
+
+ 10      Implementation Plan & Timeline
+
+
+The plan follows the concept note’s calendar and front-loads what cannot be rushed: SOPs,
+language templates and drills.
+
+ Date or period            Milestone                    PeopleWave deliverable
+
+ 15 Oct 2026               Launch of the                PS-03 selected; questions prepared
+                           challenge
+ 26 Oct 2026               Clarification session        Questions on sites, PA zones, ICCC interface,
+                                                        staffing, DCPU and CWC
+ 7 Nov 2026                Last date for                This proposal and supporting material
+                           submission
+ 10 Nov 2026               Pre-screening and            Documents and clarifications on request
+                           validation
+ 12 Nov 2026               Demo and pitch day           Working prototype of the core loop (below)
+ 15 Nov 2026               Results                      –
+ Nov 2026 – Jan 2027       Develop and integrate        Kendra app and bands (Nov); matching, voice, PA
+                                                        (Dec); offline, ICCC, SOPs, VAPT (Jan)
+ Feb 2027                  Pilot readiness              Site survey, installation, training, two dry-run drills
+ Maha Shivaratri, 6        Live pilot at the            Three Kendras, two band desks, field app, ICCC
+ Mar 2027                  Kotilingala model            feed, daily KPI reports
+                           compartment
+ Mar – Jun 2027            Evaluate, refine, phase      Pilot report and fixes; procurement for 68
+                           deployment                   compartments, 20 junctions and 10 Nagaras; load
+                                                        test; VAPT re-test; three joint drills
+ 26 Jun – 7 Jul 2027       Twelve-day operation         24x7 operations cell, field engineers, daily KPI
+                           from the ICCC                reports
+ Jul 2027                  De-rig and handover          Post-event report; handover to RMC IT in festival
+                                                        mode; deletion per schedule
+
+
+Pitch-day demonstration plan
+On 12 November we will run the loop of Exhibit C on real devices with synthetic data: (1) issue
+and link a band in under 30 seconds; (2) scan it with the field app and trigger a masked call; (3)
+report by voice in Telugu or Odia; (4) show ranked candidates with a cross-script name match
+and verify; (5) play an Odia template announcement; (6) complete a verified handover and
+show case.reunited on a mock ICCC screen; (7) cut the network, keep registering, reconnect.
+We will say plainly which parts are prototype and which are production-ready, and leave the
+API documentation and a sandbox.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         18
+                                                                               PeopleWave | Kalayika Proposal
+
+
+
+
+         SECTION 11
+
+ 11      Pilot Plan & Success Metrics
+
+
+Scope. PS-03 is one of the five problem statements the concept note schedules for the live
+pilot at the Kotilingala model compartment around Maha Shivaratri, Saturday 6 March 2027
+(ABP Live). We propose three Kalayika Kendras (one hub-class Kendra with a child-friendly
+corner, two desks), two band desks on the main approaches, two junction kits for police and
+volunteers, PA access in the compartment’s zones, a feed to the ICCC or a standalone screen,
+and a planning stock of 20,000 bands. Positions, hours and staffing are fixed with RMC and the
+police at the February survey.
+Drills and baseline. Two February dry runs (one at night, one with the network cut); unbanded
+pilot cases give the first measured baseline. All figures below are TARGETs; RMC finalises
+acceptance criteria before the pilot.
+
+ Measure                               Pilot target     How measured
+
+ Median time-to-reunify,                 ≤ 30 min       First report to verified handover, from case
+ banded                                                 timestamps
+ Median time-to-reunify,                 ≤ 90 min       Same, for cases without a band
+ unbanded
+ Reunified within 2 h /              ≥ 85% / ≥ 97%      Share of reported cases, from case records
+ within 6 h
+ Wrong handovers                             0          Audit of every handover and a follow-up call to a
+                                                        sample
+ Reports through voice                    ≥ 25%         Channel tag on each report
+ channels
+ Band coverage at entry                 ≥ 50% of        Sample counts at staffed entry points
+ points                                 under-12s
+ Help-desk wait to file a            median ≤ 5 min     Kendra timestamps and spot checks
+ report
+ Band issue time                      median ≤ 30 s     App timing, assisted lanes
+ Availability                         core ≥ 99.5%      Monitoring; Kendras keep working offline
+ Found children not reunited         100% reported      JJ Act clock records
+ in 24 h
+ Satisfaction after reunion              ≥ 4 of 5       Short IVR or SMS survey in the family’s language
+
+
+   Go/no-go for scale-up. Zero wrong handovers; no open critical or high security finding; the KPIs
+   met or a remediation plan accepted by RMC; and feedback from officers, police and volunteers
+   showing that the SOPs work in practice.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                     19
+                                                                             PeopleWave | Kalayika Proposal
+
+
+
+
+         SECTION 12
+
+ 12      Indicative Cost & Commercial Model
+
+
+All figures are indicative; to be refined with the department; exclude GST, and exclude civil
+works, tents, furniture, electricity and the salaries of RMC, police and volunteer staff. Hardware
+is sourced from established OEMs and system integrators to PeopleWave’s specification, with
+named partners confirmed before the pilot; unit prices are planning assumptions to be replaced
+by quotations.
+
+ Line item (| lakh)                                                            Pilot         Pushkaralu
+                                                                       (Kotilingala)       (incremental)
+
+ Kits: pilot 1 hub, 2 desks, 2 band desks, 2 junction; scale-up                 5.30                70.10
+ 9 hubs, 66 desks, 10 band desks, 18 junction
+ Spares pool: 13 tablets and 12 handhelds                                          –                 4.28
+ Kalayika Bands at |5: 20,000 for the pilot; 10 lakh base case                  1.00                50.00
+ for Pushkaralu
+ Platform configuration, localisation and integration (ICCC                     6.60                15.00
+ sandbox; then production ICCC, PS-01/04/09, load tests)
+ Security testing by an empanelled auditor (pass-through)                       1.50                 3.00
+ State-cloud hosting: 3 months for the pilot; production, DR                    0.90                 2.40
+ and staging for 4 months
+ Messaging, IVR and masked calls (usage, pass-through)                          0.50                 4.00
+ BHASHINI APIs (assumed available as a government                               0.00                 0.00
+ platform; to be confirmed)
+ Training and drills                                                            1.50                 6.00
+ On-site set-up, operations cell and 24x7 support                               2.00                12.00
+ Subtotal                                                                      19.30               166.78
+ Contingency (10%)                                                              1.93                16.68
+ Total                                                                         21.23               183.46
+
+
+ Kit                         Contents                                                          Unit cost
+
+ Nagara hub Kendra           3 tablets, 1 handheld, printer, edge mini-PC, UPS, PA             |1.80 lakh
+                             interface, signage
+ Compartment desk            1 tablet, 1 handheld, printer, 2 power banks, PA interface,       |0.60 lakh
+                             signage, consumables
+ Band desk (entry            3 tablets, printer, 3 power banks, signage, consumables           |0.80 lakh
+ point)
+ Junction field kit          2 handhelds, 2 power banks, QR posters and forms                  |0.35 lakh
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                   20
+                                                                            PeopleWave | Kalayika Proposal
+
+
+
+
+Planning prices: LTE tablet with rugged case |20,000; rugged handheld |14,000; thermal printer
+|7,000; edge mini-PC with switch and Wi-Fi |70,000; 1 kVA UPS |15,000; PA interface |8,000;
+signage |6,000; power bank |2,000; band with paired stub |5 (range |3–8 by material and
+volume). Pilot and scale-up together give 10 hubs, 68 desks, 12 band desks and 20 junction kits.
+Band scenarios and messaging. With 5 lakh bands the Pushkaralu total falls to |155.96 lakh
+(|1.56 crore); with 20 lakh it rises to |238.46 lakh (|2.38 crore). The messaging line includes
+about |2.39 lakh of WhatsApp messages at Meta’s published India rate of |0.115 per utility or
+authentication message (Meta), two per band and four per case for 20,000 cases; the other |1.61
+lakh covers IVR, masked-call and SMS usage at provider rates to be confirmed.
+Unit economics. At 8–10 crore footfall the base case costs about 18–23 paise per pilgrim and
+about |18 per banded child or elder, all-in; pilot and Pushkaralu together come to |204.69 lakh
+(|2.05 crore).
+Capex-light option. Renting the desk, band-desk and junction devices for two months (planning
+rate |2,500 per tablet or handheld a month and |1,000 per printer a month) replaces |38.80 lakh
+of purchases with |11.42 lakh of rental, saving |27.38 lakh, or |30.12 lakh with contingency: a
+Pushkaralu total of |153.34 lakh (|1.53 crore). RMC still keeps the ten hub kits and the pilot
+kits for the permanent service.
+After the event. The permanent lost-and-found service costs about |13.50 lakh a year: hosting
+|3.00 lakh, maintenance and support for up to four festival deployments |6.00 lakh, messaging
+|1.00 lakh, 50,000 bands |2.50 lakh and refresher training |1.00 lakh.
+Commercial model. A fixed price for the pilot, with suggested milestones of 40% on installation
+and training sign-off, 40% on pilot completion and 20% on acceptance of the pilot report; for
+scale-up, a fixed price for services with bands, messaging, hosting and security testing passed
+through at actuals; afterwards, a cancellable annual maintenance arrangement. Funding can
+combine RTIH pilot support, RMC and departmental budgets and CSR sponsorship of bands,
+as §9 of the concept note envisages.
+
+                          Status quo                              With Kalayika
+
+ Reports and search       Paper register per desk; one-language   One shared record;
+                          announcements                           language-matched sector
+                                                                  announcements
+ Reaching the             Whatever the child remembers            Band, masked call and paired stub
+ family
+ Handover                 Recognition and a signature             OTP or stub, ID sighting, photo,
+                                                                  two-person rule for children
+ Legal reporting          Manual, easy to miss; no planning       JJ Act clock, pre-filled reports,
+ and data                 data                                    hotspots and timers
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                  21
+                                                                                PeopleWave | Kalayika Proposal
+
+
+
+
+         SECTION 13
+
+ 13      Risks & Mitigations
+
+
+
+ Risk                                  Rating      Mitigation
+
+ A child is handed to the               High       OTP or paired stub, ID sighting, recognition and photo;
+ wrong adult, or to someone                        mandatory second sign-off for children, enforced by the
+ with bad intent                                   software; disputes go to the police
+ Mobile networks saturate at            High       Offline-first tablets, edge hubs on local Wi-Fi or LAN,
+ peak hours                                        SMS fallback, QR-numbered paper forms; Kendras
+                                                   never depend on the public network
+ Low band uptake at entry              Medium      Self-registration lanes, group pre-registration, posters
+ points                                            and announcements at stations; matching still works for
+                                                   unbanded persons
+ Speech recognition or                 Medium      Read-back and officer confirmation before filing;
+ translation errors                                human-written announcement templates; per-language
+                                                   accuracy tracked from drills onwards
+ Kendra staff overloaded or            Medium      Pictogram-led screens, short modules, SOP cards, drills;
+ untrained                                         staffing sized from pilot data; PeopleWave floor support
+                                                   at hubs
+ Privacy breach or misuse of           Medium      Minimal fields, nothing personal on bands, masked
+ case data                                         calls, encryption, role-based access, audit log, VAPT,
+                                                   retention schedule
+ Hoax or malicious reports             Medium      Rate limits, number checks and officer triage before any
+                                                   announcement
+ ICCC (PS-10) platform not             Medium      Published API and sandbox from January 2027;
+ ready in time                                     Kalayika’s own dashboard runs on an ICCC screen
+ Legal interpretation (DPDP,           Medium      Review by RMC’s legal team, DCPU and CWC before
+ JJ Act) differs from our                          the pilot; retention and escalation are settings, not code
+ design
+ Heat, rain, power cuts or             Medium      UPS and power banks, covered desks, rugged cases, hub
+ hardware delays                                   spares; standard parts from several OEMs ordered in
+                                                   January and April; rental fallback; band immersion tests
+ PA announcements compete                Low       Officer approval, sector-only zones, rate limits; safety
+ with safety messages                              announcements always pre-empt Kalayika
+ BHASHINI slow or                        Low       Cached template audio at hubs; keypad menus on the
+ unavailable                                       IVR; typed reports
+
+
+   Residual risk. Some separated people never reach any channel and some families reunite on their
+   own, so Kalayika’s measures count only reported cases; the pilot will sample families at exits to
+   estimate unreported separations.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         22
+                                                                                 PeopleWave | Kalayika Proposal
+
+
+
+
+          SECTION 14
+
+ 14       Alignment to Evaluation Criteria
+
+
+The concept note lists the Stage 1, 2 and 3 criteria without published marks. The table maps
+every criterion to where this proposal addresses it.
+
+  Stage      Criterion                        How Kalayika addresses it                             Section
+
+      1      Eligibility and valid entity     Startup (newly incorporated LLP) and MSME,               2
+                                              Udyam UDYAM-TN-02-0433641, LLPIN
+                                              ADB-4518; DPIIT recognition to be furnished
+                                              before any work order, if required
+      1      Completeness of the              Solution, architecture, privacy, plan, pilot, cost,     2–13
+             application                      risks and entity details in one document
+      1      Relevance to the selected        Single entry for PS-03; other tracks appear only        1, 3
+             problem statement                as integration points
+      1      Originality, clarity and         Designed for Pushkaralu’s §10 rules: band                4
+             alignment with objectives        without personal data, human-verified
+                                              matching, no facial recognition
+      2      Innovation and originality       Paired band and stub, cross-script phonetic             4, 6
+                                              names, template-based multilingual
+                                              announcements, JJ Act clock
+      2      Technical feasibility            Open-source stack, offline-first devices, edge           5
+                                              hubs, sovereign hosting, load test at five times
+                                              the planning peak
+      2      Problem-solution                 Every gap in Exhibit A mapped to a capability           3, 4
+             alignment
+      2      Scalability and                  Same pattern from three Kendras to 68                   5, 9
+             interoperability                 compartments, 20 junctions and 10 Nagaras;
+                                              OpenAPI, webhooks, GeoJSON, CAP-ready
+      2      Expected impact                  Time-to-reunify, share reunified within 2 h and          11
+                                              6 h, zero wrong handovers, hotspots for PS-01
+      2      Implementation readiness         Pitch-day prototype, sprint plan, StartupOS             1, 10
+                                              (built and deployed, not yet formally approved)
+      2      Cost-effectiveness and           |21.2 lakh pilot, |1.83 crore Pushkaralu, 18–23          12
+             sustainability                   paise per pilgrim, capex-light option, |13.5 lakh
+                                              a year afterwards
+      2      Field reliability in crowds;     Degradation ladder, waterproof bands, power            5, 7, 9
+             ease of maintenance              and spares; device management, standard parts,
+                                              festival mode
+      3      Clarity of solution and          Exhibits A to C: the problem, the console, a            3, 4
+             understanding of the             minute-by-minute case
+             problem
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                          23
+                                                                               PeopleWave | Kalayika Proposal
+
+
+
+
+  Stage      Criterion                        How Kalayika addresses it                           Section
+
+     3       Demonstrated                     Seven-step live demonstration; prototype and           10
+             functionality and maturity       production parts stated plainly
+     3       Feasibility in high-footfall     Planning peak of 2,000 cases a day; deployment        5, 7
+             conditions                       pattern per compartment; offline operation
+     3       Benefits, measurable             KPI table with measurement method; go/no-go           11, 9
+             outcomes, relevance to           criteria; roles for RMC, police, DCPU and CWC
+             departments
+     3       Integration, scalability,        ICCC, PS-01/04/09, police and 1098 interfaces;        9, 10
+             reliability and timeline         official calendar
+     3       Data protection, privacy,        DPDP Act and Rules, CERT-In Directions, JJ Act,       7, 8
+             cybersecurity, accessibility,    §10 compliance table, accessibility-aligned
+             legal compliance                 design
+     3       Cost-effectiveness,              BOQ, unit economics, post-event opex,                  12
+             maintenance and                  status-quo comparison
+             sustainability
+     3       Capability to implement,         AP-local team in Rajamahendravaram;                   1, 9
+             demonstrate, support and         StartupOS; 24x7 support through the twelve
+             maintain                         days; continuity afterwards
+     3       Roadmap to the Maha              Calendar to 6 March 2027 at the Kotilingala          10, 11
+             Shivaratri pilot                 model compartment
+
+
+
+
+                                                                                   Bhargav Nanekalva
+                                                           Founder & CEO, PeopleWave Solutions LLP
+                D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East Godavari, Andhra Pradesh – 533124
+                                                    bhargav@peoplewave.org • +91-9113536167 • peoplewave.org
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       24
+                                                                                    PeopleWave | Kalayika Proposal
+
+
+
+
+         ANNEX
+
+  §
+         Sources
+
+
+ [1] East Godavari District, Godavari Pushkaralu 2027.
+     https://eastgodavari.ap.gov.in/godavari-pushkaralu-2027/
+ [2] The Hindu, AI to help manage crowd during 2027 Pushkaralu, Aug 2026. thehindu.com/. . . /article71388987
+ [3] Times of India, Rs 4,000 crore works for Pushkaralu 2027, Aug 2026.
+     timesofindia.indiatimes.com/. . . /133520365
+ [4] Times of India, 373 ghats and tent cities planned, Feb 2026. timesofindia.indiatimes.com/. . . /128822260
+ [5] Times of India, Early start to Pushkaralu works, Jan 2026. timesofindia.indiatimes.com/. . . /127318995
+ [6] Times of India, Infrastructure push across six districts, Jun 2026. timesofindia.indiatimes.com/. . . /131470438
+ [7] MHA, Rajya Sabha reply on the Pushkar Ghat stampede, 5 Aug 2015.
+     https://mha.gov.in/MHA1/Par2017/pdfs/par2015-pdfs/rs-050815/1827.pdf
+ [8] The Hindu, Stampede at Pushkar ghat, Jul 2015. thehindu.com/. . . /article7420848
+ [9] NDTV, Stampede at Godavari Pushkaralu, Jul 2015. ndtv.com/. . . /781220
+[10] Economic Times, 54,357 separated individuals reunited at Maha Kumbh, Mar 2025.
+     economictimes.com/. . . /118662857
+[11] Economic Times, QR codes at Maha Kumbh, Jan 2025. economictimes.indiatimes.com/. . . /117220900
+[12] PIB, Maha Kumbh 2025 backgrounder, Feb 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/feb/doc2025226509201.pdf
+[13] PIB, Bhula-Bhatka camps at Maha Kumbh, Jan 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/jan/doc2025113485101.pdf
+[14] ABP Live, Maha Shivratri 2027 date. news.abplive.com/. . . /1827282
+[15] India Code, Juvenile Justice (Care and Protection of Children) Act 2015.
+     https://www.indiacode.nic.in/handle/123456789/2148
+[16] MWCD, Mission Vatsalya portal; Lok Sabha USQ 985, 25 Jul 2025. https://missionvatsalya.wcd.gov.in/
+[17] MHA, Emergency Response Support System (ERSS-112).
+     https://www.mha.gov.in/en/commoncontent/emergency-response-support-system-erss
+[18] Gazette of India, Digital Personal Data Protection Act 2023.
+     https://egazette.gov.in/WriteReadData/2023/247847.pdf
+[19] PIB, Digital Personal Data Protection Rules 2025, Nov 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
+[20] MeitY, DPDP Rules explanatory note.
+     https://www.meity.gov.in/static/uploads/2024/02/177897517eb68c21f247bc3247a2f506.pdf
+[21] CERT-In, Directions under section 70B(6), 28 Apr 2022.
+     https://cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+[22] BHASHINI, About (with Lok Sabha USQ 4215, 18 Mar 2026). https://bhashini.gov.in/en/about
+[23] PIB, SACHET and cell-broadcast alerts, 29 Apr 2026.
+     https://www.pib.gov.in/PressReleasePage.aspx?PRID=2256706
+[24] Meta, WhatsApp Business Platform pricing (India, from 1 Oct 2026).
+     https://developers.facebook.com/docs/whatsapp/pricing
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             25
+

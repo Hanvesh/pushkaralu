@@ -1,0 +1,1513 @@
+                                                                         TECHNICAL PROPOSAL
+
+
+
+
+                 Margadarshi
+                Verified Multilingual Pilgrim Information &
+                                                  Assistance
+
+                                                                                              Prepared for
+                                             Rajamahendravaram Municipal Corporation (RMC)
+                                                                  Ratan Tata Innovation Hub (RTIH)
+                                                                    Government of Andhra Pradesh
+Godavari Pushkaralu 2027 Innovation Challenge • PS-04 Multilingual Pilgrim Information & Digital Assistance
+
+
+
+
+                                                        Submitted by: PeopleWave Solutions LLP
+                                                 D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram,
+                                                               East Godavari, Andhra Pradesh – 533124
+                    Bhargav Nanekalva, Founder & CEO • bhargav@peoplewave.org • +91-9113536167
+                                                          Website: peoplewave.org • Date: October 2026
+                                                                                    PeopleWave | Margadarshi Proposal
+
+
+
+
+              SECTION 0
+
+    0         Contents
+
+1       Why PeopleWave                                                                                                  2
+
+2       Executive Summary                                                                                               3
+
+3       Problem Statement                                                                                               4
+
+4       Solution Overview                                                                                               6
+
+5       Technical Architecture                                                                                          9
+        5.1    Sovereign deployment and graceful degradation . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+6       Verified Answers: Content Model, Retrieval & Languages                                                        11
+
+7       Field Operations, Users & Accessibility                                                                       13
+
+8       Privacy, Security & Compliance                                                                                15
+        8.1    Compliance with concept-note §10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+9       Integration, Interoperability & Sustainability                                                                17
+        9.1    The Pushkara Interop Profile . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+10 Implementation Plan & Timeline                                                                                     19
+        10.1 Pitch-day demonstration plan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+11 Pilot Plan & Success Metrics                                                                                       20
+
+12 Indicative Cost & Commercial Model                                                                                 21
+
+13 Risks & Mitigations                                                                                                23
+
+14 Alignment to Evaluation Criteria                                                                                   24
+
+        Sources                                                                                                       26
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                   1
+                                                                            PeopleWave | Margadarshi Proposal
+
+
+
+
+         SECTION 1
+
+  1      Why PeopleWave
+
+
+PeopleWave Solutions LLP is a newly incorporated start-up and registered MSME headquar-
+tered in Bommuru, Rajamahendravaram, the city that hosts Godavari Pushkaralu 2027. This
+is our single entry for PS-04, Margadarshi. PeopleWave submits one self-contained entry
+per problem statement, as §13(d) of the concept note allows; each can be awarded and de-
+ployed on its own, and all of them follow the open Pushkara Interop Profile (Section 9.1),
+so they work equally with other teams’ winning solutions. A shared platform team builds
+the common core once (identity, events, maps, notifications) and each track has its own lead;
+Rajamahendravaram-based hiring and partner integrators scale the field work.
+Proven in the Andhra Pradesh government ecosystem. The PeopleWave team won the Design
+Spark Challenge 2026, the 48-hour design-led innovation programme run by the Ratan Tata
+Innovation Hub (RTIH) with APIS and the School of Design Thinking for the State of Andhra
+Pradesh, with LW-Connect, a privacy-first learning, mentorship and ecosystem platform. We
+then built that concept into StartupOS (startuposv2.peoplewave.org), a production-grade, role-
+aware innovation and learning-management platform for RTIH spanning founders, mentors,
+hub administrators, regional spoke coordinators and a state (CM Office) oversight view across
+an Amaravati hub and district spokes. StartupOS is built to production grade and deployed;
+final government sign-off is pending amid governance transitions, so we describe it honestly as
+built and deployed, not yet formally approved. It already exercises the engineering Margadarshi
+needs:
+
+ Demonstrated in StartupOS            What it becomes in Margadarshi
+
+ Role- and jurisdiction-aware         Each department approves only its own facts, for its own Nagara
+ access control
+ Privacy-safe aggregate views         ICCC demand dashboards (what is asked, where, in which
+ by role                              language)
+ Hub-and-spoke                        10 Nagara centres and 68 info points answering from local snapshots
+ multi-tenancy
+ AI copilot woven into real           Retrieval-only answers from approved content; abstains to a human
+ workflows
+
+The home advantage. Based in Rajamahendravaram, we know the ghats and landmarks
+by name, write Telugu content in-house, train desk staff in Telugu and run a 24x7 content
+cell through all twelve days without travel overheads. Afterwards we remain in the city, so
+Margadarshi can stay as RMC’s permanent information service for festivals and civic notices.
+
+   Scope and stance. This document covers PS-04 alone: PS-01, PS-02, PS-03, PS-05, PS-06, PS-09,
+   PS-10 and PS-12 appear only as integration points, through open interfaces that work with any team’s
+   solution for those tracks. Sovereign hosting and human-approved publishing by default. We make no
+   claims of revenue or large team size; every performance figure in this proposal is a target to validate in
+   the pilot.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                           2
+                                                                             PeopleWave | Margadarshi Proposal
+
+
+
+
+          SECTION 2
+
+  2       Executive Summary
+
+
+Margadarshi (మార్గ దర్శి, Telugu for “one who shows the way”) is a verified, multilingual, voice-
+first information service for Pushkaralu pilgrims, run by RMC and the departments that own
+the facts:
+ ■ Verify. One registry: every fact has an owner, approver, version and expiry.
+ ■ Reach. WhatsApp, voice line, SMS, 2G web app, QR plates, signage, PA scripts, help desks.
+
+ ■ Speak. Seven languages, voice-first; human-reviewed safety templates; sign-language clips.
+
+ ■ Answer. Retrieval only, “verified by department, time”; unsure means a human.
+
+ ■ Update. Live, aggregate signals: least-crowded ghat, open toilets, parking and shuttles.
+
+Margadarshi keeps answering through network congestion and feeds the ICCC (PS-10) through
+open APIs. Pilot: PS-04 is not in the live-pilot list, so we propose a limited readiness pilot at
+the Kotilingala model compartment around Maha Shivaratri (6 March 2027), subject to RMC
+approval, then phased validation; scale-up: 68 compartments, 20 junctions, 10 Nagaras, 26 June
+to 7 July 2027; then a permanent RMC information service. Cost: |19.9 lakh pilot, |1.49 crore
+Pushkaralu, 15–19 paise per pilgrim (Section 12).
+
+
+        ≥ 98%                      ≤ 5 min                           0                            7
+      answers correct on         from approval to every     expired or unapproved        languages, voice-first,
+
+  audited samples TARGET           channel TARGET           facts shown TARGET            through BHASHINI
+
+
+
+
+ Entity Details                      Information
+
+ Entity                              PeopleWave Solutions LLP
+ Entity type (application)           Startup (newly incorporated LLP) + MSME
+ MSME / Udyam Reg. No.               UDYAM-TN-02-0433641 (Micro enterprise, Services)
+ Date of incorporation               20 August 2026 (LLPIN ADB-4518)
+ Primary contact                     Bhargav Nanekalva, Founder & CEO
+ Email / Mobile                      bhargav@peoplewave.org • +91-9113536167
+ Website                             https://peoplewave.org
+ Operating address                   D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East
+                                     Godavari, Andhra Pradesh – 533124
+ Problem statement                   PS-04, Godavari Pushkaralu 2027 Innovation Challenge (single entry
+                                     for this track)
+ DPIIT recognition                   To be furnished before any work order, if required
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                              3
+                                                                                                    PeopleWave | Margadarshi Proposal
+
+
+
+
+            SECTION 3
+
+  3         Problem Statement
+
+
+The scale. Godavari Pushkaralu returns to Rajamahendravaram from 26 June to 7 July 2027
+(district administration). The State expects 8–10 crore pilgrims and has planned 4,932 works
+worth about |4,026 crore, with AI for crowd management (The Hindu; TOI). Plans describe a
+Maha Kumbh-scale event with 373 ghats, 139 of them new, and tent cities (TOI), later 525 ghats
+across six districts on the river’s 212 km in the State (TOI), with a model ghat in Rajamahen-
+dravaram built first for others to follow (TOI). Every one of those ghats, tent cities, parking
+lots, shuttles, toilets and medical posts is a fact that pilgrims need, in their own language, at
+the moment they decide where to walk.
+
+
+      Exhibit A | The Problem Today (one ghat closure, seven gaps)
+
+                                                                                                What pilgrims see today
+                          PA in one language, garbled at
+                     2    50 m; Odia and Tamil families                                                                        Unverified forward
+                                                                                                   Family group            3
+                          miss it                                ఘాట్ B తెరిచి ఉంది                                            spreads faster than
+                                                                      Ghat B open               Forwarded many                 any notice
+                                                                                                times
+                                                                                                Stampede at the
+                                                                                                ghat, do not come!!
+                                                                                                                               App or page will not
+                                                                                                                           5
+                                                                Board still says open, 20                                      load on a busy net-
+                                                            1                                   Is that true? Which
+                                                                min after closure                                              work
+                                                                                                ghat?
+
+
+                                                                                                 no source, no time
+             Deaf, blind and low-literacy
+        7
+             pilgrims get nothing
+                                            still walking
+                                             to Ghat B                                           Help desk • ghat road
+
+                                                                                            4     “Ghat B? I think it is open. Ask the police.”
+
+                                                                                                  Tamil-speaking couple: no shared language
+
+
+
+
+                Ghat B: closed 06:40                             Ghat D: space                   Notices from three departments
+                                                                                                 Police post: bathing 04:00–20:00
+                                                                                            6    Temple board: bathing from 05:30
+                                                                                                 Bus stand poster: last year’s shuttle routes
+
+                                                                        River Godavari                 ✗ no owner, no version, no expiry
+
+
+
+                 Schematic of today’s typical information flow; synthetic scene, ghat labels and messages are placeholders.
+
+
+
+
+Information is a crowd-safety tool. Accurate, timely guidance is one of the few levers that
+moves a crowd without physical force: it spreads people across ghats, keeps them away from
+a closed approach and tells them where help is. On 14 July 2015, the opening day of the last
+Maha Pushkaralu, a stampede at Pushkar Ghat in Rajahmundry killed 27 pilgrims and injured
+31 (MHA, Rajya Sabha; The Hindu); most victims were elderly women (NDTV). We do not
+claim an information service would have prevented it. The rationale is narrower: when official
+word is slow, in one language or contradictory, rumours and guesswork fill the gap, and both
+concentrate people in the wrong place.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                 4
+                                                                           PeopleWave | Margadarshi Proposal
+
+
+
+
+What already works, and what is missing. Maha Kumbh 2025 used BHASHINI for multilingual
+voice services (PIB), and Andhra Pradesh already runs Mana Mitra, a WhatsApp governance
+service on 9552300009 that launched with 161 services (The Hindu) and now carries temple
+bookings reached by QR codes on temple premises (The Hindu). The channels exist. What
+is missing is a single, accountable source of event facts behind them: who owns each fact,
+who approved it, until when it is true, and how fast a change reaches every board, phone and
+loudspeaker. Each gap in Exhibit A maps to a Margadarshi capability:
+
+ Gap today                            What Margadarshi does (section)
+
+ 1. Boards and pages go stale         Every fact has an expiry; channels hide expired facts and the owner
+                                      is alerted (4.1, 6)
+ 2. One-language, inaudible           Approved PA scripts in seven languages, pre-recorded audio,
+ announcements                        signage and ISL clips (4.4, 7)
+ 3. Rumours travel faster than        Official notices feed, rumour reports from desks and a fact-check
+ notices                              card within minutes (4.6)
+ 4. Desks cannot answer in the        Help-desk tablet with the same answers in seven languages and live
+ pilgrim’s language                   voice translation (4.3, 7)
+ 5. Heavy apps fail on                No-install web app under 150 KB, SMS, missed-call callback, local
+ congested networks                   hub snapshots (4.2, 5)
+ 6. Departments publish               One registry with owner, approver and version; conflicts blocked
+ separately and disagree              before publishing (4.1, 6)
+ 7. Deaf, blind and low-literacy      Voice-first, large text, sign-language clips, pictograms (7)
+ pilgrims left out
+
+
+   Planning load (assumption, not a forecast). If the peak day drew 1 crore visitors and one in five
+   asked one question through a digital or voice channel, Margadarshi would answer about 20 lakh
+   questions that day, peaking near 3 lakh an hour. We size for that peak, with up to 300 simultaneous
+   voice calls and missed-call callback for overflow, and refine the figures from pilot data.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       5
+                                                                                                            PeopleWave | Margadarshi Proposal
+
+
+
+
+          SECTION 4
+
+  4       Solution Overview
+
+
+Margadarshi is one verified registry of event facts with many front doors. A police officer
+closes a ghat approach; within a minute of approval the same fact, in seven languages, is on the
+signage at the approach, in the WhatsApp answer a pilgrim gets, on the voice line, in the PA
+script for that zone and on every help-desk tablet, each stamped with who verified it and when.
+When the closure ends, one action withdraws it everywhere; if nobody acts, the fact expires on
+its own. Exhibit B shows the pilgrim and officer views; Exhibit C follows one synthetic closure
+minute by minute.
+
+   Three design rules. Nothing reaches the public unless an accountable officer of the owning department
+   approved it. Software never writes a public answer of its own: it retrieves and fills approved templates,
+   and when it is unsure it says so and hands over to a person. Margadarshi needs no personal data
+   to answer a question and keeps none beyond what a channel requires, with no tracking, profiling or
+   advertising.
+
+
+
+
+      Exhibit B | Pilgrim and Officer Views (target state; Nagara 3 at 06:42 in Exhibit C)
+
+
+                                                     Margadarshi Registry మార్గ దర్శి                                  Nagara 3 • Content officer • 06:42
+        Margadarshi         మార్గ దర్శి
+        Official • RMC • verified
+                                                    Fact cards • Nagara 3                              Ghat B temporarily closed
+                                                      GS-B • Ghat B status                 CLOSED      Template: ghat closed (place, alternative, distance)
+                     ఘాట్ B తెరిచి ఉందా?
+                     (Is Ghat B open?)      06:42                                                      Author: RMC content officer • Approver: Police SI
+                                                      Police • v7 • C1 • expires 07:40                 Approved 06:41:05 • expires 07:40 unless renewed
+       ఘాట్ B తాత్కాలికంగా మూసివేశారు.
+                                                      TM-01 • Bathing timings                  LIVE
+       ఘాట్ D కి వెళ్ళండి (400 మీ).                                                                    Seven languages • human-reviewed
+       Ghat B is temporarily closed. Please           Endowments • v3 • valid today
+       use Ghat D (400 m).                                                                             TE   ఘాట్ B తాత్కాలికంగా మూసివేశారు             ✓
+       ✓ Verified by Police, Nagara 3 •                                                  REVIEW 1/2
+                                                      RT-12 • Route to Ghat D                          HI   घाट B अस्थायी रूप से बंद है                ✓
+       06:41
+                                                      RMC + Police • v2 draft                          OD            ି କ ଭାବେ ବନ୍ଦ
+                                                                                                            ଘାଟ B ସାମୟ                                 ✓
+               Walking route to Ghat D
+                                                                                                       TA   படித்துறை B மூடப்பட்டுள்ளது                ✓
+               Nearest toilet and water               FC-T14 • Toilet block                 SIGNAL
+                                                                                                       KN   ಘಾಟ್ B ತಾತ್ಕಾಲಿಕವಾಗಿ ಮುಚ್ಚಲಾಗಿದೆ           ✓
+
+                  Talk to a person                    Sanitation • live signal (PS-06)                 MR   घाट B तात्पुर ता बंद आहे                   ✓
+                                                                                                       EN   Ghat B is temporarily closed               ✓
+                                                      EM-01 • Emergency                        LIVE
+                           nearest toilet   06:43
+
+                                                      RMC • 112 • 108 • 1098                           Fan-out after approval
+       Toilet block T-14 • 120 m                                                                       ✓ WhatsApp                 ✓ Voice line
+       open • accessible • women’s section                                                             ✓ Web app, QR              ✓ Signage 6/6
+       Live status from sanitation, 06:43           Questions, last 15 min
+                                                                                                       ✓ PA script, zone 2        ✓ Help desks 9/9
+                                                         Ghat status                             412   ✓ SMS, opted-in            ✓ ICCC (CAP)
+                                                       Toilets, water                    230
+         Type, or hold to speak                                                                        all channels updated 06:41:08–06:42:05
+                                                             Routes                  198
+                                                                                                                                           58 min
+                                                            Timings               151                                                      to expiry
+          TE • HI • EN • OD • TA • KN • MR                                                              Renew            Withdraw
+                                                        Lost person        37
+                                                    abstained 3.8% • lost person sent to PS-03
+
+
+
+                     Target future-state mock with synthetic placeholders only; ghat labels, times and counts are illustrative.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                         6
+                                                                                             PeopleWave | Margadarshi Proposal
+
+
+
+
+The verified content registry
+Every fact Margadarshi can say lives once, as a fact card: ghat status, bathing timings, routes
+and diversions, facilities, shuttle and parking guidance, emergency numbers, announcements
+and frequently asked questions. Each card names its owner department, author, approver, version,
+places (Pushkara Place IDs from PS-09), validity window and a review-by time set by its type,
+so a ghat status lapses within the hour unless renewed while emergency numbers hold for
+the event. Safety-critical cards need an author and an approver from the owning department;
+conflicting cards are blocked; channels render only approved, in-date cards. (Serves Innovation
+& Originality; Problem-Solution Alignment.)
+
+
+      Exhibit C | One Closure, Every Channel (synthetic morning at the Kotilingala ghats)
+
+                   Crowd monitoring (PS-01) reports Ghat B in the red density band. Margadarshi
+    06:34          shows the alert to the Nagara 3 content officer with the closure template pre-       PS-01 alert
+                   filled: alternative Ghat D, least crowded nearby, 400 m.
+
+                   The police sector officer decides to close the Ghat B approach for 45 minutes.
+    06:38                                                                                               Police
+                   The decision is the police’s; Margadarshi only prepares the message.
+
+                   The content officer confirms the slots; the police SI approves on the phone app.
+    06:40                                                                                               Approve
+                   Two people, one minute. The card gets version 7 and an expiry of 07:40.
+
+                   Fan-out: web app, QR pages, help desks and WhatsApp answers update first;
+    06:41          six signage screens on the approach switch; the zone 2 announcer receives the        Published
+                   PA script with recorded audio in Telugu, Hindi and Odia.
+
+                   A pilgrim asks in Telugu on WhatsApp whether Ghat B is open and gets the
+    06:42                                                                                               WhatsApp
+                   verified answer with a walking route to Ghat D (Exhibit B).
+
+                   Pilgrims who opted in to alerts for Nagara 3 receive a WhatsApp or SMS mes-
+    06:44                                                                                               Alerts
+                   sage; the ICCC (PS-10) receives the CAP message and the notice event.
+
+                   Help desk 2 logs a rumour heard from three families: “stampede at Ghat B”. The
+    06:47                                                                                               Rumour
+                   officer sees it clustered with two similar reports from the field app.
+
+                   A fact-check card (“No stampede. Ghat B is closed as a precaution; please use
+    06:50          Ghat D”) is approved by the police and pinned to the official notices feed in all    Fact-check
+                   channels.
+                   Police reopen Ghat B. The officer withdraws the closure card; every channel
+    07:25                                                                                               Withdrawn
+                   reverts within a minute. Had nobody acted, it would have lapsed at 07:40.
+
+                   One minute from approval to every channel; target ≤ 5 min. No expired notice left behind.
+
+
+   Synthetic scenario; ghat labels, times and distances are placeholders for illustration.
+
+
+
+
+Every channel, one truth
+Pilgrims use whatever is at hand, and all channels read the same registry. A WhatsApp service
+through an approved business solution provider, or inside Mana Mitra if RTGS agrees; a toll-
+free voice line with keypad and spoken menus and a missed-call callback for people without
+data or balance; SMS for opted-in alerts and replies; a no-install web app under 150 KB that
+loads on 2G and keeps working offline once opened; QR plates on every facility that open that
+facility’s page in the phone’s language; digital signage on approaches; PA scripts pushed to the
+announcer for each zone; and a help-desk tablet at information points. (Serves Problem-Solution
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                       7
+                                                                     PeopleWave | Margadarshi Proposal
+
+
+
+
+Alignment; Expected Impact.)
+
+Answers only from verified content
+A question, typed or spoken, is understood (language, intent and place), matched only against
+approved and in-date cards, and answered by filling that card’s template in the pilgrim’s
+language, with the line “verified by department, time”. If understanding or retrieval falls below
+set thresholds, the card is out of date, or the question is about a person or an emergency,
+Margadarshi does not guess: it asks one clarifying question, shows the nearest help desk or
+routes the chat or call to a human agent, and passes lost-person or SOS cases to PS-03 or PS-02
+at once (Section 6). (Serves Innovation & Originality; Technical Feasibility.)
+
+Seven languages, voice first
+Telugu, Hindi, English, Odia, Tamil, Kannada and Marathi from day one. BHASHINI offers text
+translation in 36 Indian languages and speech-to-speech in 23 through open APIs (BHASHINI),
+and handles speech recognition and translation of what pilgrims say. Public output is safer:
+safety-critical texts are written in advance as templates, translated and checked by people in
+each language, and recorded as human audio; only slots such as a ghat name, a distance or a
+time are synthesised. Key notices also carry short Indian Sign Language clips. (Serves Expected
+Impact; Accessibility.)
+
+Live, privacy-safe signals
+Static facts are not enough on the day. Through the Pushkara Interop Profile, Margadarshi reads
+aggregate signals from other tracks and shows them inside verified templates: least-crowded
+ghats from crowd monitoring (PS-01), toilet and water-point status (PS-06), parking and
+shuttle status (PS-05) and facility locations and status (PS-09). A stale signal is hidden, never
+guessed; if a track is late, the card falls back to the officer’s manual status. (Serves Scalability &
+Interoperability.)
+
+Official notices and rumour response
+A single official notices feed (అధికారిక సమాచారం, “official information”) carries the current
+announcements in every channel, so “is this true?” always has one place to check. Help-desk
+staff, volunteers and police log a rumour they hear in two taps (topic, place, how many people
+mentioned it). The officer sees them clustered by place and topic and publishes an approved
+fact-check card within minutes. Margadarshi does not monitor private chats or social media.
+(Serves Innovation & Originality; Expected Impact.)
+
+Network-resilient operation and post-event continuity
+Every Nagara hub holds a signed snapshot of all current cards, pre-recorded audio and offline
+map tiles, so signage, help desks and the local information Wi-Fi keep answering when the
+backhaul drops; the web app keeps the last cards it loaded and shows their age. After Pushkaralu
+the same registry, right-sized, becomes RMC’s permanent information service for festivals,
+water and power notices and civic announcements (Section 9). (Serves Implementation Readiness;
+Sustainability.)
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                               8
+                                                                                                    PeopleWave | Margadarshi Proposal
+
+
+
+
+          SECTION 5
+
+  5       Technical Architecture
+
+
+Margadarshi is five small services on open-source components in three tiers: channels and
+devices; an edge hub per Nagara holding a signed snapshot of every live card, so signage,
+desks and local Wi-Fi keep answering when the network is congested; and a core in the AP State
+Data Centre or state cloud where cards are authored, approved and fanned out. Each tier can
+run alone for a while, so one failed link degrades service rather than stopping it (Exhibit D).
+
+
+      Exhibit D | Margadarshi Architecture (channels, edge and core; cross-cutting controls on the right)
+
+
+                                     PILGRIM CHANNELS                                                            HOSTING
+                   WhatsApp • toll-free voice line • missed-call callback • SMS                             AP State Data Centre
+                   no-install web app (2G) • QR plates • signage • PA scripts                               or state cloud, in India
+
+
+               STAFF DEVICES                                   NAGARA EDGE HUB                           TWO-PERSON RULE
+          help-desk tablets • officer app                      signed card snapshot • audio
+                                                                                                              author + approver
+              approve • rumour log                                offline tiles • info Wi-Fi
+
+
+                                          API GATEWAY                                                              RBAC
+            OIDC sign-in • channel adapters • rate limits • caching • request signing                       department + Nagara
+
+      CORE SERVICES (five stateless containers)
+
+      REGISTRY            ANSWERS            LANGUAGE              FAN-OUT           SIGNALS                SIGNED CARDS
+       cards and           intent and             templates         channels         other tracks          version • hash • expiry
+       approvals            retrieval             voice • MT      subscriptions       freshness
+
+
+
+                                                   DATA                                                       MONITORING
+       PostgreSQL + PostGIS • search index • event stream • audio and ISL clip store                       freshness • fan-out lag
+
+
+                                          INTEGRATION                                                       CERT-In READY
+        Pushkara Interop Profile • CloudEvents • CAP 1.2 • OpenAPI 3.1 • GeoJSON                             180-day logs • NTP
+
+
+
+           ICCC               OTHER TRACKS          MANA MITRA                      BHASHINI                     EXIT KIT
+       PS-10 screens         PS-01 • 05 • 06 • 09 SACHET • APSRTC                 ASR • MT • TTS            export • IaC • source
+
+
+                   Logical architecture; component choices are open-source defaults that RMC’s IT team may substitute.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                  9
+                                                                         PeopleWave | Margadarshi Proposal
+
+
+
+
+ Layer               Components (open source or open standard, licence in brackets)
+
+ Pilgrim web         SvelteKit PWA (MIT); MapLibre GL JS (BSD-3) on OpenStreetMap (ODbL);
+ app                 PMTiles (BSD-3); Valhalla routes (MIT)
+ Voice,              Asterisk IVR (GPL-2.0); WhatsApp Cloud API and DLT SMS (proprietary telecom;
+ messaging           web app, SMS, IVR as fallbacks)
+ Devices             Android in kiosk mode under Headwind MDM (Apache-2.0); staff app and
+                     signage run the same PWA
+ Core                FastAPI (MIT); Flowable (Apache-2.0); Rasa Open Source (Apache-2.0);
+                     OpenSearch (Apache-2.0); NATS JetStream (Apache-2.0); Valkey (BSD-3);
+                     PostgreSQL (PostgreSQL) + PostGIS (GPL-2.0); SeaweedFS (Apache-2.0)
+ Language            BHASHINI (government platform); fallbacks IndicTrans2 (MIT), IndicConformer
+                     (MIT), Indic Parler-TTS (Apache-2.0) (1, 2, 3)
+ Identity, ops       Keycloak (Apache-2.0), as in StartupOS; k3s (Apache-2.0); OpenTofu (MPL-2.0);
+                     Ansible (GPL-3.0); Prometheus (Apache-2.0); Grafana (AGPL-3.0, unmodified);
+                     Wazuh (GPL-2.0); Trivy, OWASP ZAP (Apache-2.0)
+
+
+Sovereign deployment and graceful degradation
+Sovereign by default. Production, disaster-recovery and staging run in the AP State Data
+Centre or a state cloud in India, as RMC directs. RMC owns the tenancy, the encryption and
+card-signing keys and the administrator accounts; PeopleWave works only through a logged,
+MFA-protected bastion. Capacity: answers are served mostly from cache, since one card
+answers thousands of identical questions. We load-test at twice the planning peak of 3 lakh
+questions an hour (Section 3), targeting a median answer under 3 seconds on WhatsApp and
+the web app, under 5 minutes from approval to every channel and at least 99.5% availability
+(TARGET).
+
+ Condition                   What keeps working                     Fallback
+
+ Mobile data                 Web app from cache; SMS and voice      Missed-call callback when the line is
+ congested                   line; signage, desks and info Wi-Fi    busy; PA and printed QR plates
+                             from the hub
+ Nagara hub loses            Signage, desks and info Wi-Fi from     Officer edits on the hub; sync on
+ backhaul                    the signed snapshot, age shown         reconnect
+ BHASHINI slow or            Pre-translated cards and recorded      Self-hosted fallback models; keypad
+ down                        audio (all safety content)             menus; typed questions
+ A live signal goes          The card falls back to the officer’s   Owner alerted; signal hidden until
+ stale                       status, marked with its time           fresh
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                    10
+                                                                                                                             PeopleWave | Margadarshi Proposal
+
+
+
+
+             SECTION 6
+
+  6          Verified Answers: Content Model, Retrieval & Lan-
+             guages
+
+
+An information assistant fails in two ways: it says something wrong, or something that was
+right an hour ago. Margadarshi’s core is deliberately plain against both: a strict content model,
+retrieval over approved cards, templates instead of free text and a confidence gate that prefers
+a person to a guess (Exhibit E).
+
+
+        Exhibit E | Answer Pipeline and Card Lifecycle (no answer without an approved, in-date card)
+
+      1 Answering a question
+                                                                                                                                            Answer: card template in the
+                                                                                                                                            user’s language, “verified by”
+
+                                                                  INTENT
+            INPUT                   UNDERSTAND                   + PLACE                        RETRIEVE                   GATE
+                                    language ID; speech                                                                                     Clarify: one question (“which
+      text, voice note, call,                                   42 intents; place              approved, in-date         confidence         ghat?”)
+                                     to text (BHASHINI);
+      QR page, desk tablet                                       from Place ID,              cards only; place filter    + freshness
+                                          normalise
+                                                                  QR or words
+
+                                                                                                                                            Human: agent, callback or near-
+                                                                                                                                            est desk
+
+      Safety bypass. SOS, injury, drowning or a missing person skips answering:
+                                                                                                       Gate (planning thresholds, tuned in the pilot). Answer if intent
+      the user gets the emergency numbers at once and the request goes to PS-02
+                                                                                                       ≥ 0.85, retrieval ≥ 0.80 and the card is in date; clarify between
+      or PS-03 through their published interfaces.
+                                                                                                       0.60 and 0.85; otherwise, or for complaints and personal matters,
+                                                                                                       hand over to a person.
+
+
+
+
+      2 Life of a fact card
+                                                                                              renew
+
+                                                                                                               lapses           EXPIRED
+                           author                    approver
+
+
+            DRAFT                       REVIEW                   APPROVED                             LIVE                                                  ARCHIVE
+
+
+                                                                                    signed
+                                                                                                               owner
+                                                                                                                              WITHDRAWN
+                 returned with comments
+
+
+      Checks before LIVE: one live card per place and topic (conflicts blocked); all seven languages reviewed for C1 and C2; slots valid (place exists, distance from
+      the route engine). After LIVE: fan-out to every channel within 5 minutes (target), owner warned 15 minutes before review-by, expired cards vanish from every
+      channel even if the owner is unreachable.
+
+
+
+              Simplified logic; intent count, thresholds and timings are planning values to be set with RMC and tuned on pilot data.
+
+
+
+
+Content model. A card holds type, places (Place IDs or Plus Codes), owner, author, approver,
+version, validity, review-by, criticality class, template slots and, per language, reviewed text
+and audio. The type sets the defaults:
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                                         11
+                                                                           PeopleWave | Margadarshi Proposal
+
+
+
+
+ Card type                  Owner                 Review-by         Class and language rule
+                            (approver)
+
+ Ghat status, closures,     Police with RMC       60 min, or live   C1: two-person rule;
+ diversions                                       signal            human-translated only
+ Emergency numbers,         RMC, Police,          Event duration    C1: as above; audio recorded by
+ help points                Health                                  people
+ Bathing timings,           Endowments            Daily             C2: reviewed template; machine slots
+ rituals                                                            for times only
+ Facilities (toilets,       RMC, Sanitation,      15 min live;      C2: template; live status from PS-06
+ water, medical)            Health                else 6 h          and PS-09
+ Shuttles, parking,         APSRTC, Police,       30 min with       C2: template; live status from PS-05
+ trains                     Railways liaison      signal
+ General guidance,          RMC                   Weekly            C3: machine translation, reviewer
+ FAQ                        information cell                        samples
+
+Retrieval, not generation. Questions are matched by hybrid keyword and vector search against
+card titles, question variants and place names in every language, only among cards live for
+that place. The answer is the card’s own reviewed text plus slot values from trusted sources
+(a distance from the route engine, a live status). No language model writes public answers; a
+permissively licensed open-weight model may later help officers draft question variants.
+Language pipeline. BHASHINI recognises and, where needed, translates what pilgrims say,
+with self-hosted AI4Bharat models as fallback. Output for C1 and C2 cards never passes through
+machine translation: a Tamil pilgrim hears a Tamil sentence a person wrote and checked; only
+numbers, times and distances are synthesised. A translation memory lets a new closure reuse
+wording already checked. Fan-out: pull channels (web app, QR, signage, desks, hubs) refresh
+within 30 seconds; alerts go only to opted-in users; monitoring pages the duty engineer if any
+channel trails by 2 minutes.
+Evaluation. Before the pilot, native speakers build a test set of 1,500 questions per language
+(spoken, typed, dialect and code-mixed, plus questions that should be refused). In the pilot,
+auditors check a random 2% of live answers daily and mystery shoppers test each channel;
+results are reported per language and channel with sample sizes, against the targets in Section 11.
+What it will not do: generate free-form public answers, answer about individuals, track location,
+profile users, or publish from a live signal without an officer.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      12
+                                                                                                   PeopleWave | Margadarshi Proposal
+
+
+
+
+          SECTION 7
+
+  7       Field Operations, Users & Accessibility
+
+
+Pushkaralu information work happens on a riverbank in late June: heat, rain, glare, a congested
+network, competing loudspeakers and pilgrims who may read none of the scripts on a board.
+Margadarshi therefore puts the same card on things that need no network at the point of use
+(QR plates, hub-fed signage, recorded PA audio) and keeps every interaction short.
+QR plates on every facility. Each toilet block, water point, medical post, ghat block, parking
+lot, shuttle stop and help desk gets a weatherproof plate with a pictogram, the facility name in
+Telugu, Hindi and English, its Pushkara Place ID and Plus Code, the toll-free number and a QR
+code (Exhibit F). Scanning opens that facility’s page in the phone’s language with live status,
+alternatives and a walking route. Without a smartphone, call the printed number and say the
+plate code. Plates are printed from the PS-09 gazetteer as facilities are mapped.
+Signage, PA and desks. Signage players on approaches show the official notices feed in rotation
+through Telugu, Hindi, English and the language of the largest visiting groups, with a short sign-
+language clip for safety notices. PA announcers get approved scripts and recorded audio per
+zone on their phone; safety messages from the police always pre-empt routine ones. Help-desk
+tablets give staff the same answers plus two-way voice translation.
+
+
+       Exhibit F | Signage and Facility QR Plates (one card, two renderings)
+
+      Approach signage (schematic)                                             Facility QR plates             సహాయం కోసం స్కాన్ చేయండి
+
+                                                                                               మరుగుదొడ్లు
+         అధికారిక సమాచారం                         OFFICIAL NOTICE • 06:41          T           शौचालय
+                                                                                               Toilets
+            ఘాట్ B తాత్కాలికంగా మూసివేశారు                                      N3-T14 • 7RJ9+QF
+                                                                                toll-free: say “N3-T14”
+         घाट B अस्थायी रूप से बंद है। कृपया घाट D जाएँ।
+
+         Ghat B temporarily closed. Please use Ghat D.                                         తాగునీరు
+                                                                                  W            पेय जल
+                                                                                               Drinking water
+                               Ghat D 400 m                                     N3-W07 • 7RJ9+W3
+                                                                                toll-free: say “N3-W07”
+
+
+                                                             ISL clip
+         Verified by Police, Nagara 3 • 06:41
+                                                                                               వైద్య శిబిరం
+         Rotates: TE • HI • EN • OD • TA
+
+                  Scan or call toll-free
+                                                                                   +           चिकित्स ा शिविर
+                  for your language                                                            Medical camp
+                                                                                N3-M02 • 7RJ8+XP
+                                                                                toll-free: say “N3-M02”
+
+                                                served from the hub snapshot
+
+
+
+        Schematic signage and plates; codes and Plus Codes are placeholders and the QR patterns are decorative, not scannable.
+
+
+
+
+Deployment pattern. One Nagara information centre per Nagara (hub, desks, local information
+Wi-Fi), one info point per compartment, signage on each approach, a junction kit for police and
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                    13
+                                                                                                                                   PeopleWave | Margadarshi Proposal
+
+
+
+
+volunteers at each of the 20 junctions, QR plates on every facility and a PA script feed to every
+zone (Exhibit G). The local information Wi-Fi is open and zero-login, serving only Margadarshi
+pages from the hub, with no internet access.
+
+
+      Exhibit G | Deployment Layout (typical compartment; schematic, not to scale)
+
+                                             to state cloud and ICCC
+                                                                                       junction kit: police and volunteers                   Legend
+                                                                    J                                                                               Info point with
+                                                                                                                                              i
+                                                                                                                                                    help-desk tablet
+          Nagara info centre       సమాచార కేంద్రం
+                                                                approach from Nagara
+                                                                                           P    shuttle stop, parking plate
+          edge hub • 3 desks • card snapshot •                                                                                                      Nagara information
+          PA script feed                                                                                                                            centre
+
+
+                                                                                       S                                                            Signage player
+                                                                                                                                              S
+                                                                                                                                                    (official notices)
+                   local information Wi-Fi
+               S                                        S                                                      S                                    QR plate: T toilet, W
+                                                                                                                                              T     water, M medical, P
+                                                                                                                                                    parking
+                   i                                i                                   ghat road                              i
+                                                                                                                                                    PA zone with script
+                                                                                                                                                    feed
+
+                       PA zone 1                             PA zone 2                                             PA zone 3                        Local info Wi-Fi, no
+                                                                                                                                                    internet
+                                      W                                                  M                                         W
+                                                                                                                                                    Local Wi-Fi or LAN to
+                                                                                                                                                    the hub
+           T                                        T                                                   T
+
+                                                                                                                                              J     Junction kit
+
+                        Ghat B                                Ghat C                                                Ghat D
+
+                                                                                                                                             Places and codes from the
+                                                                                                                                             PS-09 gazetteer
+       River Godavari
+
+
+
+
+         Schematic only; actual positions of desks, signage and plates will be fixed with RMC, the police and the PS-09 GIS layer.
+
+
+
+
+Roles. The content officer (RMC information cell, one per Nagara on each shift) authors and
+publishes cards; department approvers (police, Endowments, Health, Sanitation, transport liaison)
+approve their own cards by phone; language reviewers (on call per language) check new wording;
+help-desk staff and volunteers answer in person, take abstained chats and calls and log rumours;
+the ICCC supervisor watches freshness and rumours; the PeopleWave cell supports.
+Training and drills. A 60-minute module for content officers and approvers, 30 minutes for
+help-desk staff and volunteers, in Telugu with English materials; 15 SOP cards (publish a
+closure, renew, withdraw, fact-check a rumour, offline hub mode and others); a template library
+of about 300 cards prepared and reviewed in all seven languages before the pilot; joint drills
+with the ICCC and police in February and three times before Pushkaralu.
+Accessibility. The web app and staff app follow WCAG 2.1 level AA (W3C) and GIGW 3.0, the
+NIC guidelines for government websites and apps prepared with STQC and CERT-In (GIGW):
+large text and touch targets, high contrast for outdoor glare, screen-reader labels, colour paired
+with text or shape. Voice serves low-literacy and blind users; signage, SMS and ISL clips serve
+deaf users. Full conformance needs manual testing with assistive technologies and expert
+review, commissioned before scale-up.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                                       14
+                                                                          PeopleWave | Margadarshi Proposal
+
+
+
+
+         SECTION 8
+
+  8      Privacy, Security & Compliance
+
+
+Margadarshi answers questions; it does not need to know who is asking. The principle is: collect
+only what a channel needs to reply, keep it briefly, and publish only what an accountable
+officer approved. The larger risk in this track is integrity, a false notice in an official voice, so
+the security design protects the publishing path as much as the data.
+Lawful basis (design alignment, not legal advice; RMC’s legal team to confirm). Answering a
+question is a service the pilgrim requests: a phone number reaches Margadarshi only because
+the pilgrim messaged or called it, and is used only to reply. Alert subscriptions rest on consent
+captured in the pilgrim’s language, with “STOP” honoured at once, in line with the notice
+and consent provisions of the Digital Personal Data Protection Act 2023 (Gazette) and the
+DPDP Rules 2025 (PIB). Most substantive Rules take effect around May 2027, before the event;
+Margadarshi applies them from the pilot. Children are not asked for any data, and nothing is
+tracked or profiled, so no behavioural monitoring of children arises.
+
+ Data item                     Purpose and who can see it                        Kept until (proposed)
+
+ Phone number                  Reply to that person; stored hashed with a        Session end; 30 days for
+ (WhatsApp, SMS,               rotating key; agents see a masked number          abuse control
+ voice)
+ Question text and voice       Answer and audit samples; auditors see text       Voice deleted after
+ notes                         with numbers and names masked                     transcription; text 30
+                                                                                 days
+ Alert subscriptions           Send opted-in alerts for chosen Nagara or topic   Withdrawal or event
+                                                                                 end
+ Shared location               Find nearest facility for that question only      Not stored
+ (optional)
+ Rumour logs (staff)           Topic, place, count; no names of the public       Event end, then
+                                                                                 aggregates
+ Fact cards and                Accountability: who said what, when, with         Permanent public
+ approvals                     whose approval                                    record
+ Aggregates and logs           ICCC demand view (non-personal); security         Aggregates kept; logs
+                               audit                                             ≥ 180 days
+
+Security. Card signing with keys held by RMC, so hubs, signage and channels reject anything
+unsigned or altered; two-person approval for C1 cards; MFA and device binding for officers and
+approvers, with approval rights limited by department and Nagara; append-only, hash-chained
+audit of every edit, approval and withdrawal; rate limits and abuse filters on public channels;
+TLS 1.3 and AES-256 at rest; kiosk mode and remote wipe on devices; OWASP-based testing
+and VAPT by a CERT-In-empanelled auditor before the pilot and before scale-up, matching the
+“safe to host” expectation in GIGW 3.0. Logs are kept 180 days, clocks synchronise to NIC or
+NPL servers and incidents are reported to CERT-In within six hours, per its 2022 Directions
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                     15
+                                                                           PeopleWave | Margadarshi Proposal
+
+
+
+
+(CERT-In). Compromise drill: a “kill switch” lets the ICCC freeze publishing and roll every
+channel back to the last good snapshot in one action, tested in each drill.
+
+Compliance with concept-note §10
+
+
+ §10 requirement                  Margadarshi position                                 Documented
+                                                                                       before deployment
+
+ Data-protection and              DPDP Act and Rules; CERT-In Directions; GIGW         Privacy note,
+ cybersecurity compliance         3.0; AP government IT norms as advised by RMC        security plan,
+                                                                                       VAPT report
+ Collection limited to            No registration, no login for the public; numbers    Data inventory,
+ legitimate needs                 hashed; short, published retention                   retention schedule
+ No facial recognition or         None: no cameras, no face or voice biometrics, no    Signed design
+ intrusive processing             location tracking, no profiling, no social-media     statement,
+ without explicit approval        monitoring                                           configuration audit
+ Open standards,                  Pushkara Interop Profile: CloudEvents, CAP 1.2,      API documentation
+ documented APIs                  OpenAPI 3.1, OIDC, GeoJSON                           and sandbox
+ Data ownership                   RMC owns all content, data and keys;                 Data processing
+                                  PeopleWave processes only on RMC’s                   agreement
+                                  instructions
+ Software and IP rights           PeopleWave retains platform IP, as §13(h) of the     Licence agreement
+                                  challenge terms provides; RMC gets a perpetual,
+                                  royalty-free licence for RMC and AP government
+                                  use and full rights to its content, templates and
+                                  translations
+ Licensing                        OSI-licensed open-source components; copyleft        Software bill of
+                                  parts used unmodified as separate services           materials
+ Hosting and access               AP State Data Centre or state cloud in RMC’s         Hosting plan,
+                                  tenancy; role matrix, MFA, bastion-only vendor       access matrix
+                                  access
+ Backups                          Encrypted daily backups, continuous log              Backup and DR
+                                  archiving, second-site copy; restore drills;         runbook
+                                  recovery point ≤ 15 min, recovery time ≤ 2 h
+                                  (TARGET)
+ Incident response                24x7 on-call through the event; publishing kill      Incident plan,
+                                  switch; CERT-In reporting within six hours;          contact tree
+                                  breach intimation as the DPDP Rules require
+ Exit and handover                Export of cards, templates, translations and         Exit plan
+                                  audio in open formats; infrastructure as code;
+                                  source handover or escrow; certified deletion of
+                                  vendor copies
+ DPIIT recognition                To be furnished before any work order, if required   Certificate, when
+                                                                                       issued
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       16
+                                                                            PeopleWave | Margadarshi Proposal
+
+
+
+
+         SECTION 9
+
+  9      Integration, Interoperability & Sustainability
+
+
+Margadarshi is the public voice of RMC’s command-and-control environment, not another silo.
+It reads what other systems know, publishes only what officers approve, and exchanges the
+minimum over documented open interfaces; no other track is on its critical path, because every
+live signal has a manual fallback.
+
+The Pushkara Interop Profile
+All twelve PeopleWave entries speak one short, open, vendor-neutral profile, so RMC can
+combine solutions from any teams. Place IDs: one gazetteer (Nagara, compartment, ghat,
+facility, junction) published by PS-09 as GeoJSON and OGC API Features, with Plus Codes
+for ad-hoc points. Events: CloudEvents 1.0 JSON envelopes (CloudEvents) on a message
+bus or signed webhooks, named in.gov.ap.rmc.pushkaralu.<track>.<entity>.<verb>.v1.
+Alerts: CAP 1.2, the OASIS all-hazard alert format (OASIS), for anything meant for the public
+or other agencies. APIs: OpenAPI 3.1 REST with OAuth2/OIDC client credentials from the
+RMC Keycloak; ISO 8601 times in IST with offset. Sensors and transit: OGC SensorThings
+and GTFS / GTFS-Realtime. Privacy tiers on every event: public, aggregate, operational,
+personal. Health: every service exposes /health and a heartbeat event for the ICCC.
+
+ Event type (...pushkaralu.          Consumers          Tier          Example payload fields
+ prefix)
+
+ info.notice.published.v1            PS-10, PS-12,      public        cardId, version, placeIds, languages,
+                                     any                              validTo, approverRole, capRef
+ info.notice.withdrawn.v1            PS-10, PS-12,      public        cardId, version, reason, time
+                                     any
+ info.card.expiring.v1               owners,            operational   cardId, owner, reviewBy
+                                     PS-10
+ info.demand.aggregate.v1            PS-10, PS-01       aggregate     15-min counts by intent, placeId,
+                                                                      language, channel
+ info.query.abstained.v1             help desks,        operational   intent, placeId, language, channel
+                                     PS-10                            (no number)
+ info.rumour.flagged.v1              PS-10, police      operational   topic, placeId, reports, firstSeen
+ info.health.heartbeat.v1            PS-10              operational   service, fanOutLagByChannel,
+                                                                      snapshotAge
+ Consumed: crowd.zone.density.v1 (PS-01), mobility.lot.occupancy.v1 and GTFS-Realtime
+ (PS-05), sanitation.block.status.v1 (PS-06), gis.place.updated.v1 (PS-09), CAP alerts from
+ PS-02, PS-08 and PS-10, reunify.kendra.status.v1 (PS-03).
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      17
+                                                                            PeopleWave | Margadarshi Proposal
+
+
+
+
+ System                      What is exchanged                                         How
+
+ PS-01 crowd, PS-05          Least-crowded ghats, parking and shuttle status,          Interop events
+ mobility, PS-06             toilet status in; demand aggregates out
+ sanitation
+ PS-02 emergency,            SOS and missing-person questions handed over at           Their published
+ PS-03 reunification         once; help-point and Kendra locations in                  APIs
+ PS-08 water, PS-10          Health advisories and ICCC alerts in, as CAP, to          CAP, events
+ ICCC                        become cards after approval; notices, demand,
+                             rumours and health out
+ PS-09 GIS, PS-12            Place IDs, facility layer and status in; notices out to   OGC API, events
+ heritage                    the heritage guide
+ Mana Mitra (RTGS)           Margadarshi as a “Pushkaralu” menu on 9552300009,         RTGS-approved
+                             subject to RTGS approval                                  API
+ NDMA SACHET                 CAP export for officials who issue geo-targeted SMS       CAP 1.2, via
+                             or cell-broadcast alerts                                  authorised officials
+ APSRTC, South               Special services and timings as cards, approved by        Agency feeds,
+ Central Railway             liaison officers                                          GTFS
+ BHASHINI; telecom           Speech, translation, synthesis; WhatsApp, SMS,            Provider APIs,
+                             toll-free voice                                           RMC accounts
+
+Public alerting. NDMA’s SACHET system is based on CAP, operational across all 36 States and
+Union Territories, and has delivered geo-targeted SMS alerts in more than 19 Indian languages,
+with cell broadcast now being introduced (PIB). Margadarshi does not send through SACHET
+itself; it gives authorised officials a ready CAP message in every language, so a major advisory
+can go out through that channel too. WhatsApp costs are low for government use: Meta does
+not charge for messages users send, and from 1 October 2026 service replies stay free beyond
+the monthly free tier for eligible government departments until 31 December 2027 (Meta);
+RMC’s eligibility is to be confirmed.
+Licences. No component requires a per-user or per-device software licence; copyleft components
+(GPL/AGPL) are used unmodified as separate services, so RMC can own and extend all
+PeopleWave-written code.
+Operations and post-event use. Through the twelve days a PeopleWave content and engineering
+cell sits at the ICCC around the clock, with field engineers covering Nagara clusters from our
+Rajamahendravaram base; a daily stand-up reviews accuracy, freshness and rumours, and
+changes are frozen except for security fixes. Afterwards Margadarshi passes to RMC’s IT cell as
+a permanent service: festival information (Maha Shivaratri, Karthika masam), water-supply
+and power-cut notices, monsoon and flood advisories from the district, and a civic FAQ, all on
+the same registry and channels.
+Handover and exit. RMC receives the exit kit at go-live, not at the end: card and template
+export (JSON and CSV), translations and audio, infrastructure as code (OpenTofu, Ansible),
+runbooks, admin credentials and the source code of PeopleWave-written services by handover
+or escrow. Any competent integrator can run Margadarshi without us.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                     18
+                                                                           PeopleWave | Margadarshi Proposal
+
+
+
+
+         SECTION 10
+
+ 10      Implementation Plan & Timeline
+
+
+The plan follows the concept note’s calendar and front-loads what cannot be rushed: templates
+in seven languages, approvers and drills. Software risk is low: five services on mature open-
+source parts, configuration over code, one PWA.
+
+ Date or period           Milestone                     PeopleWave deliverable
+
+ 15 Oct 2026              Launch of the challenge       PS-04 selected; questions prepared
+ 26 Oct 2026              Clarification session         Approvers, Mana Mitra, PA zones, signage, ICCC
+ 7 Nov 2026               Last date for submission      This proposal and supporting material
+ 10 Nov 2026              Pre-screening and             Documents and clarifications on request
+                          validation
+ 12 Nov 2026              Demo and pitch day            Prototype of the publish-and-answer loop
+ 15 Nov 2026              Results                       –
+ Nov 2026 – Jan           Develop and integrate         Registry and web app (Nov); WhatsApp, voice,
+ 2027                                                   SMS, BHASHINI (Dec); hubs, signage, events,
+                                                        VAPT (Jan)
+ Feb 2027                 Readiness                     Templates reviewed; Kotilingala plated;
+                                                        approvers trained; two dry runs
+ Feb – Mar 2027           Readiness pilot,              Registry run by RMC; plates, desks, signage;
+                          Kotilingala, Maha             controlled WhatsApp and voice launch; daily
+                          Shivaratri 6 Mar (subject     KPIs
+                          to RMC)
+ Mar – Jun 2027           Evaluate, refine, phase       Pilot report; Mana Mitra if approved; all plates;
+                          deployment                    load test; VAPT re-test; three drills; public launch
+                                                        in May
+ 26 Jun – 7 Jul 2027      Twelve-day operation from     24x7 content and engineering cell; daily KPI
+                          the ICCC                      reports
+ Jul 2027                 Handover                      Post-event report; handover to RMC IT; deletion
+                                                        per schedule
+
+
+Pitch-day demonstration plan
+On 12 November we run the loop of Exhibit C on real devices with synthetic data: (1) a mock
+crowd alert pre-fills a closure card; (2) an author and an approver publish it from two phones;
+(3) signage, web app, desk tablet and a WhatsApp test number update within a minute; (4)
+the jury asks a question by voice in Telugu or Hindi and hears the verified answer; (5) an
+out-of-scope question goes to a “human agent”; (6) a rumour gets a fact-check card; (7) we cut
+the network, show the hub still serving, then withdraw the card. We state what is prototype
+and what is production-ready.
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      19
+                                                                           PeopleWave | Margadarshi Proposal
+
+
+
+
+         SECTION 11
+
+ 11      Pilot Plan & Success Metrics
+
+
+Scope, stated honestly. The concept note schedules live pilots of PS-01, 02, 03, 05 and 07 at the
+Kotilingala model compartment around Maha Shivaratri, Saturday 6 March 2027 (ABP Live);
+PS-04 is not in that list. We therefore propose a limited readiness pilot there, subject to RMC
+approval, that gives the live pilots a public voice: the registry run by RMC’s information cell;
+QR plates on the compartment’s facilities; one information centre, two info points, two junction
+kits and four signage players; PA scripts; and WhatsApp and the voice line on a controlled
+launch, published only in the compartment. Live signals come from whichever PS-01, 05 and
+06 solutions pilot; otherwise officers enter status by hand.
+Phased validation, March to June. The library grows to the full event set; three joint drills test
+fan-out, offline hubs and the kill switch; Mana Mitra and the public launch follow only if the
+go/no-go criteria are met.
+
+ Measure                                 Pilot target      How measured
+
+ Answer accuracy                            ≥ 98%          Daily audit of a random 2% of answers
+ Confident wrong answers                   ≤ 0.5%          Audited answers marked wrong
+ Intent accuracy per language               ≥ 92%          Test set of 1,500 questions per language
+ Approval to every channel             ≤ 5 min (p95)       Fan-out timestamps and probes
+ Stale content shown                           0           Probes on every channel each minute
+ Hand-over to a person                median ≤ 3 min       Help-desk queue timestamps
+ Voice line answered                    ≥ 95% in 20 s      Call records, callback log
+ Rumour to fact-check card           median ≤ 15 min       Rumour log and card timestamps
+ Accessibility (WCAG 2.1               0 critical issues   Expert audit with assistive technologies
+ AA)
+ Availability                           core ≥ 99.5%       Monitoring; hubs keep serving offline
+ Satisfaction                              ≥ 4 of 5        One-question survey in the user’s language
+
+
+   Go/no-go for scale-up. Accuracy and stale-content targets met; no open critical or high security
+   finding; the kill switch and offline mode proven in drills; and sign-off from the police and depart-
+   ments that the approval flow fits their working day. All figures above are TARGETs; RMC finalises
+   acceptance criteria before the pilot.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                     20
+                                                                  PeopleWave | Margadarshi Proposal
+
+
+
+
+         SECTION 12
+
+ 12      Indicative Cost & Commercial Model
+
+
+All figures are indicative; to be refined with the department; exclude GST, and exclude display
+screens (assumed under RMC’s event signage), civil works, power and staff salaries. Hardware
+comes from established OEMs and system integrators, named partners confirmed before the
+pilot; unit prices are planning assumptions pending quotations.
+
+ Line item (| lakh)                                                     Pilot        Pushkaralu
+                                                                (Kotilingala)      (incremental)
+
+ Kits: pilot 1 centre, 2 info points, 2 junction; scale-up 9            2.40                38.40
+ centres, 66 info points, 18 junction
+ Spares pool: 10 tablets and 5 handhelds                                   –                 2.70
+ Signage players at |15,000: 4 for the pilot, 116 more for              0.60                17.40
+ Pushkaralu
+ QR plates at |150 (300; then 6,000) and posters and standees           0.95                15.00
+ Platform configuration, localisation and integration (ICCC             6.00                18.00
+ sandbox; then ICCC, PS-01/05/06/09, Mana Mitra, load
+ tests)
+ Template library: human translation and review in seven                2.00                10.00
+ languages, recorded audio, ISL clips
+ Security testing by an empanelled auditor (pass-through)               1.50                 3.00
+ State-cloud hosting: 3 months for the pilot; production, DR            0.90                 3.20
+ and staging for 4 months
+ WhatsApp, SMS and toll-free voice usage (pass-through)                 0.75                 8.00
+ BHASHINI APIs (assumed available as a government                       0.00                 0.00
+ platform; to be confirmed)
+ Training and drills                                                    1.00                 5.00
+ On-site set-up, content and engineering cell, 24x7 support             2.00                15.00
+ Subtotal                                                              18.10               135.70
+ Contingency (10%)                                                      1.81                13.57
+ Total                                                                 19.91               149.27
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                           21
+                                                                         PeopleWave | Margadarshi Proposal
+
+
+
+
+ Kit                         Contents                                                           Unit cost
+
+ Nagara information          3 tablets, 3 headsets, thermal printer, edge mini-PC, router      |1.20 lakh
+ centre                      and Wi-Fi access points, UPS, 2 power banks, signage
+ Compartment info            1 tablet, headset, 2 power banks, weather cover, QR standee       |0.35 lakh
+ point                       and signage
+ Junction kit                1 rugged handheld, power bank, rain cover, QR standee and         |0.25 lakh
+                             signage
+
+Planning prices: tablet |20,000; handheld |14,000; headset |1,500; power bank |2,000; printer
+|7,000; UPS |15,000; edge mini-PC |15,000; router and access points |8,500; signage |6,000;
+covers |3,000–3,500. Pilot plus scale-up: 10 centres, 68 info points, 20 junction kits, 120 signage
+players.
+Messaging. The |8.00 lakh line: 10 lakh opted-in WhatsApp alerts at Meta’s India rate of |0.115
+per utility message, |1.15 lakh (Meta); provider fees |1.45 lakh; 3 lakh two-minute toll-free
+calls at |0.60 a minute, |3.60 lakh; 12 lakh SMS at |0.15, |1.80 lakh (last three at planning rates).
+Replies to pilgrims’ own questions should be free for an eligible government sender (Section 9).
+Unit economics. At 8–10 crore footfall: 15–19 paise per pilgrim, all-in; pilot and Pushkaralu
+together |169.18 lakh (|1.69 crore).
+Capex-light option. Renting the info-point and junction devices and spares for two months
+(planning rate |2,500 per tablet or handheld a month) replaces |18.42 lakh of purchases with
+|4.95 lakh of rental, and renting signage players (|1,500 a month) replaces |17.40 lakh with
+|3.48 lakh: |27.39 lakh saved, or |30.13 lakh with contingency, for a Pushkaralu total of |119.14
+lakh (|1.19 crore). RMC still keeps the ten centre kits and the pilot kits for the permanent
+service.
+After the event. The permanent information service costs about |11.00 lakh a year: hosting
+|2.40 lakh, maintenance and support for up to four festival deployments |5.00 lakh, messaging
+and voice |1.50 lakh, translation updates |1.00 lakh, refresher training |0.60 lakh and plate
+replacement |0.50 lakh.
+Commercial model. Fixed price for the pilot, paid 40% on installation and training sign-off, 40%
+on pilot completion and 20% on acceptance of the pilot report; scale-up on the same 40/40/20
+pattern (go-live, end of the twelve days, post-event report), with plates, messaging, hosting and
+security testing at actuals; then a cancellable annual maintenance arrangement. Funding can
+combine RTIH, RMC and departmental budgets and CSR, as §9 of the concept note envisages.
+
+                          Status quo                               With Margadarshi
+
+ Source of truth          Each department’s boards, posts and      One registry with owner, approver,
+                          announcements                            version, expiry
+ Speed of change          Repainted boards, phone calls, word      Every channel within minutes of
+                          of mouth                                 approval
+ Languages and            Mostly Telugu and Hindi, print and       Seven languages, voice-first, ISL,
+ access                   loudspeaker                              accessible web
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                   22
+                                                                            PeopleWave | Margadarshi Proposal
+
+
+
+
+         SECTION 13
+
+ 13      Risks & Mitigations
+
+
+
+ Risk                                  Rating      Mitigation
+
+ A wrong or stale notice                High       Two-person approval for safety cards; expiry by default;
+ sends people to a closed or                       conflict blocking; minute-by-minute probes on every
+ crowded ghat                                      channel; withdraw-everywhere in one action
+ A false notice is published            High       MFA and device binding; signed cards that hubs and
+ through a compromised                             signage verify; approval rights by department and
+ account                                           Nagara; publishing kill switch and rollback to the last
+                                                   good snapshot
+ Mobile networks saturate at           Medium      Cached web app under 150 KB, SMS, voice line with
+ peak hours                                        callback; hub snapshots for signage, desks and info
+                                                   Wi-Fi; printed plates and PA need no network
+ Approvers too busy to                 Medium      Pre-approved templates where the duty officer fills only
+ approve in time                                   slots; named deputies per shift; approval from the
+                                                   phone in two taps; escalation after 3 minutes
+ Translation or                        Medium      Human-written text and audio for safety cards;
+ speech-recognition errors                         read-back of understood questions; per-language
+                                                   accuracy tracked from drills; abstention to a person
+ Low awareness of the                  Medium      Plates on every facility, signage, PA spots, bus and train
+ number and plates                                 announcements, Mana Mitra menu if approved, posters
+                                                   at entry points
+ Live signals from other               Medium      Freshness limits; manual status by officers; signals
+ tracks late or wrong                              shown only inside approved templates
+ Mana Mitra or WhatsApp                Medium      Own approved WhatsApp number as fallback; web app,
+ provider integration delayed                      SMS and voice line independent of WhatsApp
+ Messaging or voice costs                Low       Pull channels first; alerts only to opted-in users; usage
+ exceed plan                                       caps and daily cost reports; government WhatsApp
+                                                   pricing
+ BHASHINI slow or                        Low       Pre-recorded audio for all safety content; self-hosted
+ unavailable                                       fallback models; keypad menus
+
+
+   Residual risk. Information only helps people who receive and trust it. Some pilgrims will follow
+   the crowd whatever the board says, so Margadarshi supports, and never replaces, police crowd
+   control and physical barriers; the pilot measures reach (scans, calls, chats per thousand visitors)
+   so that RMC can judge its real contribution.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                          23
+                                                                             PeopleWave | Margadarshi Proposal
+
+
+
+
+          SECTION 14
+
+ 14       Alignment to Evaluation Criteria
+
+
+The concept note lists the Stage 1, 2 and 3 criteria without published marks. The table maps
+every criterion to where this proposal addresses it.
+
+  Stage      Criterion                        How Margadarshi addresses it                          Section
+
+      1      Eligibility and valid entity     Startup (newly incorporated LLP) and MSME,               2
+                                              Udyam UDYAM-TN-02-0433641, LLPIN
+                                              ADB-4518; DPIIT recognition to be furnished
+                                              before any work order, if required
+      1      Completeness of the              Solution, architecture, privacy, plan, pilot, cost,    2–13
+             application                      risks and entity details in one document
+      1      Relevance to the selected        Single entry for PS-04; other tracks appear only       1, 3
+             problem statement                as vendor-neutral integration points
+      1      Originality, clarity and         Verified registry with owner, approver and               4
+             alignment with objectives        expiry behind every channel; retrieval-only
+                                              answers; no tracking
+      2      Innovation and originality       Expiring, signed fact cards; two-person                4, 6
+                                              publishing; one approval to every channel;
+                                              rumour-to-fact-check loop; facility QR plates
+                                              from the gazetteer
+      2      Technical feasibility            Five services on open-source components; hub             5
+                                              snapshots; sovereign hosting; load test at twice
+                                              the planning peak
+      2      Problem-solution                 Every gap in Exhibit A mapped to a capability          3, 4
+             alignment
+      2      Scalability and                  Same pattern from one compartment to 68                5, 9
+             interoperability                 compartments, 20 junctions and 10 Nagaras;
+                                              Pushkara Interop Profile, CAP 1.2, Mana Mitra
+                                              and SACHET-ready
+      2      Expected impact                  Accuracy, freshness, fan-out time, seven                11
+                                              languages, rumour response, reach
+      2      Implementation readiness         Pitch-day prototype, sprint plan, StartupOS            1, 10
+                                              (built and deployed, not yet formally approved)
+      2      Cost-effectiveness and           |19.9 lakh pilot, |1.49 crore Pushkaralu, 15–19         12
+             sustainability                   paise per pilgrim, capex-light option at |1.19
+                                              crore, |11 lakh a year afterwards
+      2      Field reliability in crowds;     Degradation table, printed plates, offline hubs,       5, 7
+             ease of maintenance              power and spares; configuration over code;
+                                              device management
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         24
+                                                                           PeopleWave | Margadarshi Proposal
+
+
+
+
+  Stage      Criterion                        How Margadarshi addresses it                       Section
+
+     3       Clarity of solution and          Exhibits A to C: the problem, pilgrim and             3, 4
+             understanding of the             officer views, a minute-by-minute closure
+             problem
+     3       Demonstrated                     Seven-step live demonstration; prototype and          10
+             functionality and maturity       production parts stated plainly
+     3       Feasibility in high-footfall     Planning peak of 3 lakh questions an hour;            5, 7
+             conditions                       deployment pattern per compartment;
+                                              network-resilient channels
+     3       Benefits, measurable             KPI table with measurement method; go/no-go          11, 7
+             outcomes, relevance to           criteria; roles for RMC, police and departments
+             departments
+     3       Integration, scalability,        Interop events, ICCC, other tracks, Mana Mitra,      9, 10
+             reliability and timeline         SACHET; official calendar
+     3       Data protection, privacy,        DPDP Act and Rules, CERT-In Directions,               7, 8
+             cybersecurity, accessibility,    GIGW 3.0, WCAG 2.1 AA, §10 compliance table
+             legal compliance
+     3       Cost-effectiveness,              BOQ, unit economics, post-event opex,                12, 9
+             maintenance and                  status-quo comparison, exit kit
+             sustainability
+     3       Capability to implement,         AP-local team in Rajamahendravaram;                   1, 9
+             demonstrate, support and         StartupOS; 24x7 support through the twelve
+             maintain                         days; continuity afterwards
+     3       Roadmap to the Maha              Readiness pilot at the Kotilingala model             10, 11
+             Shivaratri pilot                 compartment around 6 March 2027, subject to
+                                              RMC approval; phased validation to June
+
+
+
+
+                                                                                   Bhargav Nanekalva
+                                                           Founder & CEO, PeopleWave Solutions LLP
+                D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East Godavari, Andhra Pradesh – 533124
+                                                    bhargav@peoplewave.org • +91-9113536167 • peoplewave.org
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       25
+                                                                                PeopleWave | Margadarshi Proposal
+
+
+
+
+         ANNEX
+
+  §
+         Sources
+
+
+ [1] East Godavari District, Godavari Pushkaralu 2027.
+     https://eastgodavari.ap.gov.in/godavari-pushkaralu-2027/
+ [2] The Hindu, AI to help manage crowd during 2027 Pushkaralu, Aug 2026. thehindu.com/. . . /article71388987
+ [3] Times of India, Rs 4,000 crore works for Pushkaralu 2027, Aug 2026.
+     timesofindia.indiatimes.com/. . . /133520365
+ [4] Times of India, 373 ghats and tent cities planned, Feb 2026. timesofindia.indiatimes.com/. . . /128822260
+ [5] Times of India, Infrastructure push across six districts, Jun 2026. timesofindia.indiatimes.com/. . . /131470438
+ [6] Times of India, Early start to Pushkaralu works, Jan 2026. timesofindia.indiatimes.com/. . . /127318995
+ [7] MHA, Rajya Sabha reply on the Pushkar Ghat stampede, 5 Aug 2015.
+     https://mha.gov.in/MHA1/Par2017/pdfs/par2015-pdfs/rs-050815/1827.pdf
+ [8] The Hindu, Stampede at Pushkar ghat, Jul 2015. thehindu.com/. . . /article7420848
+ [9] NDTV, Stampede at Godavari Pushkaralu, Jul 2015. ndtv.com/. . . /781220
+[10] PIB, Maha Kumbh 2025 backgrounder, Feb 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/feb/doc2025226509201.pdf
+[11] The Hindu, Mana Mitra WhatsApp governance launched with 161 services, Jan 2025.
+     thehindu.com/. . . /article69160197
+[12] The Hindu, Kanipakam temple bookings on Mana Mitra, Jun 2026. thehindu.com/. . . /article71108785
+[13] BHASHINI, About (with Lok Sabha USQ 4215, 18 Mar 2026). https://bhashini.gov.in/en/about
+[14] AI4Bharat, IndicTrans2 (model checkpoints MIT). https://github.com/AI4Bharat/IndicTrans2
+[15] AI4Bharat, IndicConformer ASR (MIT). https://github.com/AI4Bharat/IndicConformerASR
+[16] AI4Bharat, Indic Parler-TTS model card (Apache-2.0).
+     https://huggingface.co/ai4bharat/indic-parler-tts
+[17] W3C, Web Content Accessibility Guidelines (WCAG) 2.1. https://www.w3.org/TR/WCAG21/
+[18] NIC, Guidelines for Indian Government Websites and Apps (GIGW 3.0), Introduction.
+     https://guidelines.india.gov.in/introduction/
+[19] Gazette of India, Digital Personal Data Protection Act 2023.
+     https://egazette.gov.in/WriteReadData/2023/247847.pdf
+[20] PIB, Digital Personal Data Protection Rules 2025, Nov 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
+[21] CERT-In, Directions under section 70B(6), 28 Apr 2022.
+     https://cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+[22] CloudEvents (CNCF), specification for describing event data. https://cloudevents.io/
+[23] OASIS, Common Alerting Protocol Version 1.2, 1 Jul 2010.
+     https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html
+[24] PIB, SACHET and cell-broadcast alerts, 29 Apr 2026.
+     https://www.pib.gov.in/PressReleasePage.aspx?PRID=2256706
+[25] Meta, WhatsApp Business Platform pricing (India, from 1 Oct 2026).
+     https://developers.facebook.com/docs/whatsapp/pricing
+[26] ABP Live, Maha Shivratri 2027 date. news.abplive.com/. . . /1827282
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             26
+

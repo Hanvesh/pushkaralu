@@ -1,0 +1,3 @@
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common'; import { PrismaClient } from './generated/prisma';
+@Injectable() export class PrismaService extends PrismaClient { async onModuleInit(){await this.$connect();} }
+@Injectable() export class PlacesService { constructor(private readonly prisma:PrismaService){} async findOne(placeId:string,roles:string[]){ const place=await this.prisma.place.findUnique({where:{id:placeId}}); if(!place) throw new NotFoundException('Place not found.'); if(place.accessClassification==='restricted'&&!roles.includes('gis-steward')) throw new ForbiddenException('Restricted map layer access is required.'); return place; } }

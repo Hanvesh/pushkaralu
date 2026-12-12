@@ -1,0 +1,1604 @@
+                                                              TECHNICAL PROPOSAL
+
+
+
+
+          Karyasiddhi
+                        Works, Vendor & Asset Monitoring
+
+
+                                                                                   Prepared for
+                                   Rajamahendravaram Municipal Corporation (RMC)
+                                                       Ratan Tata Innovation Hub (RTIH)
+                                                          Government of Andhra Pradesh
+Godavari Pushkaralu 2027 Innovation Challenge • PS-11 Digital Project, Vendor & Asset Monitoring
+
+
+
+
+                                             Submitted by: PeopleWave Solutions LLP
+                                       D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram,
+                                                     East Godavari, Andhra Pradesh – 533124
+          Bhargav Nanekalva, Founder & CEO • bhargav@peoplewave.org • +91-9113536167
+                                                Website: peoplewave.org • Date: October 2026
+                                                                                     PeopleWave | Karyasiddhi Proposal
+
+
+
+
+              SECTION 0
+
+    0         Contents
+
+1       Why PeopleWave                                                                                                  2
+
+2       Executive Summary                                                                                               3
+
+3       Problem Statement                                                                                               4
+
+4       Solution Overview                                                                                               6
+        4.1    Works register: one list, one plan, one truth . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.2    Sakshi: tamper-evident site evidence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.3    Delay radar: early, explainable warning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.4    Review room and weekly pack . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.5    Seva desk: vendors and service levels . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.6    Asset ledger: tag, deploy, maintain, retrieve . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+        4.7    Offline-first operation and post-event continuity . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5       Technical Architecture                                                                                          9
+        5.1    Sovereign deployment and graceful degradation . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+6       Evidence, Delay Scoring, SLA & Asset Logic                                                                     11
+
+7       Field Operations, Users & Accessibility                                                                       15
+
+8       Privacy, Security & Compliance                                                                                 17
+        8.1    Compliance with concept-note §10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+9       Integration, Interoperability & Sustainability                                                                19
+
+10 Implementation Plan & Timeline                                                                                      21
+        10.1 Pitch-day demonstration plan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+
+11 Pilot Plan & Success Metrics                                                                                       22
+
+12 Indicative Cost & Commercial Model                                                                                 23
+
+13 Risks & Mitigations                                                                                                25
+
+14 Alignment to Evaluation Criteria                                                                                   26
+
+        Sources                                                                                                       28
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                   1
+                                                                            PeopleWave | Karyasiddhi Proposal
+
+
+
+
+         SECTION 1
+
+  1      Why PeopleWave
+
+
+PeopleWave Solutions LLP is a newly incorporated start-up and registered MSME headquar-
+tered in Bommuru, Rajamahendravaram, the city that hosts Godavari Pushkaralu 2027. This
+is our single entry for PS-11, Karyasiddhi. PeopleWave submits one self-contained entry per
+problem statement, as §13(d) of the concept note allows; each can be awarded and deployed
+on its own, and all of them follow the open Pushkara Interop Profile, so they work equally
+with other teams’ winning solutions. Our edge is not scale; it is fit, proximity and a record of
+building government-grade software here.
+Proven in the Andhra Pradesh government ecosystem. The PeopleWave team won the Design
+Spark Challenge 2026, the 48-hour design-led innovation programme run by the Ratan Tata
+Innovation Hub (RTIH) with APIS and the School of Design Thinking for the State of Andhra
+Pradesh, with LW-Connect, a privacy-first learning, mentorship and ecosystem platform. We
+then built that concept into StartupOS (startuposv2.peoplewave.org), a production-grade, role-
+aware innovation and learning-management platform for RTIH spanning founders, mentors,
+hub administrators, regional spoke coordinators and a state (CM Office) oversight view across
+an Amaravati hub and district spokes. StartupOS is built to production grade and deployed;
+final government sign-off is pending amid governance transitions, so we describe it honestly
+as built and deployed, not yet formally approved. It already exercises the engineering Karyasiddhi
+needs:
+
+ Demonstrated in StartupOS            What it becomes in Karyasiddhi
+
+ Role- and jurisdiction-aware         Engineers see their works, vendors only their own contracts; the
+ access control                       Commissioner sees every department
+ Hub-and-spoke                        Departments as tenants of one register; 10 Nagara service desks as
+ multi-tenancy                        spokes
+ Oversight views by role              A weekly review pack built from the records engineers filed
+ AI copilot woven into real           Explainable delay flags and draft notices that an officer approves
+ workflows
+
+The home advantage. Karyasiddhi watches works in our own city: we can walk sites with
+RMC engineers weekly, tag assets in the depots, train staff in Telugu and run a 24x7 cell through
+the twelve days without travel overheads, and we are still here in July when the assets come
+back. Capacity: a shared platform team builds the common core once (identity, events, maps,
+notifications) and each track has its own lead; Rajamahendravaram-based hiring and partner
+integrators scale field work.
+
+   Stance. Karyasiddhi records evidence; officers decide. No software approves a bill, imposes a penalty
+   or blacklists a contractor. Sovereign hosting, open-source components, no facial recognition or biometric
+   attendance. We make no claims of revenue or team size; every performance figure in this proposal is a
+   target to validate in the pilot.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                          2
+                                                                                PeopleWave | Karyasiddhi Proposal
+
+
+
+
+          SECTION 2
+
+  2       Executive Summary
+
+
+Karyasiddhi (కార్యసిద్ధి , Telugu for “accomplishment of work”) is a sovereign, open-source
+system that shows RMC the true state of every priority work, service contract and temporary
+asset:
+ ■ Register. One list of works: milestones, contractor, Place ID, planned and actual S-curves.
+ ■ Evidence. Geotagged, hash-sealed photos; ODK checklists; drone flights on large works.
+
+ ■ Early warning. An explainable delay score, weeks before a milestone is missed.
+
+ ■ Service levels. Vendor check-ins, SLA clocks, escalation, officer-approved penalties.
+
+ ■ Assets. QR and NFC tags; daily counts; post-event retrieval and reconciliation.
+
+It works offline and feeds the ICCC (PS-10) through the open Pushkara Interop Profile. Pilot:
+live works from January 2027, then a vendor and asset readiness pilot at Kotilingala around
+Maha Shivaratri (6 March 2027), subject to RMC approval; scale-up: all priority works, 68
+compartments, 20 junctions, 10 Nagaras, 26 June to 7 July 2027; then RMC’s permanent register.
+Cost: |22.0 lakh pilot, |88.4 lakh Pushkaralu, 9–11 paise per pilgrim (Section 12).
+
+
+        100%                        ≥ 3 wk                     ≥ 98%                           ≤2h
+  priority works with weekly      earlier delay warning         tagged assets                 SLA breach to
+
+  sealed evidence TARGET          than today TARGET           recovered TARGET                action TARGET
+
+
+
+
+ Entity Details                      Information
+
+ Entity                              PeopleWave Solutions LLP
+ Entity type (application)           Startup (newly incorporated LLP) + MSME
+ MSME / Udyam Reg. No.               UDYAM-TN-02-0433641 (Micro enterprise, Services)
+ Date of incorporation               20 August 2026 (LLPIN ADB-4518)
+ Primary contact                     Bhargav Nanekalva, Founder & CEO
+ Email / Mobile                      bhargav@peoplewave.org • +91-9113536167
+ Website                             https://peoplewave.org
+ Operating address                   D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East
+                                     Godavari, Andhra Pradesh – 533124
+ Problem statement                   PS-11, Godavari Pushkaralu 2027 Innovation Challenge (single entry
+                                     for this track)
+ DPIIT recognition                   To be furnished before any work order, if required
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                          3
+                                                                            PeopleWave | Karyasiddhi Proposal
+
+
+
+
+         SECTION 3
+
+  3      Problem Statement
+
+
+The scale. Godavari Pushkaralu returns to Rajamahendravaram from 26 June to 7 July 2027
+(district administration). The State expects 8–10 crore pilgrims, about double the 4.86 crore of
+2015, with up to one crore on peak days, and has drawn up 4,932 works worth about |4,026
+crore; |899 crore had already been allocated for roads, ghats, drinking water, sanitation, power
+supply and other infrastructure across the six Godavari districts, and the Chief Minister asked
+officials to complete all works well in advance (TOI). The programme includes 440 bathing
+ghats (181 new, 259 upgraded), with “barely 10 months left” in August 2026 (The Hindu); a
+model ghat in Rajamahendravaram is built first for others to follow (TOI).
+Three problems in one track. Until June 2027 the risk is delay: hundreds of works, several
+departments, many contractors, one immovable deadline. From June it is service: vendors’
+toilets, tents, light towers, generators, barricades, pumps and cleaning crews must work around
+the clock (plans also list 30 temporary field hospitals, 2,697 rescue boats and 487 green-energy
+buses, TOI). In July it is recovery: getting temporary assets back and accounted for. The State’s
+CFMS works module already carries estimates, M-Book values and bills through maker, checker
+and approver steps (CFMS); that financial record stays authoritative. Karyasiddhi adds the
+physical record: proof of what is on the ground, and when.
+From gaps to design. Exhibit A shows a typical workflow today. Each of its six gaps, plus
+the concept note’s cross-cutting requirement of reliability under local conditions, maps to a
+Karyasiddhi capability:
+
+ Gap today                                  What Karyasiddhi does (section)
+
+ 1. Progress as a “% complete” note         Milestones with evidence rules (4.1, 6)
+ 2. Photos without place or time            Sealed, geofenced evidence; reuse detected (4.2, 6)
+ 3. Hand-compiled spreadsheets              One register; review pack generated (4.4)
+ 4. Delay seen only when too late           Explainable delay score, weeks earlier (4.3, 6)
+ 5. Vendor services on paper                Deployment checks, SLA clocks, escalation (4.5, 6)
+ 6. Assets scattered after the event        Tagged ledger, daily counts, reconciliation (4.6, 6)
+ Weak networks on site and at peak          Offline-first app, paper and SMS fallback (4.7, 5.1)
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      4
+                                                                                                                   PeopleWave | Karyasiddhi Proposal
+
+
+
+
+         Exhibit A | The Problem Today (one works programme, six gaps)
+
+     Works site, months before                          Weekly review                                          Event days and after
+
+          Progress reported as a “% complete”                Status compiled by hand from many                      Vendor deployments counted on paper;
+     1                                                  3                                                      5
+          message; nothing ties it to a milestone            departments; a week old by the review                  a breakdown at night is a phone call with
+          or a drawing                                       meeting                                                no clock
+
+
+
+                                                                                                                                ?
+                                                            review_v7_final(2).xlsx
+                                                            ghat steps            80%        on track                                                     ?
+                                                            water line            75%?          –
+
+                                                            lighting              TBC           –
+          పని 80% పూర్తి                                    changing rooms        60%          late?
+                                                                                                         ?                                  GEN
+
+                                                            road widening           –          TBC
+             forwarded        2
+               3 times
+                                  No place or time
+                                  proof; one photo                first signs
+                                                                    on site
+                                                                                                    noticed          ?
+                                  can serve two                                          due
+                                  weeks
+                                                                                                                                                         ?
+
+                                                            Jan           Mar            May             Jun                            ?
+                                   phase 2 not built
+                                                                                weeks lost
+
+                                                             A delay surfaces only when a milestone                 After the event, assets are scattered;
+                                                        4                                                      6
+                                                             date is missed                                         retrieval and reconciliation take weeks
+
+
+
+
+                                    Schematic of a typical workflow; synthetic scene, no real works, vendors or data.
+
+
+
+
+   Planning load (assumptions, not forecasts). RMC’s own share of the 4,932 works is not published;
+   we plan for up to 300 priority works in RMC scope, about 20 photos per work per week (6,000
+   sealed items a week), 30,000 tagged temporary assets, 40–60 service contracts and up to 3,000 SLA
+   checks a day during the event. RMC will confirm the actual scope at the clarification session; the
+   design scales well beyond these figures.
+
+What the design must respect. Site engineers already report to several people, so Karyasiddhi
+must replace a report, not add one: a photo point and a tick on a phone, in Telugu, in under two
+minutes per work per visit. Contractors and vendors must be able to see and answer what is
+recorded about them. CFMS, e-procurement and departmental systems stay authoritative for
+money and contracts, linked read-only. And everything must keep working on a river bank
+with one bar of signal, and on event nights when networks saturate.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                           5
+                                                                                                                       PeopleWave | Karyasiddhi Proposal
+
+
+
+
+            SECTION 4
+
+  4         Solution Overview
+
+
+Karyasiddhi is one record per work, contract and asset, built from evidence rather than
+reports. A site engineer photographs the same photo point every week; the photo is sealed on
+the phone, checked against the work’s boundary and compared with the plan; the delay score
+moves; the weekly review pack writes itself. During the event the same app turns into a service
+desk: vendors’ units are checked in, faults become tickets with clocks, and every tagged asset is
+counted out and back in. Exhibit B shows the review console; Exhibit C follows one synthetic
+night-time fault minute by minute.
+
+   Three design rules. Evidence is sealed where it is captured, so it cannot be edited unseen. Software
+   flags and drafts; an accountable officer decides every notice, penalty, payment hold or closure. Nothing
+   tracks people: locations are recorded only when a photo or tag scan is made, and there is no facial
+   recognition or biometric attendance (§10 of the concept note).
+
+
+
+
+      Exhibit B | The Karyasiddhi Review Console (target state; weekly review, 6 April 2027)
+
+
+        Karyasiddhi                 కార్యసిద్ధి              Review Room • RMC Commissioner’s office • Tue 6 Apr 2027                                    TE | EN
+
+
+
+      Works            Evidence            Delay radar            Vendors & SLA            Assets          Review pack              Map
+
+
+       284                               97%                          9                             21,460                             12
+       priority works in register        sealed evidence this week    works at Red                  assets tagged so far               milestones due in 14 days
+
+
+                                                                                                                                                          RED 71
+       ID           Work                                   Plan           SPI   Delay score Last          W-0142 • Kotilingala steps
+                                                                                                   100%
+                   Kotilingala ghat steps, phase 2                                                              plan
+      W-0142                                              68 / 52%     0.76     RED 71      9d
+                   KTL-C04 • contractor C-17
+
+
+                   Nagara 3 drinking-water line
+      W-0215                                              55 / 47%     0.85     AMBER 44    4d
+                   NGR3-W1 • contractor C-08                                                                                                  actual, then forecast
+
+                   Compartment 21 approach lighting                                                   0
+      W-0198                                              62 / 58%     0.94     AMBER 33    1d                                        today            need-by
+                   C21-L1 • Electrical wing
+                                                                                                          Why RED: reasons shown                 ఆలస్యం ప్రమాదం
+                   Pushkar ghat approach road
+      W-0087                                              81 / 79%     0.98     GREEN 14    2d            • Behind plan, SPI 0.76                                +30
+                   PSK-R02 • contractor C-03
+                                                                                                          • Slipping 3.1 points a week for 4 weeks               +18
+                                                                                                          • No sealed evidence for 9 days                        +12
+                   Ghat 17 changing rooms
+      W-0231                                              40 / 41%     1.02     GREEN 9     3d            • Float left before need-by: 2 weeks                   +11
+                   G17-F2 • contractor C-11
+                                                                                                          Forecast finish 28 May (P80: 9 Jun); need-by 15 May
+
+       Showing 5 of 284 • sorted by delay score • all departments                                          Evidence          Drone flight            Draft notice
+
+
+
+
+   Target future-state mock; works, contractors, Place IDs and figures are synthetic placeholders.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                                  6
+                                                                      PeopleWave | Karyasiddhi Proposal
+
+
+
+
+Works register: one list, one plan, one truth
+Every priority work in RMC scope gets one record: Pushkara Place ID and boundary (from
+PS-09), department, sanction and agreement value, contractor, need-by date, and a short
+milestone plan built from templates per work type (ghat steps, roads, water lines, lighting,
+toilet complexes, changing rooms), so engineers fill in dates rather than write schedules. Each
+milestone carries a weight and an evidence rule, for example “photo point 3 shows all treads
+laid” or “pressure-test checklist passed”. Existing schedules import from spreadsheets or
+Primavera/MS Project exports; CFMS and e-procurement references are linked read-only,
+subject to approval. (Serves Problem-Solution Alignment.)
+
+Sakshi: tamper-evident site evidence
+Sakshi (సాక్షి , “witness”) is the site app. Photos are taken only through the app’s camera, at fixed,
+numbered photo points so that week-on-week views compare like with like. Each item is sealed
+on the phone with a hash, satellite time and position, and the work’s ID, then chained to the
+previous item; the server checks it against the work boundary and flags recycled or out-of-place
+photos (Section 6). Inspection and quality checklists run in ODK Collect; third-party inspection
+reports upload as sealed PDFs; for large works, fortnightly drone flights produce orthomosaics
+and volume estimates. (Serves Innovation & Originality; Technical Feasibility.)
+
+Delay radar: early, explainable warning
+Each week Karyasiddhi compares earned progress with the plan, the trend of the last four
+weeks, evidence freshness, float left before the need-by date and the contractor’s record on
+other works, and produces a 0–100 delay score with the reasons in plain words (Exhibit B). It is
+a points table, not a black box: an engineer can see why a work is Amber and what would turn
+it Green (Section 6). (Serves Innovation & Originality; Expected Impact.)
+
+Review room and weekly pack
+The Commissioner’s and Collector’s weekly review pack (Red and Amber works with reasons,
+milestones due, before-and-after photos, drone views, department summaries) is generated
+from the records in minutes, in Telugu and English. Decisions taken in the meeting (notice,
+extra crew, re-sequencing) are logged against the work with an owner and a due date, and
+reappear the following week. (Serves Expected Impact; Implementation Readiness.)
+
+Seva desk: vendors and service levels
+For the event, each service contract ( సేవ, “service”) is entered with its units, locations and SLA
+terms: toilets, tents, light towers, generators, barricades, cleaning crews, water tankers. On
+deployment day every unit is checked in by tag scan and checklist at its Place ID; crews are
+recorded as headcounts attested by the vendor supervisor and the RMC sector officer. Faults
+from patrols, sector officers, other tracks (PS-06 toilet status, PS-07 cleanliness) or the ICCC
+become tickets with clocks, escalation steps and a draft penalty entry that an officer approves
+or waives (Section 6). (Serves Problem-Solution Alignment; Expected Impact.)
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                7
+                                                                                                   PeopleWave | Karyasiddhi Proposal
+
+
+
+
+Asset ledger: tag, deploy, maintain, retrieve
+Every movable asset, owned or hired, gets a durable QR tag (QR plus NFC for high-value
+items): generators, light towers, pumps, barricades, CCTV poles, signage, PA sets. The ledger
+knows where each item should be, who holds it, when it was last seen and its open tickets.
+After the event, depots scan items back in and Karyasiddhi produces a reconciliation by vendor,
+place and asset class, with every gap traced to its last scan (Section 6). (Serves Sustainability;
+Cost-Effectiveness.)
+
+Offline-first operation and post-event continuity
+Sites on the river bank and crowded event days both have weak networks. The app seals,
+queues and checks evidence offline and syncs when it can; tag scans and checklists work offline;
+vendor desks have printed QR checklists and a structured SMS fallback. After Pushkaralu
+the register continues as RMC’s capital-works monitor and the asset ledger as its register of
+movable municipal assets, reused for Maha Shivaratri, Karthika masam and other festivals
+(Section 9). (Serves Implementation Readiness; Sustainability.)
+
+
+      Exhibit C | Thirty-Six Minutes at 2 a.m. (synthetic lighting fault, Compartment 21 approach)
+
+                   Night patrol scans tag LT-0417 on the C21 approach: lamp out. Ticket T-5531
+    02:10                                                                                                     Tag scan
+                   opens as critical; contract SLA: restore within 60 minutes.
+
+                   The vendor’s duty supervisor gets the ticket by app and SMS with Place ID, Plus
+    02:11                                                                                                     Notified
+                   Code and photo; the ICCC tile turns amber.
+
+                   The supervisor acknowledges. The ledger shows the nearest spare light tower
+    02:14                                                                                                     Acknowledged
+                   and generator at the Nagara 4 depot, 1.2 km away by the service road.
+
+                   The sector officer decides to post two volunteers with hand lamps on the dark
+    02:17                                                                                                     Officer
+                   stretch. Karyasiddhi records the decision; it does not make it.
+
+                   The technician arrives; his tag scan inside the geofence proves presence. The
+    02:31                                                                                                     On site
+                   fault is in the generator’s fuel line, so spare G-0233 is sent from the depot.
+
+                   G-0233 is scanned into position and G-0118 out for repair; the custody chain for
+    02:43                                                                                                     Asset swap
+                   both is logged.
+
+                   Lamp restored. A sealed after-photo closes the ticket in 36 minutes, within the
+    02:46                                                                                                     Restored
+                   SLA; the ICCC tile returns to green.
+
+                   Daily SLA report: vendor V-06 had 41 tickets and 2 breaches. Penalty entries
+    08:00                                                                                                     Review
+                   are drafted with evidence for officer review, and the vendor can respond.
+
+                    36 minutes from fault to restoration; target: every SLA breach acted on within 2 hours, and
+                    critical lighting within its contract time.
+
+
+   Synthetic scenario; tags, tickets, vendors, distances and times are placeholders for illustration.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                             8
+                                                                                                  PeopleWave | Karyasiddhi Proposal
+
+
+
+
+           SECTION 5
+
+  5       Technical Architecture
+
+
+Karyasiddhi is a small system on purpose: five services on one common core, built from mature
+open-source components and open standards. Devices capture and seal evidence offline; a core
+in the AP State Data Centre or state cloud holds the register, the evidence ledger and the SLA
+and asset engines; an integration layer speaks the Pushkara Interop Profile. No edge server is
+needed: Seva desk tablets work offline for a full shift (Exhibit D).
+
+
+      Exhibit D | Karyasiddhi Architecture (devices, core, integration; controls on the right)
+
+
+                                      CAPTURE CHANNELS                                                          HOSTING
+          Sakshi site app • ODK checklists • drone flights • QR and NFC tag scans                          AP State Data Centre
+         web console • schedule imports • vendor app and SMS • inspection uploads                          or state cloud, in India
+
+
+               FIELD DEVICES                               DRONE PROCESSING
+                                                                                                                  RBAC
+          seal on capture • offline queue                   orthomosaic • surface model
+                                                                                                         role, department, contract
+             GNSS time • device key                           volumes • sealed outputs
+
+
+                                          API GATEWAY                                                        ENCRYPTION
+                      OIDC sign-in • device binding • rate limits • request signing                         TLS 1.3 • AES-256
+
+      CORE SERVICES (stateless containers)
+
+
+         WORKS              EVIDENCE            DELAY               SLA               ASSETS                  AUDIT LOG
+          register               verify           score             tickets             ledger             append-only, chained
+         milestones             ledger           explain          escalation          reconcile
+
+
+
+
+                                                DATA                                                       TIME-STAMPING
+         PostgreSQL + PostGIS • event stream • Object Lock store • sealed daily root                      RFC 3161 • public root
+
+
+                                          INTEGRATION                                                      CERT-In READY
+         OpenAPI 3.1 • CloudEvents • OGC API Features • review packs (PDF, CSV)                             180-day logs • NTP
+
+
+
+           ICCC                OTHER TRACKS           STATE SYSTEMS             VENDORS                         EXIT KIT
+       PS-10 screens            PS-06 • 07 • 09        CFMS • e-proc            app • SMS                  export • IaC • source
+
+
+                      Logical architecture; component choices are open-source defaults that RMC’s IT team may substitute.
+
+
+
+
+ Layer                     Components (open source or open standard; licence in brackets)
+ Devices                   Kotlin Android app (Apache-2.0 toolchain) with CameraX capture, hardware-backed
+                           Android Keystore signing and an SQLCipher store (BSD-style); ODK Collect (Apache-2.0)
+                           for checklists; Headwind MDM community edition (Apache-2.0) for kiosk mode and remote
+                           wipe; rugged NFC phones and tablets from established OEMs
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                 9
+                                                                             PeopleWave | Karyasiddhi Proposal
+
+
+
+
+ Layer               Components (open source or open standard; licence in brackets)
+ Web and maps        SvelteKit console (MIT); MapLibre GL JS (BSD-3) with OpenStreetMap data (ODbL,
+                     attributed) and PMTiles (BSD-3) offline tiles; Place IDs from PS-09 over OGC API Features
+ Core services       Five Python services on k3s (Apache-2.0); Flowable (Apache-2.0) for SLA timers and
+                     escalation workflows; Keycloak (Apache-2.0) for OIDC, roles, MFA and device binding
+ Data                PostgreSQL (PostgreSQL licence) with PostGIS (GPL-2.0); NATS JetStream (Apache-2.0)
+                     event stream; Ceph RGW (LGPL) object store with S3 Object Lock in compliance mode
+                     (Ceph)
+ Evidence            SHA-256 hashes, ECDSA P-256 device signatures, a Merkle log with a daily root
+                     time-stamped under RFC 3161 (IETF) by an RMC-run time-stamp authority (OpenSSL 3,
+                     Apache-2.0); optional C2PA Content Credentials, an open provenance standard (C2PA),
+                     written with the c2pa-rs library (MIT or Apache-2.0, GitHub)
+ Drone and           OpenDroneMap (AGPL-3.0, run unmodified as a separate tool) for orthomosaics and surface
+ imagery             models; GeoServer (GPL-2.0) to serve them as WMS; QGIS (GPL-2.0) for engineers’ desktop
+                     checks
+ Reports             Apache Superset (Apache-2.0) dashboards; review packs rendered to PDF and CSV
+ Operations          Prometheus (Apache-2.0); Grafana (AGPL-3.0, self-hosted unmodified); Wazuh (GPL-2.0)
+                     SIEM; Trivy and OWASP ZAP (Apache-2.0) scanning; OpenTofu (MPL-2.0) and Ansible
+                     (GPL-3.0) as infrastructure as code
+ Messaging           DLT-registered SMS (open fallback, any provider); WhatsApp Business utility templates
+                     (proprietary, optional; SMS and the app carry every message if it is unavailable)
+
+
+
+Sovereign deployment and graceful degradation
+Sovereign by default. Production, DR and staging run in the AP State Data Centre or a state
+cloud, as RMC directs. RMC owns the tenancy, the encryption and signing keys and the
+administrator accounts; PeopleWave works through an RMC-approved bastion with multi-
+factor sign-in, and every session is logged. Capacity: we load-test at five times the planning
+load of Section 3, targeting under 3 seconds to verify an uploaded item, under 60 seconds from
+fault scan to vendor notification and at least 99.5% core availability (TARGET).
+
+ Condition                   What keeps working                        Fallback
+
+ No signal on site           Capture, sealing, geofence check and      Queue uploads on reconnect; seal
+                             checklists on the phone                   order proves capture time
+ Core or link down           Tag scans, tickets and checklists on      Structured SMS to the duty desk;
+ during the event            desk tablets for a full shift             printed QR checklists
+ Drone grounded              Fixed photo points and ODK                Fly at the next window; score notes
+ (weather, airspace)         checklists                                the gap
+ ICCC (PS-10) not            Karyasiddhi’s own dashboard on an         Same events replayed when the
+ ready                       ICCC screen                               ICCC connects
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                        10
+                                                                                                          PeopleWave | Karyasiddhi Proposal
+
+
+
+
+          SECTION 6
+
+  6       Evidence, Delay Scoring, SLA & Asset Logic
+
+
+The four engines are deliberately plain: sealing that any auditor can check, a points table that
+any engineer can read, contract clauses turned into timers, and a ledger that counts what went
+out and came back.
+One data model, keyed by place. Works have milestones, milestones have evidence items;
+contracts have SLA clauses, deployments and tickets; assets have tags, movements and tickets.
+Every record carries a Pushkara Place ID, so all of them line up on one map and one ICCC
+screen, and CFMS and tender numbers are stored as read-only references.
+
+Evidence integrity: sealed where it is captured
+A photo is only useful in a review, an audit or a dispute if nobody can doubt when and where
+it was taken and that it is unchanged. Sakshi therefore seals each item on the phone before it is
+ever shown or shared, and the server adds independent checks (Exhibit E). The seal proves
+integrity (any change to the file or its metadata is detectable) and order (each item is chained
+to the one before). The checks raise doubt flags, which an engineer reviews; a flag is never an
+automatic rejection.
+
+
+      Exhibit E | Sealed Site Evidence (capture, seal, verify, publish)
+
+
+                                                                                   Doubt checks (flag to engineer)
+       Sakshi • W-0142                      1 SEAL ON THE PHONE
+                                                                                   ! Outside the work boundary from PS-09
+
+       Photo point 3 of 5                      SHA-256 of image and metadata;      ! Satellite time and phone clock disagree
+       Kotilingala ghat steps, phase 2         signed with a hardware-held de-     ! Mock-location or developer mode detected
+                                               vice key; chained to the previous
+            align with last week                                                   ! Near-duplicate of an earlier photo (perceptual hash)
+                                               item’s hash
+                                                                                   ! Same image used on another work
+
+                                                                                   ! View does not match the photo point
+                                             2 VERIFY ON UPLOAD
+                                                                                   ! Gap since the last sealed item at this point
+
+                                               Signature and chain intact; seal    ! Upload long after capture without offline reason
+                                               time vs upload time; device and
+          GNSS ±4 m • inside boundary                                              flags explain; engineers decide
+                                               user enrolled for this work
+          time from satellites
+
+       ఫోటో తీయండి          फ़ोटो लें                                              Anyone can verify
+                                             3 PUBLISH THE ROOT
+                                                                                   An auditor recomputes the file’s hash, follows its Merkle path to the
+       Queued offline: 3 • sealed                                                  published daily root and checks the time-stamp token. One changed
+       No gallery uploads allowed              Daily Merkle root, RFC 3161         pixel or field breaks the path. Optional C2PA credentials carry the
+                                               time-stamp, posted where any-       same claims inside the file.
+                                               one can see it
+
+
+
+                      Schematic; Sakshi screen, codes and checks shown are illustrative; thresholds are tuned in the pilot.
+
+
+
+
+What sealing does not prove. A seal cannot show that a photo shows the right thing. That
+is why evidence rules use fixed photo points, ODK checklists with measurements, random
+spot-checks by RMC engineers and, for large works, drone flights at a resolution of a few
+centimetres per pixel, which make re-use or staging hard and expensive. Satellite time and
+position can be spoofed with special equipment; the seal makes such an attempt detectable
+after the fact through the device’s chain, but Karyasiddhi does not claim it is impossible.
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                      11
+                                                                                                                                  PeopleWave | Karyasiddhi Proposal
+
+
+
+
+Progress and the delay score
+Progress is earned: a milestone counts only when its evidence rule is met, and the work’s
+earned value is the sum of the weights of met milestones plus measured partial progress
+(for example, metres of pipe laid, from the checklist). The schedule performance index is
+SPI = earned/planned at today’s date. The delay score adds six transparent factors, capped so
+that no single factor can turn a work Red on its own except severe slippage:
+
+ Factor                                            Measure (planning values, calibrated in the pilot)                                                                    Max
+                                                                                                                                                                        points
+ Behind plan                                       0 points at SPI ≥ 0.95, rising linearly to the maximum at SPI 0.70                                                        35
+ Trend                                             Slope of SPI over the last four weekly readings; only a falling trend scores                                              20
+ Float                                             Weeks of float left before the need-by date, against the remaining critical                                               15
+                                                   milestones
+ Evidence freshness                                Days since the last verified item against the work’s rule (usually 7 days)                                                15
+ Contractor record                                 Late-milestone share on the firm’s other works, shrunk to the programme                                                   10
+                                                   average when few are known
+ Open quality issues                               Failed checklist items not yet closed                                                                                      5
+
+ Bands                                             Green below 30 • Amber 30–59 • Red 60 and above                                                                           100
+
+Forecast. The forecast finish projects the remaining earned value at the median weekly rate
+of the last six weeks, with a P80 date from the spread of those rates; the console shows both
+against the need-by date. Exhibit F shows why this matters: on a synthetic work, the score
+turns Amber five weeks before the milestone review would have noticed the slip.
+
+
+                  Exhibit F | Delay Radar on One Work (synthetic ghat-steps work, weekly readings)
+
+                          100
+                                                                                                                      slip noticed at the
+                                                   planned                                                        milestone review, week 11
+                                                                                                      first Red
+                           80             earned (sealed evidence)
+                                                                                                       week 9
+    earned progress (%)
+
+
+
+
+                                                   forecast               first Amber
+                                                                             week 6
+                           60
+
+                                                                                               5 weeks earlier
+                           40
+
+
+                           20                                                                                                     milestone “half the treads”, due week 10
+
+
+
+                            0
+                                      4        5        6      12    24       37        46       55      62         66       69       70        71      delay score
+
+                                0             2                 4             6                  8                  10                12                14                   16
+
+                                                                                             week of 2027
+
+
+                                    Synthetic data for illustration; the lead time achieved in practice is measured in the pilot (Section 11).
+
+
+
+
+SLA engine: contract clauses as clocks
+Each contract’s service levels are entered as rules (response time, restoration time, cleaning
+frequency, units on duty), and each ticket runs a Flowable workflow with clocks and a ladder.
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                                              12
+                                                                                                                      PeopleWave | Karyasiddhi Proposal
+
+
+
+
+The times below are planning examples; the real values come from each contract, set by the
+department.
+
+ Level        Trigger (example: lighting)                                     Who is told, and what happens
+ L0           Ticket opens from a scan, check, officer                        Vendor supervisor by app and SMS; ICCC amber
+              or track
+ L1           Not acknowledged within 15 min                                  Vendor manager and sector officer; nearest spare shown
+ L2           Not restored at half the SLA time                               Nagara officer; spare dispatch offered for approval
+ L3           SLA time exceeded                                               Breach logged; penalty entry drafted; ICCC tile red
+ L4           Twice the SLA time exceeded                                     Commissioner’s duty officer; decision recorded
+
+Penalty entries are drafts: the officer confirms, reduces or waives each with a reason, the vendor
+sees the evidence and can respond, and the confirmed log goes to billing in CFMS.
+
+Asset lifecycle and reconciliation
+Each asset moves through a small set of states, and every move is a scan by a named custodian
+at a Place ID (Exhibit G). Each evening, the ledger compares where items should be with where
+they were last scanned and lists the gaps for the next patrol. After the event, depot scans close
+the loop and the reconciliation report shows, for every class, vendor and place, what went out,
+what came back and the last known position of anything missing.
+
+
+       Exhibit G | Asset Tag and Lifecycle (one tag, seven states, one reconciliation)
+
+      Asset tag (schematic)                                       Lifecycle (every arrow is a scan)
+               రాజమహేంద్రవ రం నగరపాలక సంస్థ
+                                                                      RECEIVED                   TAGGED                  DEPLOYED                 IN SERVICE
+                                                                        depot                     linked                  Place ID                 daily check
+
+                                  LT-0417
+                                  Light tower
+                                  Vendor V-06 • NFC               missing at the evening count:
+                                                                                                RECONCILED               RETRIEVED                  TICKET
+                                  దొరికితే తిరిగి ఇవ్వండి         patrol task at the last scan
+                                                                                               returned, stored           depot scan              repair, swap
+                                                                  point
+                                  मिलने पर लौटाएँ           NFC
+
+
+
+      UV-resistant, weatherproof label or plate; short code         Reconciliation, day 14 after the event
+      printed for manual look-up; no personal data                  Class                       Out           Back        Gap      Last known position
+
+                                                                    Light towers                120           120         0        –
+
+                                                                    Generators                  85            84          1        C14, 2 Jul, ticket open
+
+                                                                    Barricades                  6,400         6,318       82       61 at Nagara 2 yard
+                                                                    Signage                     1,900         1,861       39       patrol list issued
+                                                                    Recovered 8,383 of 8,505 (98.6%); 61 more located, to be scanned in
+
+
+
+                        Schematic tag; the QR pattern is decorative, and the codes and counts are synthetic placeholders.
+
+
+
+
+Evaluation methodology
+There is no data before the pilot, and we will not pretend otherwise. Evidence checks face a
+red-team set of altered, re-used and out-of-place photos; the delay score is back-tested against
+the dates review meetings recorded each slip; SLA and asset engines are tested in drills and
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                            13
+                                                                  PeopleWave | Karyasiddhi Proposal
+
+
+
+
+at Maha Shivaratri. Beyond the pilot KPIs (Section 11) we report Red precision (share of Red
+works that go on to miss a milestone, TARGET ≥ 70%), first-attempt tag read rate (≥ 98%) and
+fault-to-vendor notification time (≤ 60 s), with sample sizes, and recalibrate the weights before
+scale-up. What the engines will not do. No automated penalties, payment holds or blacklisting;
+no facial recognition, biometric attendance or tracking of people; no ranking of firms outside
+their RMC works. All targets are TARGETs.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                           14
+                                                                            PeopleWave | Karyasiddhi Proposal
+
+
+
+
+         SECTION 7
+
+  7      Field Operations, Users & Accessibility
+
+
+Karyasiddhi succeeds only if the people on site find it quicker than what they do today. Every
+role gets one short workflow on a phone or tablet, in Telugu first, with Hindi and English for
+crews from other states, and nothing that has to be typed twice.
+
+ Role                          What they do in Karyasiddhi                                Device
+
+ Site engineer (RMC or         Weekly photo points and checklists; milestone claims       Field kit (phone)
+ department)                   with evidence
+ Contractor’s                  Sees own works and flags; answers flags; uploads          Own phone
+ representative                evidence marked “contractor-supplied”                     (app)
+ Quality and third-party       ODK checklists with measurements; sealed inspection        Field kit or own
+ inspectors                    reports
+ Executive and                 Approve milestones; review Amber and Red works;            Console
+ Superintending                assign actions
+ Engineers
+ Commissioner,                 Weekly review room; decisions logged with owner            Console
+ Collector, review chairs      and date
+ Vendor supervisor             Check in units; acknowledge and close tickets; crew        Own phone or
+                               headcount                                                  desk tablet
+ RMC sector officer            Attest deployments; decide on breaches and penalty         Field kit
+                               drafts
+ Depot keeper                  Receive, tag, issue, retrieve and reconcile assets         Depot kit
+ Night patrol                  Scan assets on the patrol route; report faults             Field kit
+ ICCC operator (PS-10)         Watch readiness, SLA and asset tiles; drill down by        ICCC screen
+                               role
+
+Photo points make evidence comparable. At the start of each work, the engineer and Peo-
+pleWave mark three to five photo points with painted pegs carrying a small QR plate. Sakshi
+shows last week’s frame as a ghost overlay, so each new photo is taken from the same place and
+angle, and the reviewer can flip between weeks. Big buttons carry the action in the user’s lan-
+guage (ఫోటో తీయండి, फ़ोटो लें ); crew headcounts use one screen ( हाज़िरी दर्ज करें , “record attendance”),
+entered by the supervisor and confirmed by the sector officer. Remarks can be voice notes, kept
+as audio; no speech processing is needed.
+During the event. Each Nagara has a Seva desk where vendors check units in and out and where
+tickets are coordinated; each Nagara depot holds spares and handles tagging and retrieval;
+night patrols scan the assets on fixed routes so that the evening count compares expected and
+seen items (Exhibit H). Works plaques with a public QR code at every site show the work’s
+name, agency, need-by date and status, as a transparency board that reads from the public tier
+only.
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                        15
+                                                                                                                                   PeopleWave | Karyasiddhi Proposal
+
+
+
+
+      Exhibit H | Deployment Layout (typical compartment during the event; schematic, not to scale)
+
+                              to state cloud and ICCC
+                                                                                                                                            Legend (all tagged)
+                                                                                                                                                  Light tower (QR +
+                                                                                                                                                  NFC)
+
+
+
+
+                                                             approach from Nagara
+       Nagara asset depot          ఆస్తు ల గిడ్డ ంగి                                            Seva desk             తనిఖీ కేంద్రం
+       tagging • spares • issue and retrieval                                                   vendor check-in • tickets • crew                  Generator set
+       scans • reconciliation                                                                   headcounts
+
+                                                                                                                                                  Toilet unit,
+                                                                                                      పని వివరాలు                                 vendor-supplied
+                                     spares run                                                       W-0142 • status by QR
+                                                                                                                                                  Drinking-water point or
+                                                                                                                                                  pump
+
+                                                                                    ghat road                                                     Barricade run (QR per
+                                                                                                                                                  panel set)
+
+              Compartment n − 1                         Compartment n                                    Compartment n + 1
+                                                                                                                                                  CCTV pole (PS-01
+                                                                                                                                                  asset)
+
+
+                                                                                                                                                  Night patrol route
+
+
+                                                                                                                                                  Scan checkpoint
+
+
+                                                                                                                                                  Works plaque with
+                                                                                                                                                  public QR
+
+
+                                                                                                                                                  Depot / Seva desk
+      River Godavari
+
+
+
+
+                Schematic only; actual depot, desk, asset and route positions will be fixed with RMC and the PS-09 GIS layer.
+
+
+
+
+Field kit and hardening. Rugged Android phones with NFC and a power bank for engineers,
+inspectors and patrols; LTE tablets for Seva desks and depots; a durable label printer at each
+depot; UV-resistant polyester labels for barricades and signage and riveted or bonded plates
+with NFC for generators, light towers, pumps and CCTV poles, chosen through a sun, rain and
+wash test before the pilot. Devices run in kiosk mode under device management, with remote
+wipe.
+Training and drills. Train-the-trainer sessions for RMC master trainers; a 60-minute hands-on
+module for site engineers and inspectors, 45 minutes for vendor supervisors and Seva desk
+staff, and 30 minutes for patrols and depot keepers, in Telugu with Hindi and English material.
+Two drills before scale-up: a tag-out day that issues and scans a full compartment’s assets, and a
+retrieval drill that reconciles them back into the depot. Bilingual SOP cards cover photo points,
+milestone claims, unit check-in, ticket handling, penalty review, retrieval and offline mode.
+Accessibility-aligned. Large touch targets and high-contrast screens for outdoor glare; colour
+always paired with a word or icon (“RED 71”, not just red); voice-note remarks for users who
+prefer not to type; the web console designed to GIGW 3.0 and WCAG 2.1 AA. Full conformance
+needs manual testing with assistive technologies and expert review, which we will commission
+before scale-up.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                                       16
+                                                                               PeopleWave | Karyasiddhi Proposal
+
+
+
+
+         SECTION 8
+
+  8      Privacy, Security & Compliance
+
+
+Karyasiddhi is about things, not people. The personal data it holds belongs to officials and
+firms’ staff and, incidentally, anyone in a site photo: collect only what the work needs, show it
+only to those who need it, keep it only as long as the record requires.
+Lawful basis (design alignment, not legal advice; RMC’s legal team to confirm). Accounts,
+sign-ins and the authorship of evidence for officials and contracted staff are processed for the
+State’s functions and for employment and contract purposes, which align with the legitimate
+uses in s.7 of the Digital Personal Data Protection Act 2023 (Gazette); vendor supervisors
+and contractors’ representatives receive a short notice in their language when they first sign
+in. The DPDP Rules 2025 set out notice, security safeguards, breach intimation and retention
+duties (PIB; MeitY); most substantive Rules take effect around May 2027, before the event, and
+Karyasiddhi applies them from the pilot.
+
+ Data item                     Purpose and who can see it                                Kept until (proposed)
+ User accounts (name, role,    Sign-in, accountability; administrators and supervisors   Account closure, then
+ mobile, department or                                                                   audit period
+ firm)
+ Evidence authorship and       Proves who recorded what, where; reviewers of that        With the works record
+ capture position              work
+ Incidental people in site     None intended: framing guidance; public views show        With the works record;
+ photos                        work photos only after review                             never published
+                                                                                         unreviewed
+ Crew headcounts               SLA compliance; vendor, sector officer, contract          With the contract
+                               manager                                                   record
+ Contractor and vendor         Delay score input and SLA history; RMC officers and       With the contract
+ performance records           the firm itself                                           record
+ Security and audit logs       Investigation and CERT-In compliance; security team       ≥ 180 days; longer
+                                                                                         where the Rules require
+
+What Karyasiddhi does not collect. No biometric or face-based attendance; no Aadhaar
+numbers; no continuous location of any person (positions are stored only with a photo or scan);
+no tracking of pilgrims. Crew attendance is a headcount attested by two people. Optional
+blurring of incidental faces in photos chosen for public display is detection only, with no
+recognition or templates, and only if RMC approves it.
+Security. Role-, department- and contract-scoped access with MFA for officers; device binding,
+kiosk mode and remote wipe; TLS 1.3 and AES-256 at rest, with signing and encryption keys
+under RMC’s control; evidence objects under Object Lock so that not even an administrator can
+alter them during the retention period; an append-only, hash-chained audit log of every view,
+approval and penalty decision; and VAPT by a CERT-In-empanelled auditor before the pilot
+and before scale-up. Logs are kept for 180 days, clocks synchronise to NIC or NPL servers and
+incidents are reported to CERT-In within six hours, per its 2022 Directions (CERT-In).
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                            17
+                                                                               PeopleWave | Karyasiddhi Proposal
+
+
+
+
+Sector rules. Drone flights follow the Drone Rules 2021, under which the Digital Sky airspace
+map shows green, yellow and red zones, no permission is needed in green zones up to 120 m,
+and DGCA issues remote pilot licences (PIB). Every flight plan is checked against the airspace
+map and flown by a licensed pilot of an empanelled operator, and no flights are made over
+crowds during the event. Money stays in CFMS: Karyasiddhi never approves a bill or a payment;
+its penalty log is an input to the CFMS maker-checker-approver flow, and contract terms, not
+software, decide penalties.
+
+Compliance with concept-note §10
+
+
+ §10 requirement                Karyasiddhi position                                         Documented
+                                                                                             before
+                                                                                             deployment
+ Data-protection and            DPDP Act and Rules; CERT-In Directions; AP                   Privacy note,
+ cybersecurity compliance       government IT norms as advised by RMC                        security plan, VAPT
+                                                                                             report
+ Collection limited to          Things first; minimal personal fields; headcounts, not       Data inventory,
+ legitimate needs               identities; published schedule                               retention schedule
+ No facial recognition or       No facial recognition, biometric attendance or tracking of   Signed design
+ intrusive processing           people; optional face blurring only with approval            statement,
+ without explicit approval                                                                   configuration audit
+ Open standards,                OpenAPI 3.1, CloudEvents, OGC API Features, OIDC,            API documentation
+ documented APIs                RFC 3161, C2PA (optional)                                    and sandbox
+ Data ownership                 RMC owns all data, evidence and the published roots;         Data processing
+                                PeopleWave processes on RMC’s instructions                   agreement
+ Software and IP rights         PeopleWave retains platform IP, as the challenge terms       Licence agreement
+                                provide; RMC gets a perpetual, royalty-free licence for
+                                RMC and AP government use, and source by handover
+                                or escrow
+ Licensing                      OSI-licensed components; copyleft tools used                 Software bill of
+                                unmodified as separate services; no per-user licences        materials
+ Hosting and access             AP State Data Centre or state cloud in RMC’s tenancy;        Hosting plan, access
+                                role matrix, MFA, bastion-only vendor access, logged         matrix
+                                break-glass
+ Backups                        Encrypted daily backups, continuous log archiving,           Backup and DR
+                                second-site copy; restore drills; recovery point ≤ 15 min,   runbook
+                                recovery time ≤ 4 h (TARGET)
+ Incident response              24x7 on-call through the event; CERT-In reporting within     Incident plan,
+                                six hours; breach intimation as the DPDP Rules require       contact tree
+ Exit and handover              Export in open formats, infrastructure as code, source,      Exit plan
+                                signing-key custody and runbooks to RMC; certified
+                                deletion of vendor copies
+ DPIIT recognition              To be furnished before any work order, if required           Certificate, when
+                                                                                             issued
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                              18
+                                                                              PeopleWave | Karyasiddhi Proposal
+
+
+
+
+         SECTION 9
+
+  9      Integration, Interoperability & Sustainability
+
+
+Karyasiddhi is one part of RMC’s command-and-control environment, not another silo. It speaks
+the Pushkara Interop Profile, a short, open, vendor-neutral profile shared by all PeopleWave
+entries and open to any team, so RMC can combine the winning solutions of different teams
+without custom glue:
+ ■ Place IDs: one gazetteer of Pushkara Place IDs (Nagara, compartment, ghat, facility, asset,
+   junction), published by PS-09 as GeoJSON and OGC API Features, with Plus Codes as a
+   fallback for ad-hoc points. Every work, unit and asset in Karyasiddhi has a Place ID.
+ ■ Events: CloudEvents 1.0 JSON envelopes on a message bus or signed webhooks, with types
+   such as in.gov.ap.rmc.pushkaralu.works.sla.breached.v1.
+ ■ Alerts: CAP 1.2 for any alert meant for the public or other agencies, compatible with NDMA’s
+   SACHET (PIB); Karyasiddhi’s alerts are internal, so it uses CAP only for public notices such
+   as a closed approach.
+ ■ APIs: OpenAPI 3.1 REST, OAuth2/OIDC client credentials through RMC’s Keycloak, JSON,
+   ISO 8601 times in IST with offset.
+ ■ Privacy tiers on every event (public, aggregate, operational, personal); Karyasiddhi
+   emits no personal events.
+ ■ Health: every service exposes /health and a heartbeat event, so the ICCC can show system
+   status.
+
+ Event type (suffix of                   Consumers       Tier          Example payload fields
+ ...pushkaralu.)
+ works.work.progress.v1                  PS-10, PS-09    operational   workId, placeId, plannedPct, earnedPct,
+                                                                       spi, score, band, needBy
+ works.work.status.v1                    PS-04,          public        workId, placeId, name, agency, status,
+                                         plaques                       needBy
+ works.milestone.flagged.v1              PS-10           operational   workId, milestoneId, band, reasons[],
+                                                                       forecastP80
+ works.evidence.root.v1                  public          public        date, merkleRoot, itemCount, tsaToken
+ works.deployment.verified.v1            PS-10, 06, 07   operational   contractId, unitClass, placeId, units,
+                                                                       verifiedBy
+ works.ticket.opened.v1 /                PS-10, PS-02    operational   ticketId, assetId, placeId, severity,
+ .closed.v1                                                            slaDue, level
+ works.sla.breached.v1                   PS-10           operational   contractId, ticketId, minutesOver, clause,
+                                                                       draftPenalty
+ works.asset.status.v1                   PS-10, PS-09    operational   assetId, class, placeId, state, lastScanAt
+ works.reconciliation.summary.v1 PS-10                   aggregate     class, out, back, gap, recoveredPct
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                               19
+                                                                            PeopleWave | Karyasiddhi Proposal
+
+
+
+
+ Track                       What Karyasiddhi exchanges (all through the profile, with any team’s
+                             solution)
+
+ PS-09 GIS                   Place IDs and boundaries in; works, units and asset positions out, so the
+                             facility map shows what exists
+ PS-10 ICCC                  Readiness, SLA, ticket and asset tiles out; ICCC-raised faults in as tickets
+ PS-06 Sanitation            Toilet faults and cleaning-status events in, as SLA inputs; verified toilet
+                             deployments out
+ PS-07 Waste                 Cleanliness and crew-coverage events in, as SLA inputs for cleaning contracts
+ PS-01 Crowd, PS-02          Camera and edge-node health in, as asset tickets; lighting and barricade
+ Emergency                   faults out, so incidents know the context
+ PS-04 Information,          Public works status and closed approaches out; pump and water-point faults
+ PS-08 Water                 in
+
+State systems, read-only. Links to CFMS bills and agreements and to tender records on the
+State e-procurement platform are references, read through approved interfaces or periodic
+exports, subject to RTGS and department approval. Karyasiddhi writes nothing back; until
+approval, engineers enter the agreement number and value once.
+Open source, owned by RMC. Every software component is open source or an open standard,
+with its licence named in Section 5. No component requires a per-user or per-device software
+licence; copyleft components (GPL/AGPL) are used unmodified as separate services, so RMC
+can own and extend all PeopleWave-written code.
+Operations. Before the event, a weekly cadence: Monday evidence sweep, Tuesday review
+pack, follow-up on flags. Through the twelve days, a PeopleWave cell sits at the ICCC around
+the clock with field engineers at the Nagara depots; a daily stand-up reviews SLA and asset
+counts; changes are frozen except security fixes. In July, a retrieval cell runs the depots until
+reconciliation is signed off.
+After the event. The works register continues as RMC’s capital-works monitor for every
+sanctioned work; the asset ledger becomes the register of RMC’s movable assets (pumps,
+generators, light towers, barricades) with maintenance tickets; and the Seva desk is reused
+for Maha Shivaratri, Karthika masam and other festivals. The 2027 records also give the next
+Pushkaralu a baseline for durations, vendor performance and asset losses. Annual cost is in
+Section 12.
+Handover and exit kit. RMC receives, at any time on request and in full at contract end: all
+data, evidence and published roots in open formats (CSV, GeoJSON, Parquet, original images
+with their seals); infrastructure as code (OpenTofu and Ansible) to rebuild the system in its
+own tenancy; the source of PeopleWave-written services, by handover or escrow; custody
+of the signing and time-stamping keys; runbooks, SLA and milestone templates and admin
+credentials; and certified deletion of vendor copies.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       20
+                                                                              PeopleWave | Karyasiddhi Proposal
+
+
+
+
+         SECTION 10
+
+ 10      Implementation Plan & Timeline
+
+
+The plan follows the concept note’s calendar; because works are already under way, Karyasiddhi
+starts on live works in January 2027.
+
+ Date or period            Milestone                    PeopleWave deliverable
+
+ 15 Oct 2026               Launch of the                PS-11 selected; questions prepared
+                           challenge
+ 26 Oct 2026               Clarification session        Questions on works scope, CFMS access, asset
+                                                        inventory, contracts
+ 7 Nov 2026                Last date for                This proposal and supporting material
+                           submission
+ 10 Nov 2026               Pre-screening and            Documents and clarifications on request
+                           validation
+ 12 Nov 2026               Demo and pitch day           Working prototype of the core loop (below)
+ 15 Nov 2026               Results                      –
+ Nov 2026 – Jan 2027       Develop and integrate        Register and Sakshi app (Nov); ledger, delay score,
+                                                        review pack (Dec); go-live, VAPT (Jan)
+ Jan – Mar 2027            Works pilot on live          40 priority works; weekly evidence, review packs,
+                           works                        drone flights
+ Feb 2027                  Readiness pilot              Tagging and Seva desk at Kotilingala, subject to
+                           preparation                  approval; dry run
+ Maha Shivaratri, 6        Vendor and asset             Tickets, SLA clocks, patrol scans, retrieval and
+ Mar 2027                  readiness pilot              reconciliation
+ Mar – Jun 2027            Evaluate, refine, phase      Pilot report; all priority works; tagging from April;
+                           deployment                   SLA rules per contract; load test, VAPT re-test, drills
+ 26 Jun – 7 Jul 2027       Twelve-day operation         68 compartments, 20 junctions, 10 Nagaras; 24x7 cell
+                           from the ICCC
+ Jul – Aug 2027            Retrieval and                Reconciliation; post-event report; handover to RMC
+                           handover                     IT
+
+
+Pitch-day demonstration plan
+On 12 November, on real devices with synthetic data: (1) create a work from a template with a
+photo point; (2) take a photo offline, show it sealed, reconnect and verify; (3) alter one pixel of
+a copy and show verification fail; (4) re-submit an old photo and show the duplicate flag; (5)
+move the delay score to Amber and generate the review pack; (6) tag a light tower, scan a fault
+and close the ticket with a swap (Exhibit C); (7) show the events and the verified daily root on
+a mock ICCC screen. We will say which parts are prototype, and leave API documentation and
+a sandbox.
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         21
+                                                                           PeopleWave | Karyasiddhi Proposal
+
+
+
+
+         SECTION 11
+
+ 11      Pilot Plan & Success Metrics
+
+
+Status, stated plainly. PS-11 is not one of the five problem statements the concept note schedules
+for the live pilot at the Kotilingala model compartment around Maha Shivaratri, Saturday 6
+March 2027 (ABP Live). As works are already under way, we propose two parts, subject to
+RMC approval and run alongside the current process.
+Part A: works pilot, January to March 2027. Forty priority works in RMC scope (ghat steps,
+roads, water lines, lighting, toilet complexes, including Kotilingala); 20 field kits; weekly
+evidence and review packs; drone flights on six large works; a red-team test of the evidence
+checks and a back-test of the delay score.
+Part B: vendor and asset readiness pilot, Maha Shivaratri. At or near Kotilingala: about 2,500
+temporary assets tagged, one Seva desk and one depot, SLA rules for the area’s toilet, lighting
+and cleaning contracts, patrol scans, and full retrieval and reconciliation afterwards. All figures
+below are TARGETs; RMC finalises acceptance criteria before the pilot.
+
+ Measure                               Pilot target     How measured
+
+ Pilot works with sealed                  100%          Evidence ledger: works with at least one verified
+ evidence every week                                    item per week
+ Delay warning lead time               median ≥ 3       First Amber vs the review meeting that recorded
+                                         weeks          the slip (minutes)
+ Evidence tamper detection                100%          Red-team set of altered, re-used and out-of-place
+                                                        items
+ False doubt flags                        ≤ 5%          Engineer review outcomes on flagged items
+ Review pack preparation                ≤ 15 min        Time from request to approved pack, against the
+ time                                                   measured baseline
+ Field adoption                         ≥ 90% of        Users submitting weekly, from sign-in records
+                                        engineers
+ Units verified on                        ≥ 95%         Seva desk check-ins against contract quantities
+ deployment day
+ SLA breach to corrective                 ≤2h           Ticket timestamps from L3 to first recorded action
+ action
+ Tagged assets retrieved and        ≥ 98% within 14     Depot scans against the deployment register
+ reconciled                              days
+ Core availability                       ≥ 99.5%        Monitoring; devices keep working offline
+
+
+   Go/no-go for scale-up. Every tamper test detected; no open critical or high security finding; the
+   KPIs met or a remediation plan accepted by RMC; engineers and vendor supervisors confirm that
+   Karyasiddhi replaced at least one report they used to prepare; and RMC’s legal and finance teams
+   accept the penalty-log and CFMS hand-off procedure.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                     22
+                                                                         PeopleWave | Karyasiddhi Proposal
+
+
+
+
+         SECTION 12
+
+ 12      Indicative Cost & Commercial Model
+
+
+All figures are indicative; to be refined with the department; exclude GST, and exclude
+civil works, the hire of the temporary assets themselves, electricity and the salaries of RMC
+and department staff. Hardware is sourced from established OEMs and system integrators to
+PeopleWave’s specification, with named partners confirmed before the pilot; unit prices are
+planning assumptions to be replaced by quotations.
+
+ Line item (| lakh)                                                 Pilot (Jan–Mar)         Pushkaralu
+                                                                                          (incremental)
+
+ Kits: pilot 20 field, 1 Seva desk, 1 depot; scale-up 94 field, 9              4.52                21.64
+ Seva desks, 3 depots
+ Spares pool: 8 phones and 2 tablets                                             –                  1.52
+ Asset tags: 2,000 QR and 500 QR+NFC for the pilot; 25,000                     0.70                 8.00
+ and 5,000 for Pushkaralu
+ Works plaques with public QR at |500: 40 for the pilot, 260                   0.20                 1.30
+ more
+ Drone flights by an empanelled operator at |12,000: 24 for                    2.88                14.40
+ the pilot; 120 (15 works, 8 each)
+ Platform configuration, templates and integration (ICCC                       6.00                12.00
+ sandbox; then ICCC, PS-06/07/09, CFMS links, load tests)
+ Security testing by an empanelled auditor (pass-through)                      1.50                 3.00
+ State-cloud hosting: 3 months for the pilot; production, DR                   0.90                 3.00
+ and staging for 5 months
+ SMS and WhatsApp notifications (usage, pass-through)                          0.30                 1.50
+ Training and drills                                                           1.00                 4.00
+ On-site set-up, operations cell, 24x7 support and retrieval                   2.00                10.00
+ cell
+ Subtotal                                                                     20.00                80.36
+ Contingency (10%)                                                             2.00                 8.04
+ Total                                                                        22.00                88.40
+
+
+ Kit                        Contents                                                          Unit cost
+
+ Field kit                  Rugged Android phone with NFC, power bank                         |0.16 lakh
+ Seva desk kit              LTE tablet with rugged case, handheld, 2 power banks,             |0.44 lakh
+                            signage
+ Depot kit                  LTE tablet, 2 handhelds, durable label printer, 1 kVA UPS         |0.88 lakh
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                  23
+                                                                        PeopleWave | Karyasiddhi Proposal
+
+
+
+
+Planning prices: rugged NFC phone or handheld |14,000; LTE tablet with rugged case |20,000;
+power bank |2,000; signage |6,000; durable label printer |25,000; 1 kVA UPS |15,000; polyester
+QR tag |20; QR and NFC plate |60. Pilot and scale-up together give 114 field kits, 10 Seva desks
+and 4 depots. The 94 scale-up field kits cover about 60 engineers and inspectors and 34 night
+patrols (one per two compartments).
+Unit economics. At 8–10 crore footfall the Pushkaralu figure is about 9–11 paise per pilgrim;
+pilot and Pushkaralu together come to |110.40 lakh (|1.10 crore). Set against the works pro-
+gramme, |88.40 lakh is about 0.02% of the |4,026 crore of works, and a planning illustration
+shows the asset side alone can repay it: if temporary and owned movable assets worth |10 crore
+are deployed (an assumption to be replaced by RMC’s inventory), each percentage point of
+recovery is worth |10 lakh.
+Capex-light option. Renting the 94 scale-up field phones for three months (planning rate
+|2,500 a month) replaces |13.16 lakh of purchases with |7.05 lakh of rental, saving |6.11 lakh,
+or |6.72 lakh with contingency: a Pushkaralu total of |81.68 lakh. Where RMC’s policy allows,
+engineers can instead use their own phones with a managed work profile, which removes most
+of the field-kit line; RMC keeps the pilot kits, Seva desk and depot kits either way.
+After the event. The permanent works and asset register costs about |13.00 lakh a year: hosting
+|3.00 lakh, maintenance and support |5.00 lakh, drone flights for major capital works |3.00
+lakh, refresher training |1.00 lakh, notifications |0.50 lakh and replacement tags |0.50 lakh.
+Commercial model. A fixed price for the pilot, with suggested milestones of 40% on go-live
+of the works pilot, 40% on completion of the Maha Shivaratri readiness pilot and 20% on
+acceptance of the pilot report; for scale-up, a fixed price for services with tags, drone flights,
+hosting, notifications and security testing passed through at actuals, and the last 20% tied to
+the signed reconciliation report; afterwards, a cancellable annual maintenance arrangement.
+Funding can combine RTIH pilot support, RMC and departmental budgets, as §9 of the concept
+note envisages.
+
+                          Status quo                             With Karyasiddhi
+
+ Progress                 “% complete” reports and forwarded     Earned progress from sealed,
+                          photos                                 geofenced evidence
+ Delay                    Seen when a milestone date is missed   Explainable score, weeks earlier, with
+                                                                 reasons
+ Vendor services          Paper counts and phone calls           Check-in scans, SLA clocks,
+                                                                 officer-approved penalty log
+ Assets after the         Slow manual counts; unexplained        Reconciliation by class, vendor and
+ event                    losses                                 place, with last scan
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                  24
+                                                                            PeopleWave | Karyasiddhi Proposal
+
+
+
+
+         SECTION 13
+
+ 13      Risks & Mitigations
+
+
+
+ Risk                                  Rating      Mitigation
+
+ Engineers and contractors              High       It replaces the weekly status report and the review
+ see Karyasiddhi as one more                       spreadsheet; two-minute photo-point workflow; review
+ report and do not upload                          chairs use only the pack; adoption tracked weekly
+ Works lack a usable baseline           High       Milestone templates per work type; engineers set dates
+ schedule                                          in one sitting with PeopleWave; score uses float and
+                                                   evidence even where plans are rough
+ Evidence is staged or gamed           Medium      Geofence, near-duplicate and cross-work checks; fixed
+ (photo of another site, old                       photo points; random spot-checks; drone flights on
+ photo)                                            large works
+ Contractors dispute delay             Medium      Points table and reasons visible to the firm; right to
+ scores or penalties                               respond with evidence; officers decide; penalties follow
+                                                   contract clauses only
+ CFMS or e-procurement                 Medium      Read-only links are optional; agreement number and
+ access not approved in time                       value entered once; exports accepted
+ Mobile networks weak on               Medium      Offline sealing and queueing; offline scans and tickets
+ site or saturated at peak                         on desk tablets; SMS fallback; printed QR checklists
+ Tags fade, fall off or are            Medium      Weathering test before purchase; plates riveted on
+ removed                                           high-value items; printed short code and NFC as
+                                                   backup; re-tag with logged link
+ Vendor supervisors do not             Medium      SLA ladder escalates to vendor managers and officers;
+ acknowledge tickets                               acknowledgement times reported daily and linked to
+                                                   contract reviews
+ Scope grows across many               Medium      Start with RMC’s priority works; departments onboard
+ departments                                       by template; configuration, not code
+ Privacy breach or misuse of             Low       Minimal personal data; role and contract scoping; audit
+ performance data                                  log; VAPT; no public ranking of firms
+ Drone flights restricted                Low       Digital Sky check per flight; photo points and checklists
+ (airspace, weather, crowds)                       as the primary evidence; no flights over crowds
+ ICCC (PS-10) platform not               Low       Published API and sandbox from January 2027; own
+ ready in time                                     dashboard on an ICCC screen
+
+
+   Residual risk. Karyasiddhi makes delays visible earlier; it cannot create labour, materials or funds.
+   Its value depends on review meetings acting on Amber flags. The pilot will therefore track not
+   just lead time but how many flagged works received a recorded action within a week.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                        25
+                                                                              PeopleWave | Karyasiddhi Proposal
+
+
+
+
+          SECTION 14
+
+ 14       Alignment to Evaluation Criteria
+
+
+The concept note lists the Stage 1, 2 and 3 criteria without published marks. The table maps
+every criterion to where this proposal addresses it.
+
+  Stage      Criterion                        How Karyasiddhi addresses it                          Section
+
+      1      Eligibility and valid entity     Startup (newly incorporated LLP) and MSME,               2
+                                              Udyam UDYAM-TN-02-0433641, LLPIN
+                                              ADB-4518; DPIIT recognition to be furnished
+                                              before any work order, if required
+      1      Completeness of the              Solution, architecture, privacy, plan, pilot, cost,     2–13
+             application                      risks and entity details in one document
+      1      Relevance to the selected        Single entry for PS-11: works, vendors and              1, 3
+             problem statement                assets; other tracks appear only as
+                                              vendor-neutral integration points
+      1      Originality, clarity and         Evidence sealed at capture, explainable delay            4
+             alignment with objectives        score, contract SLA clocks, tagged retrieval;
+                                              officers decide
+      2      Innovation and originality       On-device sealing with a public daily root,             4, 6
+                                              photo points, near-duplicate detection,
+                                              points-table delay radar, asset reconciliation
+      2      Technical feasibility            Five services on mature open-source                      5
+                                              components; offline-first devices; sovereign
+                                              hosting; load test at five times the planning load
+      2      Problem-solution                 Every gap in Exhibit A mapped to a capability           3, 4
+             alignment
+      2      Scalability and                  Same pattern from 40 works to every priority            5, 9
+             interoperability                 work and from one compartment to 68;
+                                              Pushkara Interop Profile, OpenAPI,
+                                              CloudEvents, OGC API Features
+      2      Expected impact                  Weekly evidence on every priority work,                  11
+                                              warning at least three weeks earlier,
+                                              breach-to-action within two hours, at least 98%
+                                              asset recovery
+      2      Implementation readiness         Pitch-day prototype, live works from January            1, 10
+                                              2027, StartupOS (built and deployed, not yet
+                                              formally approved)
+      2      Cost-effectiveness and           |22.0 lakh pilot, |88.4 lakh Pushkaralu, 9–11            12
+             sustainability                   paise per pilgrim, about 0.02% of the works
+                                              programme; capex-light option; |13.0 lakh a
+                                              year afterwards
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         26
+                                                                            PeopleWave | Karyasiddhi Proposal
+
+
+
+
+  Stage      Criterion                        How Karyasiddhi addresses it                        Section
+
+     2       Field reliability; ease of       Degradation table, rugged kits, weatherproof         5, 7, 9
+             maintenance                      tags, photo points; device management,
+                                              standard parts, permanent register afterwards
+     3       Clarity of solution and          Exhibits A to C: the problem, the review              3, 4
+             understanding of the             console, a minute-by-minute SLA case
+             problem
+     3       Demonstrated                     Seven-step live demonstration including a              10
+             functionality and maturity       tamper test; prototype and production parts
+                                              stated plainly
+     3       Feasibility in high-footfall     Offline operation; Seva desks and depots per          5, 7
+             conditions                       Nagara; patrol scans; planning load of 30,000
+                                              assets and 3,000 SLA checks a day
+     3       Benefits, measurable             KPI table with measurement method; go/no-go           11, 7
+             outcomes, relevance to           criteria; roles for engineers, vendors, sector
+             departments                      officers, depots and review chairs
+     3       Integration, scalability,        ICCC, PS-01/02/04/06/07/08/09 events;                 9, 10
+             reliability and timeline         read-only CFMS and e-procurement links;
+                                              official calendar
+     3       Data protection, privacy,        DPDP Act and Rules, CERT-In Directions,               7, 8
+             cybersecurity, accessibility,    Drone Rules 2021, §10 compliance table,
+             legal compliance                 accessibility-aligned design
+     3       Cost-effectiveness,              BOQ, unit economics, post-event opex,                  12
+             maintenance and                  status-quo comparison
+             sustainability
+     3       Capability to implement,         Rajamahendravaram-based team; StartupOS;              1, 9
+             demonstrate, support and         24x7 support through the twelve days and the
+             maintain                         retrieval weeks; continuity afterwards
+     3       Roadmap to the Maha              Live works from January; readiness pilot at          10, 11
+             Shivaratri pilot                 Kotilingala on 6 March 2027, subject to RMC
+                                              approval
+
+
+
+
+                                                                                   Bhargav Nanekalva
+                                                           Founder & CEO, PeopleWave Solutions LLP
+                D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East Godavari, Andhra Pradesh – 533124
+                                                    bhargav@peoplewave.org • +91-9113536167 • peoplewave.org
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                        27
+                                                                            PeopleWave | Karyasiddhi Proposal
+
+
+
+
+         ANNEX
+
+  §
+         Sources
+
+
+ [1] East Godavari District, Godavari Pushkaralu 2027.
+     https://eastgodavari.ap.gov.in/godavari-pushkaralu-2027/
+ [2] Times of India, Rs 4,000 crore works for Pushkaralu 2027, Aug 2026.
+     timesofindia.indiatimes.com/. . . /133520365
+ [3] The Hindu, AI to help manage crowd during 2027 Pushkaralu, 25 Aug 2026.
+     thehindu.com/. . . /article71388987
+ [4] Times of India, Early start to Pushkaralu works, Jan 2026. timesofindia.indiatimes.com/. . . /127318995
+ [5] Government of Andhra Pradesh, CFMS portal (works module notice). https://cfms.ap.gov.in/
+ [6] ABP Live, Maha Shivratri 2027 date. news.abplive.com/. . . /1827282
+ [7] Ceph documentation, RGW S3 bucket operations (Object Lock).
+     https://docs.ceph.com/en/latest/radosgw/s3/bucketops/
+ [8] IETF, RFC 3161 Time-Stamp Protocol, Aug 2001. https://www.rfc-editor.org/rfc/rfc3161
+ [9] C2PA, Coalition for Content Provenance and Authenticity. https://c2pa.org/
+[10] Content Authenticity Initiative, c2pa-rs library and licence. https://github.com/contentauth/c2pa-rs
+[11] Gazette of India, Digital Personal Data Protection Act 2023.
+     https://egazette.gov.in/WriteReadData/2023/247847.pdf
+[12] PIB, Digital Personal Data Protection Rules 2025, Nov 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
+[13] MeitY, DPDP Rules explanatory note.
+     https://www.meity.gov.in/static/uploads/2024/02/177897517eb68c21f247bc3247a2f506.pdf
+[14] CERT-In, Directions under section 70B(6), 28 Apr 2022.
+     https://cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+[15] PIB, Drone Rules 2021, key features, 26 Aug 2021.
+     https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1749154&lang=2&reg=3
+[16] PIB, SACHET and cell-broadcast alerts, 29 Apr 2026.
+     https://www.pib.gov.in/PressReleasePage.aspx?PRID=2256706
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                          28
+

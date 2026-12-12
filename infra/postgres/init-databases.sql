@@ -1,0 +1,13 @@
+CREATE DATABASE crowd_ops;
+CREATE DATABASE emergency_ops;
+CREATE DATABASE gis_master;
+CREATE DATABASE portal_projection;
+CREATE DATABASE information_ops;
+CREATE DATABASE mobility_ops;
+CREATE DATABASE sanitation_ops;
+CREATE DATABASE waste_ops;
+CREATE DATABASE water_health_ops;
+CREATE DATABASE iccc_ops;
+CREATE DATABASE reunification_secure;
+CREATE DATABASE works_assets_ops;
+CREATE DATABASE heritage_experience;

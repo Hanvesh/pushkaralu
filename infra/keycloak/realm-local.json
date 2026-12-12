@@ -1,0 +1,21 @@
+{
+  "realm": "pushkaralu-2027",
+  "enabled": true,
+  "displayName": "Godavari Pushkaralu 2027 (Local MVP)",
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "roles": {"realm": [
+    {"name":"portal-iccc-commander"},{"name":"crowd-sector-officer"},{"name":"crowd-commander"},{"name":"emergency-dispatcher"},{"name":"information-author"},{"name":"information-approver"},{"name":"gis-steward"}
+  ]},
+  "clients": [
+    {"clientId":"pushkaralu-portal","enabled":true,"protocol":"openid-connect","publicClient":false,"secret":"local-mvp-portal-secret-change-before-production","redirectUris":["http://localhost:3000/api/auth/callback/keycloak"],"webOrigins":["http://localhost:3000"],"standardFlowEnabled":true,"directAccessGrantsEnabled":false,"attributes":{"pkce.code.challenge.method":"S256"},"protocolMappers":[{"name":"realm roles","protocol":"openid-connect","protocolMapper":"oidc-usermodel-realm-role-mapper","config":{"access.token.claim":"true","id.token.claim":"true","userinfo.token.claim":"true","claim.name":"realm_access","jsonType.label":"String"}}]},
+    {"clientId":"ps01-crowd-api","enabled":true,"protocol":"openid-connect","bearerOnly":true},
+    {"clientId":"ps02-emergency-api","enabled":true,"protocol":"openid-connect","bearerOnly":true},
+    {"clientId":"ps09-gis-api","enabled":true,"protocol":"openid-connect","bearerOnly":true}
+  ],
+  "users": [
+    {"username":"commander.local","enabled":true,"emailVerified":true,"firstName":"Local","lastName":"Commander","credentials":[{"type":"password","value":"LocalMvpOnly!2027","temporary":false}],"realmRoles":["portal-iccc-commander","crowd-commander","gis-steward"]},
+    {"username":"dispatcher.local","enabled":true,"emailVerified":true,"firstName":"Local","lastName":"Dispatcher","credentials":[{"type":"password","value":"LocalMvpOnly!2027","temporary":false}],"realmRoles":["emergency-dispatcher"]},
+    {"username":"sector.local","enabled":true,"emailVerified":true,"firstName":"Local","lastName":"Sector Officer","credentials":[{"type":"password","value":"LocalMvpOnly!2027","temporary":false}],"realmRoles":["crowd-sector-officer"]}
+  ]
+}

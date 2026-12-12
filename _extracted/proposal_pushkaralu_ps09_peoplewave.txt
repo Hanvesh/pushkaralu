@@ -1,0 +1,1534 @@
+                                                                          TECHNICAL PROPOSAL
+
+
+
+
+         Open GIS Atlas of Event Facilities & Civic Assets
+                                                                Sthala
+                                                                                               Prepared for
+                                               Rajamahendravaram Municipal Corporation (RMC)
+                                                                   Ratan Tata Innovation Hub (RTIH)
+                                                                      Government of Andhra Pradesh
+Godavari Pushkaralu 2027 Innovation Challenge • PS-09 GIS-Based Mapping of Facilities & Civic Infrastructure
+
+
+
+
+                                                         Submitted by: PeopleWave Solutions LLP
+                                                   D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram,
+                                                                 East Godavari, Andhra Pradesh – 533124
+                      Bhargav Nanekalva, Founder & CEO • bhargav@peoplewave.org • +91-9113536167
+                                                           Website: peoplewave.org • Date: October 2026
+                                                                                           PeopleWave | Sthala Proposal
+
+
+
+
+              SECTION 0
+
+    0         Contents
+
+1       Why PeopleWave                                                                                                    2
+
+2       Executive Summary                                                                                                 3
+
+3       Problem Statement                                                                                                 4
+
+4       Solution Overview                                                                                                 6
+        4.1    Gazetteer: one name for every place . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+        4.2    Capture: drones at dawn, survey on foot . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.3    Keep it true: change control and live status . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.4    Find the gaps before pilgrims do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.5    Outputs for every user. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+5       Technical Architecture                                                                                            9
+        5.1    Sovereign deployment and graceful degradation . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+6       Place Model, Data Quality & Gap Analysis                                                                        11
+        6.1    Place model and Pushkara Place IDs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+        6.2    Gap analysis: from map to decision . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+7       Field Operations, Users & Accessibility                                                                         14
+
+8       Privacy, Security & Compliance                                                                                  16
+        8.1    Compliance with concept-note §10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+9       Integration, Interoperability & Sustainability                                                                  18
+
+10 Implementation Plan & Timeline                                                                                       20
+        10.1 Pitch-day demonstration plan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+11 Pilot Plan & Success Metrics                                                                                         21
+
+12 Indicative Cost & Commercial Model                                                                                   22
+
+13 Risks & Mitigations                                                                                                  24
+
+14 Alignment to Evaluation Criteria                                                                                     25
+
+        Sources                                                                                                         27
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                     1
+                                                                                 PeopleWave | Sthala Proposal
+
+
+
+
+         SECTION 1
+
+  1      Why PeopleWave
+
+
+PeopleWave Solutions LLP is a newly incorporated start-up and registered MSME headquar-
+tered in Bommuru, Rajamahendravaram, the city that hosts Godavari Pushkaralu 2027. This is
+our single entry for PS-09, Sthala. PeopleWave submits one self-contained entry per problem
+statement, as §13(d) of the concept note allows; each can be awarded and deployed on its own,
+and all of them follow the open Pushkara Interop Profile, so they work equally with other teams’
+winning solutions. A shared platform team builds the common core once (identity, events,
+maps, notifications) and each track has its own lead; Rajamahendravaram-based hiring and
+partner integrators scale the field work.
+Proven in the Andhra Pradesh government ecosystem. The PeopleWave team won the Design
+Spark Challenge 2026, the 48-hour design-led innovation programme run by the Ratan Tata
+Innovation Hub (RTIH) with APIS and the School of Design Thinking for the State of Andhra
+Pradesh, with LW-Connect, a privacy-first learning, mentorship and ecosystem platform. We
+then built that concept into StartupOS (startuposv2.peoplewave.org), a production-grade, role-
+aware innovation and learning-management platform for RTIH spanning founders, mentors,
+hub administrators, regional spoke coordinators and a state (CM Office) oversight view across
+an Amaravati hub and district spokes. StartupOS is built to production grade and deployed;
+final government sign-off is pending amid governance transitions, so we describe it honestly as
+built and deployed, not yet formally approved. It already exercises the engineering Sthala needs:
+
+ Demonstrated in StartupOS            What it becomes in Sthala
+
+ Role- and jurisdiction-aware         Each department’s steward edits only its own layers; CCTV and
+ access control                       police layers are visible only to police and ICCC roles
+ Hub-and-spoke                        10 Nagaras and 68 compartments as map jurisdictions, each with its
+ multi-tenancy                        own offline map pack
+ Privacy-safe aggregate views         A public facility layer for pilgrims; operational and security layers
+ by role                              stay inside
+ AI copilot woven into real           A QA assistant that flags duplicates, misplaced points and service
+ workflows                            gaps; a named steward approves every change
+
+The home advantage. Based in Rajamahendravaram, we can walk every ghat with RMC
+engineers, fly dawn surveys, re-survey a moved toilet block within the hour and train staff in
+Telugu, without travel overheads. After the event we remain in the city, so Sthala can stay with
+RMC as the living map of its civic assets.
+
+   Scope and stance. This document covers PS-09 alone; other tracks appear only as users of Sthala’s
+   open layers and events, which work with any team’s solution. Sthala is built in consultation with APSAC,
+   the State’s nodal geospatial agency, and deposits its data there (Section 8). Sovereign hosting, open
+   source, a named approver for every change. No claims of revenue or team size; every performance
+   figure is a target to validate in the pilot.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         2
+                                                                                   PeopleWave | Sthala Proposal
+
+
+
+
+          SECTION 2
+
+  2       Executive Summary
+
+
+Sthala (స్థ ల, Telugu for “place”) is an open, sovereign GIS atlas of every Pushkaralu facility and
+civic asset, kept true to the ground hour by hour, and the shared map every other track builds
+on:
+ ■ Name. Stable, speakable Pushkara Place IDs for every ghat, facility, lane and zone.
+ ■ Capture. Dawn drone orthomosaics and RTK-grade field survey in QField and ODK, offline.
+
+ ■ Keep true. Named editor and approver on every change; live status, “unverified” when
+   stale.
+ ■ Find gaps. Walking-time maps to toilets, water and medical help; emergency-lane checks.
+
+ ■ Share. OGC API Features, tiles, offline packs, sector maps, QR place plates; public view via
+   PS-04.
+
+Pilot: Kotilingala model compartment mapped by mid-February 2027 as the base layer for the
+five live-pilot tracks, with a readiness pilot of live status at Maha Shivaratri (6 March 2027);
+scale-up: 68 compartments, 20 junctions and 10 Nagaras approved by 31 May 2027, then 26
+June to 7 July 2027. Cost: |19.8 lakh pilot, |1.01 crore Pushkaralu, 10–13 paise per pilgrim
+(Section 12).
+
+
+       ≥ 98%                      ≤ 15 min                       100%                          100%
+      of surveyed assets                                   compartments mapped
+                                  status freshness for                                  field teams carrying offline
+      within 2 m of true                                      and approved by 31
+                                 live facilities TARGET                                    map packs TARGET
+      position TARGET                                         May 2027 TARGET
+
+
+
+
+ Entity Details                      Information
+
+ Entity                              PeopleWave Solutions LLP
+ Entity type (application)           Startup (newly incorporated LLP) + MSME
+ MSME / Udyam Reg. No.               UDYAM-TN-02-0433641 (Micro enterprise, Services)
+ Date of incorporation               20 August 2026 (LLPIN ADB-4518)
+ Primary contact                     Bhargav Nanekalva, Founder & CEO
+ Email / Mobile                      bhargav@peoplewave.org • +91-9113536167
+ Website                             https://peoplewave.org
+ Operating address                   D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East
+                                     Godavari, Andhra Pradesh – 533124
+ Problem statement                   PS-09, Godavari Pushkaralu 2027 Innovation Challenge (single entry
+                                     for this track)
+ DPIIT recognition                   To be furnished before any work order, if required
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                  3
+                                                                        PeopleWave | Sthala Proposal
+
+
+
+
+         SECTION 3
+
+  3      Problem Statement
+
+
+The scale. Godavari Pushkaralu returns to Rajamahendravaram from 26 June to 7 July 2027
+(district administration). The State expects 8–10 crore pilgrims and has planned 4,932 works
+worth about |4,026 crore (The Hindu; TOI). Plans describe 373 ghats, 139 of them new, and tent
+cities (TOI), later 525 ghats across six districts on the river’s 212 km in the State (TOI), with a
+model ghat in Rajamahendravaram built first for others to follow (TOI). The concept note’s
+own operating plan is 68 compartments, 20 junctions and 10 Nagaras run from one ICCC.
+A temporary city is built, moved and dismantled in weeks. The district aims for a Maha
+Kumbh-scale event. At Maha Kumbh 2025 the temporary city needed 30 pontoon bridges,
+800 multi-language signboards, 23 hospitals with 360 beds and thousands of bio-toilets (PIB).
+Pushkaralu’s facilities are smaller in number but denser along the riverfront, and many are
+temporary: toilet blocks, water points, medical posts, holding areas and barricaded lanes are
+placed, shifted and re-placed as works finish and as the river level changes. A map that was
+right in April is wrong in June unless someone owns keeping it right.
+Why it matters for safety. On 14 July 2015, the opening day of the last Maha Pushkaralu, a
+stampede at Pushkar Ghat in Rajahmundry killed 27 pilgrims and injured 31 (MHA, Rajya
+Sabha; The Hindu); most victims were elderly women (NDTV). We do not claim a map would
+have prevented it. The narrower point is that every crowd, emergency and sanitation decision
+in 2027 is a decision about a place: which exit, which holding area, which ambulance lane, which
+toilet block. Officials can only decide well if they share one accurate picture of those places.
+The State’s geospatial rules. Since March 2026, APSAC is the nodal agency for remote sensing,
+GIS, UAV remote sensing and WebGIS for all State departments; no department may set up
+a GIS platform or build a geospatial database without consulting APSAC, which acts as the
+State repository and custodian of geospatial data (G.O. Ms. No. 6, ITE&C, 17 March 2026). A
+Pushkaralu atlas built in isolation would therefore be both wasteful and non-compliant. Sthala
+is designed to sit inside that framework (Section 8).
+From gaps to design. Exhibit A shows how place information fails today. Each gap maps to a
+Sthala capability:
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                             4
+                                                                                                                               PeopleWave | Sthala Proposal
+
+
+
+
+ Gap today                                       What Sthala does (section)
+
+ 1. One place, many names                        One gazetteer of stable Pushkara Place IDs used by every department
+ and maps                                        and track (4.1, 6)
+ 2. Facilities move; maps do                     Field change capture with photo and GNSS fix; steward approval;
+ not                                             versioned history (4.2, 4.3)
+ 3. Nobody knows what is                         Live status from field taps and other tracks; “unverified” when stale,
+ open                                            never a false “open” (4.3)
+ 4. Emergency lanes blocked                      Daily route checks for width, obstructions and continuity; alerts to
+ unseen                                          PS-02 and PS-10 (4.4)
+ 5. No network, no map                           Offline map packs on any Android phone and printed sector maps
+                                                 with Place IDs (4.5, 7)
+ 6. No view of service gaps                      Walking-time gap maps and capacity ratios per compartment,
+                                                 recomputed on every change (4.4, 6)
+
+
+   Planning load (assumption, not a forecast). About 150 mapped features per compartment plus
+   approaches, junctions and Nagaras gives a planning size of 12,000–15,000 features, of which about
+   5,000 carry a live status. If each changes status six times a day, Sthala handles about 30,000 status
+   events a day, peaking near 3,000 an hour on auspicious days. We size and load-test for five times
+   that peak (Section 5.1).
+
+
+
+      Exhibit A | The Problem Today (one compartment, six place-information gaps)
+
+
+                                                       Field team has no sig-                                     Maps today
+                                                       nal; the online map will                 5
+                                                       not load                                                    RMC works plan                       CAD drawing
+
+                                                                                                                   కోటిలింగాల ఘాట్
+
+       ghat road
+                                                                                                                   Police deployment                     PDF, printed
+                                                                                                              1
+                                                                              emergency lane
+
+
+
+
+            Toilet block moved 40 m during                                                                         “KL ghat, sector B”
+      2
+            works; the map still shows the            9 min to
+            old spot                                  nearest
+                                                        toilet                                                     Ghat list                             spreadsheet
+
+                                                                                                                   “Ghat No. 12”
+                                 WC
+                                                                                                    4
+                                                                                                                    ✗ three names, three formats, no shared ID
+             on map
+                                                                                               Stalls block
+                                                                                               the ambu-
+                                             ?                                                 lance lane          Control room
+          Water point dry since dawn;
+                                         3
+          nobody knows
+                                                                                                                                         No live status of facilities, no
+                                                                                                                                         view of service gaps, no check
+      ghat steps                                                                                              6                          that emergency lanes are clear
+                                                                                                                         ?
+
+
+                                                                            River Godavari
+
+
+
+                             Schematic of today’s typical workflow; synthetic scene, no real site plan, persons or data.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                                       5
+                                                                                                                            PeopleWave | Sthala Proposal
+
+
+
+
+          SECTION 4
+
+  4       Solution Overview
+
+
+Sthala is one authoritative map of places, with a named owner for every fact on it. A toilet
+block, a drinking-water point or an ambulance lane exists in Sthala once, under one Place ID,
+with its position, its capacity, its status and the person who last confirmed it. Every department
+edits its own layers; every other track reads the same layers through open interfaces. Exhibit B
+shows the Atlas console; Exhibit C follows one synthetic closure from the first report to restored
+coverage.
+
+   Three design rules. Nothing is published without a named approver, and a status that nobody has
+   confirmed recently is shown as unverified, never as open. Software suggests where gaps are and
+   where to fix them; officials decide. Security-sensitive layers (CCTV, police posts, VIP and evacuation
+   plans) never reach a public map.
+
+
+
+
+      Exhibit B | The Sthala Atlas Console (target state; Compartment C27 at 05:47 in Exhibit C)
+
+
+        Sthala Atlas           స్థ ల                                      Nagara 4 • Compartment C27 • GIS duty officer • 05:47                          TE | EN
+
+
+
+
+               Layers                                                                                                     N04-C27-TLT-014-K
+                                              Holding area H-07                                      P        P-03
+                                                                                                                          మరుగుదొడ్లు     Toilet block
+           Ghats                                                                                                          24 seats • 12 women • 2 accessible
+
+           Toilets                                                                                                        CLOSED • desludging
+           Water points                                                                                                   since 05:42, from PS-06
+                                                   C26                               C27                  C28
+                                                                                                                          verified by Sanitation SI, 05:42
+           Medical posts
+                                                                                                                          position RTK fix, ±0.04 m
+           Parking                                                                        WC
+
+                                                                                                                           History           Find cover
+           Holding areas                                                       S-3
+
+           Emergency lanes                                                                          WC                    Change queue
+                                                                                                                          TLT-031 new, S-3                  QA OK
+           PA zones                          WC
+
+
+
+           Ortho May 2027                                                                                                 DWP-022 moved 6 m                photo?
+
+           Service gaps                                                     WC
+                                                                                                                  WC
+                                                                                                                          EAR-04 width 3.1 m                 below
+                                                                                               WC
+                                                          WC
+           CCTV (restricted)
+
+
+                                                                                                                          C27 now
+           Sync: online                                                                                                   Toilets open: 6 of 7
+                                                                                                                          Water points: 9 of 10
+        Map pack N04 v37                                                                             4–6 min to open WC   Area within 5 min of a WC:
+        Pending edits: 3                                                                             over 6 min
+                                                                                                                                                          81%
+                                       © OpenStreetMap contributors (ODbL) • RMC layers
+
+
+
+
+   Target future-state mock; synthetic layout, IDs and figures. Not a real site plan.
+
+
+
+
+Gazetteer: one name for every place
+Every Nagara, compartment, ghat, toilet block, water point, medical post, parking lot, shelter,
+holding area, emergency lane, PA zone, help desk and CCTV pole gets a Pushkara Place ID such
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                                6
+                                                                       PeopleWave | Sthala Proposal
+
+
+
+
+as N04-C27-TLT-014-K: Nagara, compartment, class, number and a check letter that catches a
+misheard or mistyped code (Section 6). IDs are never reused; a moved facility keeps its ID and
+gains a new geometry version. Aliases (“KL ghat”, “Ghat No. 12”, the Telugu name) all resolve
+to the same ID, and a Plus Code is stored for every point so ad-hoc locations can be spoken
+too. The gazetteer is what lets PS-01 compute density per usable square metre, PS-02 dispatch
+to a plate on a pole, PS-06 report a specific toilet block and PS-10 draw one picture. (Serves
+Innovation & Originality; Scalability & Interoperability.)
+
+Capture: drones at dawn, survey on foot
+A certificated drone operator flies each ghat strip and compartment before crowds arrive,
+processed with OpenDroneMap into a georeferenced orthomosaic and surface model at about
+3 cm per pixel (TARGET), tied to ground control points fixed by RTK GNSS. Stewards digitise
+footprints, lanes and steps from the orthomosaic; field surveyors walk every asset with QField
+or ODK Collect on rugged Android phones, recording position, photo, capacity and accessibility
+attributes, offline if needed. RMC’s existing layers, APSAC base data and OpenStreetMap fill
+the city context. (Serves Technical Feasibility; Implementation Readiness.)
+
+Keep it true: change control and live status
+Two kinds of change follow two paths. Geometry and attribute changes (a new block, a moved
+tap, a wider lane) go through draft, automatic QA, steward approval and publication, each
+step stamped with who and when. Status changes (open, busy, closed for cleaning, out of
+order) come from authorised roles and from other tracks’ events, and publish within a minute.
+Each class has a freshness window; when it lapses the facility turns grey and unverified, and
+the compartment officer is prompted to confirm. Lifecycle states run from planned through
+installed and operational to closed and retrieved, so the same record supports PS-11’s works and
+asset tracking. (Serves Problem-Solution Alignment; Expected Impact.)
+
+Find the gaps before pilgrims do
+Sthala divides each compartment’s usable area into small cells and computes the walking time
+from each cell to the nearest open toilet, water point and medical post over the real pedestrian
+network, including one-way corridors and barricades. It reports the share of area within
+planning thresholds, facility-per-capacity ratios and, when a gap opens, ranked options to close
+it (open a reserve block, place a mobile unit at a pre-approved site). Emergency lanes are
+checked daily for clear width, obstructions and continuity to the nearest ambulance staging
+point; failures go to PS-02 and PS-10. An accessibility layer marks step-free routes, ramps and
+accessible toilets (Section 6). (Serves Innovation & Originality; Expected Impact.)
+
+Outputs for every user
+Officials use the Atlas console and QGIS; field teams carry offline map packs (PMTiles) on
+any Android phone, refreshed as small deltas; every compartment, junction and Nagara gets
+laminated sector maps printed from the same data with Place IDs and a grid; facilities carry
+weatherproof place plates with the ID and a QR code. Pilgrims see the public layer only through
+PS-04’s facility locator and signage, in their own language. Machines read OGC API Features,
+GeoJSON, vector tiles and events (Section 9). (Serves Problem-Solution Alignment; Sustainability.)
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                            7
+                                                                                                  PeopleWave | Sthala Proposal
+
+
+
+
+      Exhibit C | Forty-Two Minutes (synthetic toilet closure in Compartment C27 on a peak morning)
+
+                   The sanitation supervisor closes toilet block N04-C27-TLT-014 for desludging.
+    05:42                                                                                               PS-06 event
+                   The PS-06 event reaches Sthala and the block turns red on every map.
+
+                   Sthala recomputes C27’s walking times: area within 5 min of an open toilet falls
+    05:43                                                                                               Gap engine
+                   from 97% to 81%. A gap event goes to the ICCC and the sanitation desk.
+
+                   The duty officer presses Find cover. Sthala ranks two options: reserve block
+    05:45                                                                                               Options
+                   TLT-019 (back to 90%) or two mobile units at approved site S-3 (96%).
+
+                   The sanitation officer chooses S-3. The work order to the vendor carries the
+    05:47                                                                                               Human choice
+                   Place ID, a map link and the site photo (Exhibit B).
+
+                   PS-04’s locator and signage now point the north end of C27 to TLT-009, with
+    05:52                                                                                               PS-04 • signage
+                   TLT-014 shown as closed. No pilgrim is sent to the closed block.
+
+                   The units arrive. The surveyor captures them in QField with a photo and a 1.2 m
+    06:15                                                                                               QField
+                   GNSS fix; the new ID N04-C27-TLT-031-R is reserved.
+
+                   QA flags one unit as sitting inside the 2 m emergency-lane buffer. It is moved 6
+    06:19                                                                                               QA • steward
+                   m and re-captured; QA passes and the steward approves.
+
+                   The change publishes to the API, tiles and events; the N04 offline pack takes a
+    06:21                                                                                               Publish
+                   38 KB delta. The field tap “open” follows two minutes later.
+
+                   Coverage is back to 96%. A gap-closed event goes to the ICCC, and the C27
+    06:24                                                                                               Gap closed
+                   status card returns to green.
+
+                   42 minutes from closure to restored coverage; nobody sent to a closed block.
+
+
+   Synthetic scenario; IDs, times, distances and percentages are placeholders for illustration.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                       8
+                                                                                                  PeopleWave | Sthala Proposal
+
+
+
+
+          SECTION 5
+
+  5       Technical Architecture
+
+
+Sthala is assembled from mature open-source GIS components and open standards, with thin
+PeopleWave services for the gazetteer, change control, status and gap analysis. It has three tiers:
+field devices that work offline; a Nagara edge cache that serves maps and the read API inside
+each Nagara when the city network is congested; and a core in the AP State Data Centre or
+state cloud that holds the authoritative data and publishes it to every track (Exhibit D). Every
+published version also exists as static files, so reading the map never depends on the core.
+
+
+      Exhibit D | Sthala Architecture (capture, edge and core; cross-cutting controls on the right)
+
+
+                                  CAPTURE AND INPUTS                                                       HOSTING
+              drone flights • RTK control • QField and ODK survey • status taps                       AP State Data Centre
+             RMC and APSAC layers • OpenStreetMap • events from other tracks                          or state cloud, in India
+
+
+               FIELD DEVICES                              NAGARA EDGE CACHE
+                                                                                                             RBAC
+            offline map packs • QField                           tile and pack mirror
+                                                                                                      role, area, layer class
+              status app • print maps                           read-only API replica
+
+
+                                         API GATEWAY                                                    ENCRYPTION
+                OIDC sign-in • layer-class checks • rate limits • request signing                      TLS 1.3 • AES-256
+
+      CORE SERVICES (stateless containers)
+
+       GAZETTEER              CHANGE & QA                 STATUS             ANALYTICS                   AUDIT LOG
+         IDs • aliases          rules • drafts             live state      walk times • gaps          every edit and version
+           versions               approvals               freshness          lane checks
+
+
+
+                                                 DATA                                                   MONITORING
+        PostgreSQL + PostGIS (versioned) • event stream • imagery and photo store                       uptime • freshness
+
+
+
+                                             PUBLISHING                                               CERT-In READY
+             OGC API Features • vector tiles • PMTiles • GeoJSON • CloudEvents                         180-day logs • NTP
+
+
+
+           ICCC              OTHER TRACKS                 PILGRIMS              APSAC                      EXIT KIT
+       PS-10 screens          PS-01 to PS-12            via PS-04 only      State repository          export • IaC • source
+
+
+             Logical architecture; component choices are open-source defaults that RMC’s IT team or APSAC may substitute.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                            9
+                                                                                 PeopleWave | Sthala Proposal
+
+
+
+
+ Layer               Components and licences (open source or open standard)
+ Capture             OpenDroneMap and WebODM (AGPL-3.0, run unmodified as a tool); QField and QGIS
+                     (GPL-2.0); ODK Collect and Central (Apache-2.0); RTK GNSS with Survey of India CORS
+                     corrections, about ±3 cm (SoI), where access is granted, else a local base
+ Field and web       MapLibre GL JS (BSD-3) for the Atlas console and status app; PMTiles (BSD-3) offline
+ apps                packs; SQLite (public domain) on device; Open Location Code (Apache-2.0) for Plus Codes
+ Core                PostgreSQL (PostgreSQL licence) with PostGIS (GPL-2.0) and H3 (Apache-2.0) cells;
+                     Python services on FastAPI (MIT); NATS JetStream (Apache-2.0) events; Valkey (BSD-3)
+                     cache; SeaweedFS (Apache-2.0) object store; GDAL (MIT)
+ Analytics           Valhalla (MIT) pedestrian and vehicle routing and isochrones on a graph built from
+                     OpenStreetMap and Sthala survey data
+ Publishing          pg_featureserv (Apache-2.0) for OGC API Features (OGC); Martin (Apache-2.0 or MIT)
+                     vector tiles; tippecanoe (BSD-2) pack builds; TiTiler (MIT) for orthomosaics as
+                     Cloud-Optimised GeoTIFF; QGIS atlas for printed maps
+ Identity and        Keycloak (Apache-2.0) OIDC; k3s (Apache-2.0); OpenTofu (MPL-2.0) and Ansible
+ operations          (GPL-3.0); Prometheus (Apache-2.0); Wazuh (GPL-2.0); Trivy (Apache-2.0)
+
+No component requires a per-user or per-device software licence; copyleft components
+(GPL/AGPL) are used unmodified as separate services, so RMC can own and extend all
+PeopleWave-written code. Only drone and GNSS firmware are proprietary; any equipment
+that outputs open formats (GeoTIFF, RINEX, NMEA) can be substituted.
+
+Sovereign deployment and graceful degradation
+Sovereign by default. Production, DR and staging run in the AP State Data Centre or a state
+cloud in India, or on APSAC infrastructure if it prefers, from the same infrastructure-as-code.
+RMC owns the tenancy, keys and administrator accounts; PeopleWave works through a logged,
+MFA-protected bastion. Capacity: the planning peak is about 3,000 status events an hour
+(Section 3); we load-test at five times that, targeting status propagation within 60 seconds, gap
+recomputation for a compartment within 30 seconds and at least 99.9% availability of the read
+API and tiles (TARGET).
+
+ Condition                   What keeps working                       Fallback
+
+ Core unreachable           Edge caches serve tiles, packs and        Edits queue on devices and sync
+                            the read API; field devices use their     later; status by radio to the ICCC
+                            packs
+ Mobile network              Offline packs, QField and the status     Sector maps on paper with Place IDs
+ congested                   app work without signal                  and grid references
+ Another track’s feed        Field taps and compartment officers      Freshness lapses to unverified, never
+ stops                       keep status current                      a false open
+ Routing engine fails        Last computed walk-time grids and        Pre-computed isochrones;
+                             lane checks stay visible                 recompute on restore
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       10
+                                                                                         PeopleWave | Sthala Proposal
+
+
+
+
+         SECTION 6
+
+  6      Place Model, Data Quality & Gap Analysis
+
+
+A GIS project usually fails quietly: the map is right on survey day and drifts from then on.
+Three simple, explainable mechanisms keep Sthala useful: a place model with stable IDs, rules
+that stop bad data being published, and a gap analysis that turns the map into decisions. RMC
+can configure all three without code.
+
+Place model and Pushkara Place IDs
+Every feature is one row in a versioned PostGIS table: Place ID, class, geometry (point, line or
+polygon in WGS 84, with a projected copy for measurement), lifecycle state, live status, capacity
+(seats, taps, beds, vehicles, persons), class-specific attributes checked against a JSON Schema,
+owner department, steward, positional accuracy and method, last verified time and person, photos,
+aliases and layer class (public, operational or security-restricted). Versions carry valid-from and
+valid-to times, so any map can be replayed as it stood at any minute for after-action review.
+The ID is built to be read aloud over a radio and typed on a keypad (Exhibit E). Its parts are the
+parent Nagara and compartment, a three-letter class code and a sequence number, followed by
+a check letter computed with the Luhn mod-N algorithm over a 30-character alphabet without
+look-alike characters (no I, L, O, Q, S or Z), so a single wrong character or a swapped pair
+is caught at entry. Features outside compartments (junctions, parking, Nagara facilities) use
+N04-X00-.... IDs are never reused, a moved facility keeps its ID with a new version, and a
+split or merge retires the old ID with a pointer to its successors. The full scheme is published
+openly as part of the Pushkara Interop Profile.
+Quality rules: nothing wrong gets published. Every draft runs through automatic rules before
+a steward sees it; a failure blocks publication and tells the editor why in plain language. Rules
+are data, not code, so RMC can tune them.
+
+ Rule family                Examples (thresholds are settings)
+ Topology                   A toilet lies inside its compartment; compartments do not overlap; lanes are connected
+                            end to end; no facility inside a 2 m emergency-lane buffer or on the wet-step band
+ Completeness               Mandatory attributes per class (seats, women’s and accessible units for toilets; taps
+                            for water points); at least one photo; owner and steward set
+ Accuracy                   Method recorded (RTK, orthomosaic, handheld GNSS); handheld fixes worse than 5
+                            m are held for a re-shoot or snapped to the orthomosaic by a steward
+ Duplicates                 Same class within 3 m, or the same alias twice, raises a merge prompt
+ Plausibility               Capacity within class limits; a facility cannot be operational before installed; status from
+                            a role that does not own the layer is rejected
+ Freshness                  Each class has a window (for example 30 minutes for toilets and water points during
+                            bathing hours); stale status shows as unverified
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                  11
+                                                                                                                             PeopleWave | Sthala Proposal
+
+
+
+
+       Exhibit E | Anatomy of a Pushkara Place ID (one ID, many versions, one plate on the ground)
+
+     One Place ID                                                                                        Place plate on the block
+
+
+         N04           -      C27             -      TLT          -        014 -             K
+                                                                                                            స్థ ల        STHALA • PLACE                     RMC
+
+
+
+          Nagara            compartment                                    sequence     check letter        మరుగుదొడ్లు
+                                                    class code
+         (1 to 10)         (X00 if outside)                                 number     (Luhn mod-N)
+
+     Spoken short form on radio and IVR: “C27 toilet 14 K”. Aliases “KL ghat” and the Telugu                Toilets            शौचालय
+     name resolve to the same ghat ID.
+                                                                                                            ଶୌଚାଳୟ           கழிப்பறை              ಶೌಚಾಲಯ
+     Class codes (extract)
+                                                                                                            ఈ ప్రదేశం కోడ్
+          GHT ghat              TLT toilet block          DWP water point         MED medical post
+                                                                                                            Say this code when you call for help
+         PRK parking               SHL shelter            HLD holding area       EAR emergency lane
+                                                                                                           N04-C27-TLT-014-K
+        PAZ PA zone              HLP help desk              JCT junction         CCT CCTV (restricted)
+                                                                                                            Plus Code 7J9X+R4 (synthetic)
+
+                                                                                                            accessible • women • men
+     Versions of TLT-014 (one ID throughout)
+
+     12 Apr            14 May                     2 Jun            20 Jun                05:42           QR opens PS-04’s page for this facility: status, nearest
+                                                                                                         alternative and directions, in the pilgrim’s language.
+
+     planned           installed           moved 40 m            operational             closed
+
+
+
+                                      Synthetic ID, dates and Plus Code; the QR pattern is decorative, not scannable.
+
+
+
+
+Gap analysis: from map to decision
+Each compartment’s usable area is divided into H3 cells at resolution 13 (about 44 m2 each),
+clipped to walkable space; the ghat-step band is trimmed by the river level of the day, read from
+a gauge feed where one is shared, so flooded steps never count as space. For each cell c with
+planning demand weight wc (design occupancy, or PS-01’s aggregate density when available)
+and each facility class k, Valhalla returns the walking time tc,k to the nearest open facility over
+the pedestrian network, with barricades and one-way corridors applied and a walking speed
+reduced for crowd density (planning assumption, calibrated in drills). Sthala then reports
+
+                                                            open capacity of class k
+                          P
+                              wc 1[ tc,k ≤ Tk ]
+           Coveragek = c P                      ,  Ratiok =                            ,
+                                     w
+                                   c c                       peak occupancy/1000
+
+against planning thresholds Tk and ratios set by RMC and the Health and Sanitation de-
+partments. When coverage falls below target, a greedy maximal-coverage search ranks the
+pre-approved candidate sites and reserve facilities by the coverage they restore, and shows the
+top three with their gain; an official chooses (Exhibit F). Emergency lanes are checked the same
+way: clear width sampled every 10 m from the orthomosaic and field checks, obstructions from
+reports, and a vehicle route from every ghat to its ambulance staging point that respects the
+width limit set with Fire Services and 108.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                               12
+                                                                                                                     PeopleWave | Sthala Proposal
+
+
+
+
+      Exhibit F | Service-Gap Engine (pipeline and coverage curves for Compartment C27, Exhibit C)
+
+              Usable area
+        1
+              H3 cells; flooded steps trimmed
+
+              Demand                                                             100
+        2
+              design occupancy or PS-01 density
+
+              Walk times                                                          80
+        3
+              Valhalla, to open facilities only
+
+
+
+
+                                                         share of C27 area (%)
+              Coverage and ratios                                                 60
+        4
+              per class, against RMC thresholds
+                                                                                                           planning threshold T = 5 min
+              Ranked options                                                      40
+        5
+              reserve blocks, approved sites
+                                                                                                                before closure (97% within 5 min)
+              Official decides                                                    20
+        6                                                                                                       TLT-014 closed (81%)
+              choice, reason and time are logged
+                                                                                                                mobile units at S-3 (96%)
+
+                                                                                   0
+                                                                                       0   2         4        6            8           10           12
+
+                                                                                           walking time to nearest open toilet (min)
+
+
+            Synthetic curves for illustration; thresholds, speeds and demand weights are planning settings to be fixed with RMC.
+
+
+
+
+Evaluation methodology. We will not quote accuracy we have not measured. Positional accu-
+racy is tested on an independent check sample: at least 5% of surveyed assets per compartment
+(minimum 20), re-observed by RTK by a different surveyor and compared with the published
+position; we report horizontal RMSE and the share within 2 m, by capture method. Ortho-
+mosaics are checked on withheld points, freshness from event timestamps and gap results by
+timed walks in drills, each with its sample size.
+
+   What Sthala will not do. Track people or devices; process faces or number plates in any imagery;
+   fly over crowds; open, close or move a facility automatically; publish restricted layers. All figures
+   here are TARGETs.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                    13
+                                                                                                                                 PeopleWave | Sthala Proposal
+
+
+
+
+           SECTION 7
+
+  7        Field Operations, Users & Accessibility
+
+
+A map is only as current as the last person who checked it, so Sthala asks very little of each
+person: surveyors capture once and well before the event, compartment staff confirm status with
+one tap, stewards approve from a queue. Everything works offline, Telugu first, on ordinary
+Android phones.
+Three field phases. Survey (December to May): dawn flights, RTK ground control and check
+points, then foot survey of every asset; each compartment is signed off by the RMC zonal
+engineer. Operate (the twelve days): officers confirm status each bathing window; a re-survey
+pair per Nagara captures moved or new facilities within the hour. Retrieve (July): every
+temporary facility is marked retrieved or flagged, in step with PS-11.
+Drone operations, safely. A certificated remote pilot flies from a cordoned launch site at dawn,
+never over crowds or in bathing hours, after a Digital Sky airspace check and any permission
+a yellow or red zone needs; police and RMC are told of each window in advance (Section 8).
+Exhibit G shows the model-compartment layout.
+
+
+       Exhibit G | Survey and Field Layout (Kotilingala model compartment; schematic, not to scale)
+
+                             to state cloud
+                                                                                                                                      Legend
+
+                                                                                                                                           Dawn drone flight line
+                                                                approach from Nagara
+
+
+
+
+         Nagara hub                              స్థ ల
+         edge cache • map-pack mirror • print sta-
+         tion • re-survey pair                                                                           RTK base, or CORS                 Ground control point
+                                                                                                         link where granted                (RTK)
+
+                                                                                                                                           Check point, withheld
+                                                                                                                                           for accuracy test
+
+                                                                                                                                           Facility with place
+                                              cordoned launch site                                                                         plate
+                                    T                                                        ghat road
+                                                                                                                                           Compartment officer:
+                                                         Model compartment                                                                 status taps
+
+                   survey zone S1                          survey zone S2                      survey zone S3                              Survey zone for one
+                                                                                                                                           surveyor pair
+
+
+                                                                                                                                           Drone launch site,
+                                                                                                                                       T
+                                                                                                                                           cordoned
+
+                                                                                                                                           Nagara hub with edge
+                                                                                                                                           cache
+
+
+                                                                                                                                           Wet-step band,
+                                                                                                                                           trimmed daily
+                                                                                       wet-step band (varies with river level)
+
+       River Godavari
+
+
+
+
+    Schematic only; actual flight blocks, control points and posts will be fixed with RMC, APSAC and the police at the December survey.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                               14
+                                                                                    PeopleWave | Sthala Proposal
+
+
+
+
+ Role                          Responsibility in Sthala
+ RMC GIS cell lead             Owns the atlas, the class catalogue and the QA rules; signs off each compartment;
+                               liaises with APSAC
+ Department stewards           One per department (Sanitation, Health, Engineering, Endowments, Police, Fire,
+                               RWS): approve changes to their own layers and set freshness windows
+ Field surveyors               Drone ground control, foot survey with QField or ODK, photos and plates;
+                               re-survey pairs during the event
+ Compartment officers          Confirm status with one tap per bathing window; report moved or missing
+                               facilities
+ ICCC GIS duty officer         Watches gaps, stale layers and lane checks around the clock; triggers re-survey;
+                               prints updated maps
+ PeopleWave GIS cell           Platform support, data engineering, drone processing, training, spares and on-call
+                               through the event
+
+Training. Two hours for surveyors, one hour for stewards and 20 minutes for compartment
+officers, in Telugu with English material, delivered train-the-trainer and rehearsed in every
+joint drill.
+Accessibility-aligned. Telugu-first screens with a TE | EN toggle, large targets and high contrast
+for glare; colour always paired with a shape or word; a list view for every map view for
+screen-reader users; large-print sector maps. For pilgrims, an accessibility layer of step-free
+routes, ramps, accessible toilets and seating is audited against the Harmonised Guidelines
+and Standards for Universal Accessibility in India 2021 (MoHUA) with values confirmed by
+RMC engineers, and published through PS-04 so that a wheelchair user can ask for the nearest
+accessible toilet. Web interfaces target WCAG 2.1 AA, GIGW 3.0 and IS 17802; full conformance
+needs manual testing with assistive technologies and expert review, which we will commission
+before scale-up.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             15
+                                                                                      PeopleWave | Sthala Proposal
+
+
+
+
+         SECTION 8
+
+  8      Privacy, Security & Compliance
+
+
+Sthala is a map of places, not people. Its risks are incidental images of people, the accounts of
+staff who edit the map, and security-sensitive locations that must not reach the public. The
+principle: map facilities, not persons; publish only what pilgrims need; keep security layers
+inside.
+Personal data and lawful basis (design alignment, not legal advice; RMC’s legal team to
+confirm). Staff accounts, edit histories and status taps identify officials performing their duties;
+this processing rests on the legitimate uses in s.7 of the Digital Personal Data Protection Act
+2023 (Gazette), with a short notice to every user at sign-up. Flights are made before crowds
+gather and photos are framed on the asset; anyone appearing incidentally is never identified.
+No pilgrim personal data enters Sthala. The DPDP Rules 2025 apply in phases, with most
+substantive Rules effective around May 2027 (PIB; MeitY); Sthala applies them from the pilot.
+
+ Data item                     Purpose and who can see it                                Kept until (proposed)
+ Public facility layer         Pilgrim information via PS-04; all tracks                 Kept as open data,
+ (location, type, status,                                                                subject to RMC approval
+ accessibility)
+ Operational layers            Officials, field teams, other tracks with a role          Kept for planning;
+ (holding areas, lanes, PA                                                               orthomosaics refreshed
+ zones, orthomosaics)
+ Security-restricted layers    Police and ICCC roles only; never in public packs or      As the police direct
+ (CCTV, police posts, VIP      tiles
+ and evacuation plans)
+ Staff accounts, edit and      Accountability and audit; GIS cell and auditors           Account: role end;
+ status history                                                                          history kept with the
+                                                                                         version record
+ Field photos and raw          Evidence for QA; stewards                                 Raw frames deleted
+ drone frames                                                                            after processing; asset
+                                                                                         photos kept
+ Logs                          Security audit, CERT-In                                   ≥ 180 days; ≥ 1 year
+                                                                                         where DPDP Rule 8(3)
+                                                                                         applies
+
+Geospatial and drone compliance. The geospatial guidelines of February 2021 deregulated
+mapping in India, with free self-certification on the DST portal (DST), and the National Geospa-
+tial Policy 2022, notified on 28 December 2022, promotes open standards and open access
+to publicly funded data (PIB). In Andhra Pradesh, G.O. Ms. No. 6 of 17 March 2026 makes
+APSAC the nodal agency and custodian for GIS, UAV remote sensing and WebGIS, and requires
+departments to consult APSAC before building GIS platforms or databases (APSAC); Sthala
+will be presented to APSAC before work starts, reuse its base data, follow its standards and
+deposit the final datasets with it. The Drone Rules 2021 allow flights in green zones without
+permission, reduced the yellow zone to 12 km from an airport perimeter and rely on the Digital
+Sky airspace map (PIB); every flight plan records its zone check. OpenStreetMap data is used
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                              16
+                                                                                      PeopleWave | Sthala Proposal
+
+
+
+
+under the ODbL with attribution (OSM); RMC’s own layers are kept as a separate database, so
+the share-alike terms apply only to anything RMC chooses to contribute back.
+Security controls. Role-, area- and layer-class-aware access with MFA; restricted layers excluded
+at build time from public tiles and packs, not merely hidden; signed, encrypted field packs
+with remote wipe; TLS 1.3 and AES-256 with RMC-held keys; an append-only audit log; rate
+limits; VAPT by a CERT-In-empanelled auditor before pilot and scale-up. Logs are kept 180
+days, clocks synchronise to NIC or NPL servers and incidents are reported to CERT-In within
+six hours, per its 2022 Directions (CERT-In).
+
+Compliance with concept-note §10
+
+
+ §10 requirement                  Sthala position                                           Documented
+                                                                                            before deployment
+ Data-protection and              DPDP Act and Rules; CERT-In Directions; IT Act 2000;      Privacy note, security
+ cybersecurity compliance         APSAC standards                                           plan, VAPT report
+ Collection limited to            Places, not people; no pilgrim data; dawn flights; raw    Data inventory,
+ legitimate needs                 frames deleted after processing                           retention schedule
+ No facial recognition or         No face, number-plate or person detection on any          Signed design
+ intrusive processing without     imagery; no tracking of people or devices; no flights     statement,
+ explicit approval                over crowds                                               configuration audit
+ Open standards,                  OGC API Features (ISO 19168-1), GeoJSON, vector           API documentation
+ documented APIs                  tiles, PMTiles, Cloud-Optimised GeoTIFF, OpenAPI          and sandbox
+                                  3.1, CloudEvents, OIDC
+ Data ownership                   RMC owns all data; APSAC holds the deposited State        Data processing
+                                  copy; PeopleWave processes only on RMC’s                  agreement
+                                  instructions
+ Software and IP rights           PeopleWave retains platform IP (challenge terms);         Licence agreement
+                                  RMC gets a perpetual, royalty-free licence for AP
+                                  government use, with source handover
+ Licensing                        OSI-licensed components named in Section 5; ODbL          Software bill of
+                                  obligations for OSM data                                  materials, data
+                                                                                            licence register
+ Hosting and access               AP State Data Centre, state cloud or APSAC                Hosting plan, access
+                                  infrastructure in RMC’s tenancy; role matrix, MFA,        matrix
+                                  bastion-only vendor access
+ Backups                          Encrypted daily backups, second-site copy, static         Backup and DR
+                                  copies of every version; recovery point ≤ 15 min,         runbook
+                                  recovery time ≤ 4 h (TARGET)
+ Incident response                24x7 on-call through the event; CERT-In reporting         Incident plan, contact
+                                  within six hours; breach intimation as the DPDP Rules     tree
+                                  require
+ Exit and handover                Full export (GeoPackage, GeoJSON, COG),                   Exit plan
+                                  infrastructure-as-code, source code and runbooks to
+                                  RMC; certified deletion of vendor copies
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                              17
+                                                                                 PeopleWave | Sthala Proposal
+
+
+
+
+         SECTION 9
+
+  9      Integration, Interoperability & Sustainability
+
+
+Sthala is the one track every other track depends on, so its interfaces are designed to be boring,
+open and stable. None of them assumes that PeopleWave wins any other track: the same layers
+and events serve any team’s solution.
+The Pushkara Interop Profile. All PeopleWave proposals follow a short, open, vendor-neutral
+profile that we publish for RMC to adopt or amend, so RMC can mix solutions from any teams:
+ ■ Place IDs: one gazetteer (Nagara > compartment > ghat > facility, asset or junction),
+   published by Sthala as GeoJSON and OGC API Features, with Plus Codes as a fallback for
+   ad-hoc points.
+ ■ Events: CloudEvents 1.0 JSON envelopes on a message bus or signed webhooks, with type
+   names such as in.gov.ap.rmc.pushkaralu.gis.facility.status.changed.v1.
+ ■ Alerts: CAP 1.2 for anything meant for the public or other agencies, compatible with NDMA
+   SACHET (PIB).
+ ■ APIs: OpenAPI 3.1 REST, OAuth2 client credentials through RMC’s Keycloak, JSON, ISO
+   8601 times in IST with offset.
+ ■ Sensors and transit: OGC SensorThings API for time series (PS-06, 07, 08); GTFS and
+   GTFS-Realtime (PS-05).
+ ■ Privacy tiers on every event: public, aggregate, operational, personal; the ICCC sees
+   aggregates by default. Sthala adds a security-restricted layer class within operational.
+ ■ Health: every service exposes /health and a heartbeat event, so PS-10 can show system
+   status.
+
+ Event type                         Producer      Consumers       Tier          Example fields
+ (. . . pushkaralu.gis.)
+ place.published.v1                 Sthala        all tracks      public or     placeId, class, version,
+                                                                  operational   geometry, layerClass
+ place.retired.v1                   Sthala        all tracks      public        placeId, successorIds, reason
+ facility.status.changed.v1         Sthala        PS-02, 04, 10   public        placeId, status, source,
+                                                                                verifiedBy role, validUntil
+ servicegap.detected.v1             Sthala        PS-06, 10       aggregate     compartmentId, class,
+                                                                                coverage, threshold, options
+ lane.access.changed.v1             Sthala        PS-02, 05, 10   operational   placeId, state, clearWidthM,
+                                                                                obstruction
+ mappack.published.v1               Sthala        field apps      operational   nagaraId, version, deltaUrl,
+                                                                                sha256
+ service.heartbeat.v1               Sthala        PS-10           public        service, version, lagSeconds
+
+Exchanges with other tracks.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                          18
+                                                                                  PeopleWave | Sthala Proposal
+
+
+
+
+ Track              What flows (Sthala out / in)
+
+ PS-01              Out: zone polygons with usable area, trimmed for river level. In: aggregate density
+                    per zone as demand weights
+ PS-02              Out: Place IDs for location codes, lane status, staging points. In: incident locations
+                    by Place ID (aggregate)
+ PS-03              Out: help-desk, PA-zone and junction layers. In: help-desk status
+ PS-04              Out: public facility layer, status and accessibility for the locator, signage and QR
+                    pages
+ PS-05              Out: parking, shuttle stops, junctions, diversion lanes. In: lot status; closed-road
+                    events for walk-time graphs
+ PS-06, PS-07       Out: toilet, bin and nirmalya-point locations. In: toilet and bin status events
+ PS-08              Out: ghat and sampling-point layers. In: advisory state per ghat, shown as a status
+ PS-10              Out: all layers as map services, gap and lane events, heartbeats. In: operator
+                    overrides, logged
+ PS-11              Out: asset locations and lifecycle. In: installation and retrieval events with photos
+ PS-12              Out: heritage-site and trail locations; accessibility layer
+
+External sources are connected only through approved routes and subject to approval: APSAC
+base data and the State repository, RMC engineering drawings, police deployment plans
+(restricted), 108 and Fire staging points, and river-gauge data where the Water Resources
+department shares it.
+After Pushkaralu. The atlas becomes RMC’s living base map of civic assets: street lights, public
+toilets, water points, drains and parks keep their Place IDs, and the same change workflow serves
+Maha Shivaratri, Karthika masam, monsoon response and routine maintenance. Temporary
+Pushkaralu layers are archived as a dated record for 2039 planning.
+Handover and exit. RMC receives, at any time on request and in full at contract end: all data in
+GeoPackage, GeoJSON and Cloud-Optimised GeoTIFF; the database dump; infrastructure-as-
+code (OpenTofu, Ansible) that rebuilds the stack on any Kubernetes cluster; the source code
+of every PeopleWave component with build scripts; and runbooks. A second integrator, or
+APSAC, can run Sthala without us.
+Operations. Through the twelve days a PeopleWave GIS cell sits at the ICCC around the clock,
+with re-survey pairs on call per Nagara cluster; changes to software are frozen except security
+fixes, while data keeps flowing through the approval workflow. Afterwards the system passes
+to RMC’s GIS cell under an annual maintenance arrangement (Section 12).
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       19
+                                                                                        PeopleWave | Sthala Proposal
+
+
+
+
+            SECTION 10
+
+ 10         Implementation Plan & Timeline
+
+
+The plan follows the concept note’s calendar; because the five live-pilot tracks need a base map
+before Maha Shivaratri, Kotilingala is mapped first. The build is small: one database, four
+services, standard GIS tools, configuration over code.
+
+ Date or period           Milestone                     PeopleWave deliverable
+ 15 Oct 2026              Launch of the challenge       PS-09 selected; questions prepared
+ 26 Oct 2026              Clarification session         Questions on RMC layers, APSAC’s role, restricted layers,
+                                                        drone windows
+ 7 Nov 2026               Last date for submission      This proposal and supporting material
+ 10 Nov 2026              Pre-screening                 Documents and clarifications on request
+ 12 Nov 2026              Demo and pitch day            Working prototype of the core loop (below)
+ 15 Nov 2026              Results                       –
+
+ Nov 2026 – Jan 2027      Develop and integrate         APSAC consultation, data model and ID scheme, layer
+                                                        import (Nov); Kotilingala drone and foot survey (Dec); QA,
+                                                        status, gap engine, packs, APIs for the five live tracks, VAPT
+                                                        (Jan)
+ By 15 Feb 2027           Base layer published          Model compartment approved and live for PS-01, 02, 03, 05,
+                                                        07; maps printed; staff trained
+ Maha Shivaratri, 6       Readiness pilot at            Live status, gap engine, lane checks and offline packs in use,
+ Mar 2027                 Kotilingala                   subject to RMC approval; daily KPI reports
+ Mar – Jun 2027           Evaluate, refine, phase       Pilot report; survey of 68 compartments, 20 junctions and 10
+                          deployment                    Nagaras in waves, all approved by 31 May; load test; VAPT
+                                                        re-test; plates and packs issued; three joint drills
+ 26 Jun – 7 Jul 2027      Twelve-day operation          24x7 GIS cell, re-survey pairs, daily KPI reports
+                          from the ICCC
+ Jul 2027                 Retrieve and hand over        Retrieval checks with PS-11; post-event report; handover to
+                                                        RMC’s GIS cell
+
+
+
+Pitch-day demonstration plan
+On 12 November we will run the loop of Exhibit C on real devices with synthetic data: (1)
+the check letter catching a mistyped ID; (2) offline capture of a toilet block in QField; (3) QA
+rejecting it in a lane buffer, then steward approval; (4) the change in the API, tiles and a mock
+PS-04 locator within a minute; (5) a closure recolouring the gap map; (6) a pack delta to a
+phone in flight mode; (7) the exit-kit export. We will say which parts are prototype and leave a
+sandbox.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                               20
+                                                                                 PeopleWave | Sthala Proposal
+
+
+
+
+         SECTION 11
+
+ 11      Pilot Plan & Success Metrics
+
+
+Scope. PS-09 is not among the five problem statements that the concept note schedules for the
+live pilot at the Kotilingala model compartment around Maha Shivaratri, Saturday 6 March
+2027 (ABP Live). It is, however, the layer those pilots stand on, so we propose, subject to RMC
+approval, a readiness pilot: (1) the model compartment, its approaches and nearby Nagara
+facilities surveyed, approved and published by 15 February 2027 as the base layer for PS-01, 02,
+03, 05 and 07; (2) live status, gap analysis, lane checks and offline packs used by RMC staff and
+the ICCC through Maha Shivaratri. Kit: two RTK rovers, six phones, one survey team, about
+600 plates. Phased validation follows from March to May as each wave of compartments is
+approved.
+Drills and baseline. Two February dry runs (network cut; three closures in an hour). Baseline:
+the share of facilities whose position and status a sample check of today’s maps confirms. All
+figures are TARGETs; RMC finalises acceptance criteria before the pilot.
+
+ Measure                                 Pilot target    How measured
+ Positional accuracy (surveyed)       ≥ 98% within 2 m   Independent RTK check sample, ≥ 5% of assets (min.
+                                                         20)
+ Orthomosaic accuracy                   RMSE ≤ 10 cm     Withheld check points
+ Status freshness, live facilities      ≤ 15 min (p95)   Time since last confirmation, from status records
+ Status propagation                         ≤ 60 s       Event timestamps at Sthala, PS-04 and PS-10
+ Duplicates or misplaced                       0         Random field audit against the map
+ published
+ Ground-to-map discrepancy             median ≤ 60 min   Report time to approved change
+ fixed
+ Emergency lanes verified                 100% daily     Lane-check log
+ Field teams with a current pack             100%        Pack version reported at sync and spot checks
+ Read API and tiles availability           ≥ 99.9%       Monitoring; edge caches included
+ Usefulness to the five live tracks         ≥ 4 of 5     Survey of each track’s team and RMC officers
+ Scale-up: compartments                100% by 31 May    Sign-off register (68 + 20 + 10 areas)
+ approved
+
+
+
+   Go/no-go for scale-up. Base layer accepted by RMC and used by the live tracks; accuracy and
+   freshness met or a remediation plan accepted; no open critical or high security finding; no restricted
+   feature in any public output; APSAC’s comments addressed.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                        21
+                                                                        PeopleWave | Sthala Proposal
+
+
+
+
+         SECTION 12
+
+ 12      Indicative Cost & Commercial Model
+
+
+All figures are indicative; to be refined with the department; exclude GST, and exclude civil
+works, electricity and the salaries of RMC and departmental staff. Drones, GNSS receivers and
+devices are sourced from established OEMs and system integrators to PeopleWave’s specifi-
+cation, and drone flights are made by a certificated operator, with named partners confirmed
+before the pilot; unit prices are planning assumptions to be replaced by quotations. Any work
+that APSAC chooses to carry out itself under G.O. Ms. No. 6 comes off these figures.
+
+ Line item (| lakh)                                                     Pilot         Pushkaralu
+                                                                (Kotilingala)       (incremental)
+
+ Drone survey and processing: model compartment; then                   1.50                 12.00
+ about 40 km2 at |20,000 per km2 plus two ghat-strip refresh
+ flights at |2 lakh
+ RTK GNSS rovers at |1.5 lakh: 2 for the pilot; 6 more for              3.00                  9.00
+ scale-up
+ Rugged field phones at |14,000: 6 for the pilot; 40 more for           0.84                  5.60
+ survey and status teams
+ Field surveyors at |35,000 a person-month: 4 for the pilot;            1.40                 13.65
+ 39 for scale-up and the event
+ Weatherproof place plates with QR: 600 at |150; then 12,000            0.90                 14.40
+ at |120
+ Printed sector maps (A1 laminated, large-print and pocket                 –                  2.95
+ editions)
+ Platform configuration, data model and integration (five               6.00                 18.00
+ live tracks; then all tracks, APSAC, load tests)
+ State-cloud hosting: 3 months for the pilot; production, DR            0.60                  2.40
+ and staging for 4 months
+ Security testing by an empanelled auditor (pass-through)               1.50                  3.00
+ Training and drills                                                    0.75                  3.00
+ On-site support, GIS cell and 24x7 operations                          1.50                  8.00
+ Subtotal                                                              17.99                 92.00
+ Contingency (10%)                                                      1.80                  9.20
+ Total                                                                 19.79                101.20
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                            22
+                                                                              PeopleWave | Sthala Proposal
+
+
+
+
+ Kit                         Contents                                                          Unit cost
+
+ Survey pair kit             1 RTK rover with pole and 2 rugged phones with QField            |1.78 lakh
+                             and ODK
+ Status reporter             Status app on the officer’s existing phone or a pool phone;      |0.14 lakh
+                             laminated sector map
+ Nagara edge cache           Runs on the Nagara edge hub shared with other tracks, or a          shared
+                             mini-PC from the spares pool
+
+Pilot and scale-up together give 8 RTK rovers, 46 field phones and 12,600 plates. If PS-02’s
+location codes use the same plates, the plate cost is counted once.
+Unit economics. At 8–10 crore footfall the Pushkaralu total costs about 10–13 paise per pilgrim,
+or about |1.49 lakh per compartment, all-in; pilot and Pushkaralu together come to |120.99
+lakh (|1.21 crore). The atlas then serves every other track at no extra cost.
+Capex-light option. Renting the six scale-up RTK rovers (planning rate |15,000 a month)
+and the 40 phones (|2,500 a month) for three months replaces |14.60 lakh of purchases with
+|5.70 lakh of rental, saving |8.90 lakh, or |9.79 lakh with contingency: a Pushkaralu total of
+|91.41 lakh (|0.91 crore). RMC still keeps the two pilot rovers and six phones for permanent
+maintenance.
+After the event. Keeping the atlas as RMC’s living civic-asset map costs about |12.00 lakh
+a year: hosting |2.40 lakh, maintenance and support |4.80 lakh, an annual riverfront drone
+refresh |2.40 lakh, part-time field verification |1.80 lakh and refresher training |0.60 lakh.
+Commercial model. A fixed price for the pilot, with suggested milestones of 40% on publication
+of the Kotilingala base layer, 40% on completion of the readiness pilot and 20% on acceptance
+of the pilot report; for scale-up, a fixed price per approved compartment for survey and a fixed
+price for platform services, with hardware, plates, hosting and security testing passed through
+at actuals; afterwards, a cancellable annual maintenance arrangement. Funding can combine
+RTIH pilot support, RMC and departmental budgets and CSR sponsorship of plates and maps,
+as §9 of the concept note envisages.
+
+                          Status quo                               With Sthala
+
+ Names and maps           CAD, PDF and spreadsheets per            One gazetteer of Place IDs and one
+                          department; several names per place      map for all
+ Keeping current          Re-drawn when someone notices            Field capture, QA and named
+                                                                   approval within the hour
+ Status and gaps          Phone calls to the ground                Live status with freshness;
+                                                                   walking-time gap maps and ranked
+                                                                   options
+ After the event          Files scattered; temporary assets hard   Living civic-asset map; dated archive;
+                          to reconcile                             retrieval checks
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                   23
+                                                                                 PeopleWave | Sthala Proposal
+
+
+
+
+         SECTION 13
+
+ 13      Risks & Mitigations
+
+
+
+ Risk                                  Rating      Mitigation
+
+ Status goes stale because              High       Freshness windows that turn facilities unverified, never
+ departments stop                                  falsely open; one-tap confirmation; status fed by PS-06
+ confirming                                        and PS-11 events; ICCC duty officer chases stale layers
+ Survey of 68 compartments              High       Waves from March with weekly burn-down; surveyor
+ not finished by 31 May                            pool hired in Rajamahendravaram; orthomosaic
+                                                   digitising reduces foot survey; priority classes (lanes,
+                                                   medical, toilets, water) first
+ Works move facilities after           Medium      Re-survey pairs per Nagara; change capture within the
+ survey                                            hour; PS-11 installation events trigger checks
+ Security-restricted locations         Medium      Layer class enforced at build time; automated test that
+ leak into public outputs                          no restricted class appears in public tiles or packs;
+                                                   police review before each public release
+ APSAC process or standards            Medium      Consult APSAC in November; adopt its schemas and
+ differ from our design                            base data; deposit datasets; host on APSAC
+                                                   infrastructure if directed
+ Drone flights restricted              Medium      Dawn windows with spare days; Digital Sky checks
+ (airspace, weather, security)                     early; APSAC or satellite imagery and foot survey as
+                                                   fallback
+ GNSS accuracy poor near               Medium      RTK with CORS or local base; offsets from orthomosaic;
+ structures, trees or the river                    accuracy method stored and checked on an
+                                                   independent sample
+ Other teams do not adopt              Medium      Open profile and sandbox from January; aliases and
+ Place IDs                                         Plus Codes accepted; ID resolver as a simple public API
+ River level changes usable            Medium      Wet-step band trimmed daily from gauge data or a
+ ghat area                                         morning field reading; PS-01 receives updated usable
+                                                   areas
+ Field networks saturate at              Low       Offline packs, Nagara edge caches, printed sector maps
+ peak                                              with Place IDs
+ OpenStreetMap licence                   Low       RMC layers kept as a separate database; attribution on
+ misapplied                                        every map; data licence register
+
+
+   Residual risk. A map can be right and still be ignored. The pilot measures use, not only accuracy:
+   how often the live-pilot tracks and RMC officers query Sthala, and how many ground-to-map
+   discrepancies are reported and fixed. Sthala also cannot see facilities that nobody reports; the
+   daily lane checks and random field audits limit, but do not remove, that gap.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         24
+                                                                                   PeopleWave | Sthala Proposal
+
+
+
+
+          SECTION 14
+
+ 14       Alignment to Evaluation Criteria
+
+
+The concept note lists the Stage 1, 2 and 3 criteria without published marks. The table maps
+every criterion to where this proposal addresses it.
+
+  Stage      Criterion                        How Sthala addresses it                               Section
+
+      1      Eligibility and valid entity     Startup (newly incorporated LLP) and MSME,               2
+                                              Udyam UDYAM-TN-02-0433641, LLPIN
+                                              ADB-4518; DPIIT recognition to be furnished
+                                              before any work order, if required
+      1      Completeness of the              Solution, architecture, privacy, plan, pilot, cost,     2–13
+             application                      risks and entity details in one document
+      1      Relevance to the selected        Single entry for PS-09: every facility class            1, 3
+             problem statement                named in the problem statement mapped, kept
+                                              current and shared
+      1      Originality, clarity and         Speakable Place IDs, freshness-aware status,             4
+             alignment with objectives        walking-time gap maps, built inside the State’s
+                                              APSAC framework
+      2      Innovation and originality       Check-lettered Place IDs, unverified instead of         4, 6
+                                              false open, river-level-aware usable area, ranked
+                                              options to close gaps
+      2      Technical feasibility            Mature open-source GIS stack, four small                 5
+                                              services, offline packs, edge caches, sovereign
+                                              hosting, load test at five times the planning peak
+      2      Problem-solution                 Every gap in Exhibit A mapped to a capability           3, 4
+             alignment
+      2      Scalability and                  Same pattern from one compartment to 68                 5, 9
+             interoperability                 compartments, 20 junctions and 10 Nagaras;
+                                              OGC API Features, tiles, GeoJSON,
+                                              CloudEvents; base layer for every track
+      2      Expected impact                  Accuracy, freshness, coverage within walking             11
+                                              thresholds, lanes verified daily, use by other
+                                              tracks
+      2      Implementation readiness         Pitch-day prototype, base layer by 15 February,         1, 10
+                                              StartupOS (built and deployed, not yet formally
+                                              approved)
+      2      Cost-effectiveness and           |19.8 lakh pilot, |1.01 crore Pushkaralu, 10–13          12
+             sustainability                   paise per pilgrim, capex-light option, |12 lakh a
+                                              year afterwards
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         25
+                                                                                 PeopleWave | Sthala Proposal
+
+
+
+
+  Stage      Criterion                        How Sthala addresses it                             Section
+
+     2       Field reliability in crowds;     Degradation ladder, printed maps, re-survey          5, 7, 9
+             ease of maintenance              pairs; standard tools that RMC’s GIS cell and
+                                              APSAC already know
+     3       Clarity of solution and          Exhibits A to C: the problem, the console, a          3, 4
+             understanding of the             minute-by-minute closure
+             problem
+     3       Demonstrated                     Seven-step live demonstration; prototype and           10
+             functionality and maturity       production parts stated plainly
+     3       Feasibility in high-footfall     Planning load of 3,000 status events an hour;         5, 7
+             conditions                       dawn-only flights; offline operation
+     3       Benefits, measurable             KPI table with measurement method; go/no-go           11, 7
+             outcomes, relevance to           criteria; steward roles for each department
+             departments
+     3       Integration, scalability,        Interop Profile, event table, exchanges with all      9, 10
+             reliability and timeline         eleven other tracks; official calendar
+     3       Data protection, privacy,        DPDP Act and Rules, CERT-In Directions,               7, 8
+             cybersecurity, accessibility,    APSAC G.O., geospatial guidelines, Drone
+             legal compliance                 Rules, ODbL, §10 table, accessibility layer
+     3       Cost-effectiveness,              BOQ, unit economics, post-event opex,                  12
+             maintenance and                  status-quo comparison
+             sustainability
+     3       Capability to implement,         AP-local team in Rajamahendravaram;                   1, 9
+             demonstrate, support and         StartupOS; 24x7 GIS cell through the twelve
+             maintain                         days; exit kit
+     3       Roadmap to the Maha              Base layer by 15 February; readiness pilot on 6      10, 11
+             Shivaratri pilot                 March 2027 at the Kotilingala model
+                                              compartment
+
+
+
+
+                                                                                    Bhargav Nanekalva
+                                                           Founder & CEO, PeopleWave Solutions LLP
+                D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East Godavari, Andhra Pradesh – 533124
+                                                    bhargav@peoplewave.org • +91-9113536167 • peoplewave.org
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                        26
+                                                                                      PeopleWave | Sthala Proposal
+
+
+
+
+         ANNEX
+
+  §
+         Sources
+
+
+ [1] East Godavari District, Godavari Pushkaralu 2027.
+     https://eastgodavari.ap.gov.in/godavari-pushkaralu-2027/
+ [2] The Hindu, AI to help manage crowd during 2027 Pushkaralu, Aug 2026. thehindu.com/. . . /article71388987
+ [3] Times of India, Rs 4,000 crore works for Pushkaralu 2027, Aug 2026.
+     timesofindia.indiatimes.com/. . . /133520365
+ [4] Times of India, 373 ghats and tent cities planned, Feb 2026. timesofindia.indiatimes.com/. . . /128822260
+ [5] Times of India, Early start to Pushkaralu works, Jan 2026. timesofindia.indiatimes.com/. . . /127318995
+ [6] Times of India, Infrastructure push across six districts, Jun 2026. timesofindia.indiatimes.com/. . . /131470438
+ [7] PIB, Maha Kumbh 2025 backgrounder, Feb 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/feb/doc2025226509201.pdf
+ [8] MHA, Rajya Sabha reply on the Pushkar Ghat stampede, 5 Aug 2015.
+     https://mha.gov.in/MHA1/Par2017/pdfs/par2015-pdfs/rs-050815/1827.pdf
+ [9] The Hindu, Stampede at Pushkar ghat, Jul 2015. thehindu.com/. . . /article7420848
+[10] NDTV, Stampede at Godavari Pushkaralu, Jul 2015. ndtv.com/. . . /781220
+[11] Government of AP, ITE&C Dept., G.O. Ms. No. 6, APSAC designated nodal agency for RS, GIS and WebGIS, 17
+     Mar 2026. https://apsac.ap.gov.in/wp-content/uploads/2026/03/2026ITC_40920_MS6_E.pdf
+[12] Survey of India, CORS portal: introduction. https://cors.surveyofindia.gov.in/introduction.php
+[13] OGC, OGC API – Features (ISO 19168-1). https://ogcapi.ogc.org/features/
+[14] MoHUA, Harmonised Guidelines and Standards for Universal Accessibility in India 2021.
+     https://niua.in/intranet/sites/default/files/2076.pdf
+[15] Gazette of India, Digital Personal Data Protection Act 2023.
+     https://egazette.gov.in/WriteReadData/2023/247847.pdf
+[16] PIB, Digital Personal Data Protection Rules 2025, Nov 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
+[17] MeitY, DPDP Rules explanatory note.
+     https://www.meity.gov.in/static/uploads/2024/02/177897517eb68c21f247bc3247a2f506.pdf
+[18] DST, National Geo-Spatial Service Portal (Guidelines of Feb 2021, self-certification).
+     https://geospatial.dst.gov.in/
+[19] PIB, National Geospatial Policy 2022 backgrounder, Feb 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/feb/doc2025227509401.pdf
+[20] PIB, Ministry of Civil Aviation notifies liberalised Drone Rules 2021, 26 Aug 2021.
+     https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1749154&lang=2&reg=3
+[21] OpenStreetMap, Copyright and Licence (ODbL). https://www.openstreetmap.org/copyright
+[22] CERT-In, Directions under section 70B(6), 28 Apr 2022.
+     https://cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+[23] PIB, SACHET and cell-broadcast alerts, 29 Apr 2026.
+     https://www.pib.gov.in/PressReleasePage.aspx?PRID=2256706
+[24] ABP Live, Maha Shivratri 2027 date. news.abplive.com/. . . /1827282
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             27
+

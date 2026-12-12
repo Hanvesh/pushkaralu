@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("PS02_DATABASE_URL")
+}
+
+model Incident {
+  id String @id @default(cuid())
+  placeId String
+  jurisdictionCode String
+  incidentType String
+  priority String
+  status String
+  version Int @default(1)
+  commanderId String?
+  openedAt DateTime @default(now())
+  closedAt DateTime?
+  dispatches Dispatch[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([placeId,status])
+}
+model ResponderUnit {
+  id String @id @default(cuid())
+  jurisdictionCode String
+  status String
+  skills String[]
+  dispatches Dispatch[]
+}
+model Dispatch {
+  id String @id @default(cuid())
+  incidentId String
+  responderUnitId String
+  assignedBy String
+  assignedAt DateTime @default(now())
+  acknowledgedAt DateTime?
+  arrivedAt DateTime?
+  outcome String?
+  incident Incident @relation(fields:[incidentId],references:[id])
+  responderUnit ResponderUnit @relation(fields:[responderUnitId],references:[id])
+  @@unique([incidentId,responderUnitId])
+}
+model OutboxEvent {
+  id String @id @default(cuid())
+  aggregateType String
+  aggregateId String
+  eventType String
+  payload Json
+  occurredAt DateTime @default(now())
+  publishedAt DateTime?
+}

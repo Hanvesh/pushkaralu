@@ -1,0 +1,1532 @@
+                                                                     TECHNICAL PROPOSAL
+
+
+
+
+                                             Saarathi
+                        Traffic, Parking & Shuttle Coordination
+
+
+                                                                                          Prepared for
+                                          Rajamahendravaram Municipal Corporation (RMC)
+                                                              Ratan Tata Innovation Hub (RTIH)
+                                                                 Government of Andhra Pradesh
+Godavari Pushkaralu 2027 Innovation Challenge • PS-05 Intelligent Traffic, Parking & Shuttle Management
+
+
+
+
+                                                    Submitted by: PeopleWave Solutions LLP
+                                              D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram,
+                                                            East Godavari, Andhra Pradesh – 533124
+                 Bhargav Nanekalva, Founder & CEO • bhargav@peoplewave.org • +91-9113536167
+                                                       Website: peoplewave.org • Date: October 2026
+                                                                                          PeopleWave | Saarathi Proposal
+
+
+
+
+              SECTION 0
+
+    0         Contents
+
+1       Why PeopleWave                                                                                                     2
+
+2       Executive Summary                                                                                                  3
+
+3       Problem Statement                                                                                                  4
+
+4       Solution Overview                                                                                                  6
+        4.1    Saarathi Park: every lot, live . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.2    Saarathi Shuttle: buses that keep their spacing . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.3    Saarathi Junction: queues seen early. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.4    Saarathi Forecast: the next three hours. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.5    Pedestrian corridors and crossings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.6    Rehearse before the day: the open city model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+        4.7    ICCC integration and offline operation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5       Technical Architecture                                                                                             9
+        5.1    Sovereign deployment and graceful degradation . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+6       Flow Models, Forecasts & Decision Logic                                                                          11
+
+7       Field Operations, Users & Accessibility                                                                          14
+
+8       Privacy, Security & Compliance                                                                                   16
+        8.1    Compliance with concept-note §10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+9       Integration, Interoperability & Sustainability                                                                   18
+
+10 Implementation Plan & Timeline                                                                                        20
+        10.1 Pitch-day demonstration plan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+11 Pilot Plan & Success Metrics                                                                                          21
+
+12 Indicative Cost & Commercial Model                                                                                    22
+
+13 Risks & Mitigations                                                                                                   24
+
+14 Alignment to Evaluation Criteria                                                                                      25
+
+        Sources                                                                                                          27
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                      1
+                                                                                PeopleWave | Saarathi Proposal
+
+
+
+
+         SECTION 1
+
+  1      Why PeopleWave
+
+
+PeopleWave Solutions LLP is a newly incorporated start-up and registered MSME headquar-
+tered in Bommuru, Rajamahendravaram, the city that hosts Godavari Pushkaralu 2027. This is
+our single entry for PS-05, Saarathi. PeopleWave submits one self-contained entry per problem
+statement, as §13(d) of the concept note allows; each can be awarded and deployed on its own,
+and all of them follow the open Pushkara Interop Profile, so they work equally with other teams’
+winning solutions. A shared platform team builds the common core once (identity, events,
+maps, notifications), and each track has its own lead; Rajamahendravaram-based hiring and
+partner integrators scale field work.
+Proven in the Andhra Pradesh government ecosystem. The PeopleWave team won the Design
+Spark Challenge 2026, the 48-hour design-led innovation programme run by the Ratan Tata
+Innovation Hub (RTIH) with APIS and the School of Design Thinking for the State of Andhra
+Pradesh, with LW-Connect, a privacy-first learning, mentorship and ecosystem platform. We
+then built that concept into StartupOS (startuposv2.peoplewave.org), a production-grade, role-
+aware innovation and learning-management platform for RTIH spanning founders, mentors,
+hub administrators, regional spoke coordinators and a state (CM Office) oversight view across
+an Amaravati hub and district spokes. StartupOS is built to production grade and deployed;
+final government sign-off is pending amid governance transitions, so we describe it honestly as
+built and deployed, not yet formally approved. It already exercises the engineering Saarathi needs:
+
+ Demonstrated in StartupOS            What it becomes in Saarathi
+
+ Role- and jurisdiction-aware         Inspectors see their junctions, attendants their lot; the ICCC sees the
+ access control                       city
+ Hub-and-spoke                        Police, APSRTC depots and lot teams share one picture; each can
+ multi-tenancy                        work alone
+ Privacy-safe aggregate views         Counts, occupancy and headways only: no plates, faces or journeys
+ by role
+ AI copilot woven into real           Forecasts and diversion plays that an officer accepts or rejects
+ workflows
+
+The home advantage. Based in Rajamahendravaram, we can survey lots and junctions with
+RMC and the police, install and test counters, train attendants and marshals in Telugu and run
+a 24x7 operations cell through all twelve days without travel overheads. After the event we
+remain in the city, so Saarathi can stay with RMC as a permanent parking and traffic-monitoring
+service for Maha Shivaratri, Karthika masam and everyday congestion.
+
+   Scope and stance. This document covers PS-05 alone; other tracks appear only as integration
+   points through open APIs. Sovereign hosting and human-in-the-loop decisions by default: Saarathi
+   recommends, officers decide. We make no claims of revenue or large team size; every performance
+   figure here is a target to validate in the pilot.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                           2
+                                                                                   PeopleWave | Saarathi Proposal
+
+
+
+
+           SECTION 2
+
+  2        Executive Summary
+
+
+Saarathi (సారథి, Telugu for “charioteer”) is a privacy-first, open-source, sovereign-deployable
+system that gives the police, RMC, APSRTC and the ICCC one live picture of parking, shuttles,
+junctions and pedestrian approaches, and turns it into officer-approved action:
+ ■ Park. Live lot occupancy from gate counts; “full, next lot” on boards. No plates read or
+   stored.
+ ■ Shuttle. GPS buses as open GTFS-Realtime; bunching alerts, holding advice, stop queues.
+
+ ■ Junction. Counts and queue alerts at the 20 junctions, with pre-approved diversion plays.
+
+ ■ Forecast. One-to-three-hour inflow from special trains, buses and approach counts, shared
+   with PS-01.
+ ■ Rehearse. Every play tested in an open Eclipse SUMO model of the city before it is used.
+
+Saarathi works through network outages at its edge boxes and feeds the ICCC (PS-10) through
+open APIs. Pilot: live at the Kotilingala model compartment, Maha Shivaratri (6 March
+2027); scale-up: 68 compartments, 20 junctions, 10 Nagaras, 26 June to 7 July 2027; then a
+permanent RMC service. Cost: |32.0 lakh pilot, |2.11 crore Pushkaralu, 21–26 paise per pilgrim
+(Section 12).
+
+
+          ≤ 5%                       ≤ 60 s                   ≥ 10 min                              0
+      lot occupancy error         from a lot or junction        warning before              number plates, faces
+
+     against audited manual      change to every VMS           a junction queue               or video frames
+
+        counts TARGET           board and feed TARGET         spills back TARGET             stored by Saarathi
+
+
+
+
+ Entity Details                      Information
+
+ Entity                              PeopleWave Solutions LLP
+ Entity type (application)           Startup (newly incorporated LLP) + MSME
+ MSME / Udyam Reg. No.               UDYAM-TN-02-0433641 (Micro enterprise, Services)
+ Date of incorporation               20 August 2026 (LLPIN ADB-4518)
+ Primary contact                     Bhargav Nanekalva, Founder & CEO
+ Email / Mobile                      bhargav@peoplewave.org • +91-9113536167
+ Website                             https://peoplewave.org
+ Operating address                   D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East
+                                     Godavari, Andhra Pradesh – 533124
+ Problem statement                   PS-05, Godavari Pushkaralu 2027 Innovation Challenge (single entry
+                                     for this track)
+ DPIIT recognition                   To be furnished before any work order, if required
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                              3
+                                                                            PeopleWave | Saarathi Proposal
+
+
+
+
+         SECTION 3
+
+  3      Problem Statement
+
+
+The scale. Godavari Pushkaralu returns to Rajamahendravaram from 26 June to 7 July 2027
+(district administration). The State expects 8–10 crore pilgrims and has planned 4,932 works
+worth about |4,026 crore, with AI for crowd management (The Hindu; TOI). Plans describe
+a Maha Kumbh-scale event with 373 ghats, 139 of them new, and tent cities (TOI), later 525
+ghats across six districts on the river’s 212 km in the State (TOI). Railway authorities plan
+nearly 60 additional train services, and the District Collector has asked the police and transport
+departments for route maps, station entry and exit points and walking routes, and for RMC’s
+command rooms to be interlinked with the Pushkaram control rooms and the Railways (The
+Hindu). The State has also sought the Chennai Unified Metropolitan Transport Authority’s
+help with vehicular traffic, traffic dispersal modelling and real-time monitoring (New Indian
+Express). Saarathi is designed to put such plans to work on the day.
+What 2015 showed. On the busiest Saturday of the last Maha Pushkaralu, about 20 lakh
+people bathed in Rajahmundry in a single day; NH-16 jammed from both Visakhapatnam
+and Vijayawada, a bus journey from Vijayawada took 9–10 hours instead of three, Pushkaram
+special trains ran hours late and one pilgrim reported nearly an hour to cross a single toll gate.
+Autos and mini-vans were stopped a couple of kilometres from the ghats to keep roads clear
+for emergency vehicles, and pilgrims walked up to 5 km to Kotilingala ghat, which drew the
+largest numbers (TOI). APSRTC moved some 150 Visakhapatnam city buses to Rajahmundry
+for a free Pushkaralu service and diverted 200–400 more to the route, leaving city commuters
+short (TOI). On the opening day, 14 July 2015, a stampede at Pushkar Ghat killed 27 pilgrims
+and injured 31 (MHA, Rajya Sabha; The Hindu). We do not claim a traffic system would have
+prevented it. The link we design for is narrower: when vehicles and shuttles release people in
+uncontrolled pulses, the crowd at the ghats inherits those pulses, so steadier, forecast arrivals
+help the crowd teams of PS-01.
+
+   Planning load (assumption, not a forecast). If Rajamahendravaram’s peak day again sees about
+   20 lakh visitors and 30% arrive by car, jeep or tempo at four persons per vehicle, that is roughly
+   1.5 lakh vehicle arrivals over a 16-hour day, or about 9,400 an hour. We therefore size Saarathi for
+   10,000 vehicle movements an hour across 30 lots and 20 junctions, and for 300 shuttle buses, and
+   refine all three with the police and APSRTC from pilot data.
+
+From gaps to design. Exhibit A shows a peak morning as it typically unfolds today. Each of its
+six gaps, plus the concept note’s requirement of reliability under local conditions, maps to a
+Saarathi capability in the table that follows it.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                     4
+                                                                                                                           PeopleWave | Saarathi Proposal
+
+
+
+
+      Exhibit A | The Problem Today (one peak morning, six gaps)
+
+                                                                                                                   Control room today
+                        5    Queue spills back onto NH-16; diversion improvised by radio
+
+                                                                                                                     Wireless log
+                                                     J      NH-16
+                                                                                                                     05:40 “P1 almost full, I think”
+                                                                P1     నిండింది                                      05:52 “Train in, big crowd at station”
+                                                                                                                     05:58 “J3 jammed, send men”
+                                                                                               2
+            Lot P2 has space, but drivers on                                                                         06:05 “Where are buses 14, 15?”
+       1                                                                                           P1 full; cars
+            NH-16 cannot see it
+                                                                                                   queue at its
+              P2                                                                                   gate
+
+
+                                                                        Special train arrives; city teams
+                                                                  4
+                                                                        learn of it from the crowd
+                                                                                                                     Whiteboard
+
+                                         3                                                                            P1      ?          last updated 04:30, by
+                                                                                    Railway station                                      phone
+                       Two shuttles bunch,                                                                            P2      ?
+                       then a 25-minute gap
+                                                                                                                      P3      ?
+                                                                                                                      P4      ?
+                                                     J               ghat road
+
+                                                                                                                   No shared picture: counts arrive late and by
+                                                                                                                   voice; no forecast, no record for next time.
+                                                                                  ghat steps
+
+
+      6    Pedestrians and autos share the last kilometre                              River Godavari
+
+
+
+                                  Schematic of a typical peak morning; synthetic scene, not to scale, no real data.
+
+
+
+
+ Gap today                                            What Saarathi does (section)
+
+ 1. Drivers cannot see which                          Live occupancy on VMS boards, PS-04 channels and the map (4.1, 7)
+ lot has space
+ 2. Lots fill blind; gates jam                        Entry and exit counters with attendant checks; “full” declared early,
+                                                      next lot signed (4.1, 6)
+ 3. Shuttles bunch, then leave                        GPS to GTFS-Realtime, headway alerts, holding advice, stop queues
+ long gaps                                            (4.2)
+ 4. Train and bus surges arrive                       One-to-three-hour inflow forecast from schedules and approach
+ unannounced                                          counts (4.4)
+ 5. Junction queues spill back;                       Counts, queue alerts and pre-tested diversion plays (4.3, 6)
+ diversions improvised
+ 6. Pedestrians and vehicles                          One-way pedestrian corridors and crossing marshals with the app
+ share the last kilometre                             (4.5)
+ Networks saturate at peak                            Edge boxes buffer counts; SMS and radio fallbacks; boards hold
+                                                      their last safe message (5.1)
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                             5
+                                                                                                                     PeopleWave | Saarathi Proposal
+
+
+
+
+               SECTION 4
+
+  4            Solution Overview
+
+
+Saarathi is one live movement picture with officer-approved plays. Counters at lot gates and
+junctions, GPS on shuttle buses, schedules from the Railways and APSRTC, and short reports
+from attendants and marshals all arrive in one place, in Pushkara Place IDs that every team
+shares. Saarathi forecasts where pressure will build in the next one to three hours, recommends
+the pre-approved play that relieves it, and pushes the approved message to VMS boards, shuttle
+drivers, pilgrim channels and the ICCC within a minute. Exhibit B shows the traffic-cell console;
+Exhibit C follows one synthetic morning minute by minute.
+
+   Three design rules. Count vehicles and people, never identify them: no number-plate recognition, no
+   face processing, no phone tracking and no stored video. No software closes a road, diverts traffic or
+   holds a bus; a named officer approves every play. Every play is rehearsed in simulation and on a drill
+   day before it is used on a festival day.
+
+
+
+
+      Exhibit B | The Saarathi Traffic-Cell Console (target state; 05:48 in Exhibit C)
+
+
+         Saarathi            సారథి                                            Traffic cell, ICCC • Inspector on duty • 05:48                  TE | EN
+
+
+
+         Live map • Kotilingala sector                                   Recommended play                                Shuttle line G
+                                                          V2             J3 SPILLBACK IN 12 MIN                                       queue 300
+                                                                                                                                 S1
+               NH-16
+      J2                           J3                                    Queue 180 m, growing 15 m a minute.
+                                                                         Play D-2: eastbound cars to P4 via the by-
+                V5                                                       pass; V2 and V5 show “P1 FULL, P4 1.2 km”.              S2   queue 40
+                                                                         Rehearsed in SUMO: J3 queue −55% (simu-
+                                                 P1 98%                  lated).
+                  P4 41%
+                                                                                                                                 S3   14, 15 at 05:34
+
+                                                                          Accept         Modify          Reject                       headway was 1 min
+                  P2 64%                        14+15                                                                                 (plan 6)
+      bypass
+
+
+
+
+                                                                                                                               S4
+                                                                                                                          15 HELD 05:34
+                                                 P3 81%
+                                                                         Parking lots                    పార్కింగ్
+                                                                         P1                         FULL
+                                                                                                                         Arrivals, next 2 h
+                                                               Station                                                   next special 06:40, ∼1,700
+                                                                         P2                         full 07:40
+
+
+                                                                         P3                         full 06:25
+                                   J1
+
+                                                                         P4                         overflow
+               counts refresh 15 s • map: OSM
+
+                                                                         Attendant check P1 05:40: 412 of 420
+                                                        River Godavari   (counter 409)                                   06:00                    08:00
+
+
+
+
+   Target future-state mock; synthetic placeholders only; lot capacities, times and plays are illustrative.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                     6
+                                                                        PeopleWave | Saarathi Proposal
+
+
+
+
+Saarathi Park: every lot, live
+Each parking ground gets an entry-and-exit counting kit: an edge box that counts vehicles
+crossing virtual lines at the gate from one or two cameras, with an infrared beam counter as an
+independent check, plus an attendant handheld. The box keeps only counts by vehicle class
+(two-wheeler, car, bus, tempo); it reads no plates and stores no frames. Attendants confirm
+occupancy with a quick tally every hour or when asked, which corrects counter drift (Section 6).
+Status moves through Open, Filling, Full and Closed with hysteresis so boards do not flicker, and
+“Full” triggers the next-lot message on approach VMS boards, in the PS-04 pilgrim channels and
+on the PS-09 map. Each lot also issues a colour-coded return token naming the lot and its shuttle
+line, so elderly pilgrims can find their way back without a phone. (Serves Problem-Solution
+Alignment; Expected Impact.)
+
+Saarathi Shuttle: buses that keep their spacing
+Plug-in GPS trackers (or the driver-phone app where trackers are not fitted) report every 10
+seconds to Traccar; Saarathi matches positions to the planned shuttle lines and publishes GTFS
+schedules and GTFS-Realtime vehicle positions and arrival predictions, open formats any app
+or display can read (GTFS Realtime reference). Stop marshals log queue length in two taps.
+Saarathi flags bunching and long gaps, recommends holding a bus at a control stop, inserting a
+spare or short-turning, and the depot controller decides; the driver receives the instruction by
+app or SMS. (Serves Innovation & Originality; Technical Feasibility.)
+
+Saarathi Junction: queues seen early
+At each of the concept note’s 20 junctions an edge box counts vehicles by class and pedestrians
+by direction, and measures how far the queue reaches using detection zones at set distances
+from the stop line; where cameras are not available, marshals report queue reach in the app.
+When a queue is forecast to reach a critical point (a lot gate, a hospital access, the next junction)
+within 15 minutes, Saarathi raises an alert with the pre-approved diversion play for that pattern.
+Plays are agreed in advance with the police: trigger, routes, VMS messages, marshal positions
+and stand-down condition. (Serves Expected Impact; Scalability & Interoperability.)
+
+Saarathi Forecast: the next three hours
+Special-train and APSRTC timetables, shared by the agencies as GTFS or spreadsheets, give the
+scheduled arrivals; counts on the city’s entry approaches give road inflow; lot and shuttle data
+give the local state. Saarathi combines them into 15-minute forecasts for one to three hours
+ahead, with a range rather than a single number, and publishes the expected pilgrim inflow
+per Nagara to PS-01 so crowd teams see pressure before it reaches the ghats. (Serves Innovation
+& Originality.)
+
+Pedestrian corridors and crossings
+For the last kilometre, plays define one-way pedestrian corridors, holding points and crossings.
+Crossing marshals use the app to report a held or released crossing and to request help; Saarathi
+counts pedestrians at corridor gates and shares the flow with PS-01. Vehicle plays never route
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                               7
+                                                                                               PeopleWave | Saarathi Proposal
+
+
+
+
+traffic through an active pedestrian corridor; that rule is checked in simulation and again when
+a play is approved. (Serves Expected Impact; public safety.)
+
+Rehearse before the day: the open city model
+An Eclipse SUMO model of Rajamahendravaram, imported from OpenStreetMap and calibrated
+with pilot counts, lets the police and RMC test each play against peak, rain and closure scenarios
+before approval; SUMO models road vehicles, public transport and pedestrians and imports
+OpenStreetMap networks (Eclipse SUMO). After the event, the same model supports RMC’s
+road-works and festival planning. (Serves Implementation Readiness; Sustainability.)
+
+ICCC integration and offline operation
+Saarathi publishes CloudEvents, OpenAPI 3.1 REST, GTFS-Realtime and CAP 1.2 alerts to
+the PS-10 ICCC and other tracks (Section 9). Edge boxes keep counting and buffering when
+backhaul fails, VMS boards hold their last approved message, and attendants fall back to SMS
+tallies. If the ICCC platform is late, Saarathi’s console runs on an ICCC screen. (Serves Scalability
+& Interoperability.)
+
+
+      Exhibit C | One Peak Morning (synthetic, Kotilingala sector)
+
+                   Forecast: special train 05:31, 38 buses by 06:30, P1 full by about 05:55. The
+    04:40                                                                                              Forecast
+                   inspector accepts the morning plan: P4 opens, two spare shuttles to S1.
+
+                   P1 passes 85%: status Filling. Approach boards V2 and V5 add “P2 and P4
+    05:10                                                                                              Filling
+                   have space”; PS-04 channels and the PS-09 map update within a minute.
+
+                   The special train arrives. The marshal at stop S1 logs a queue of about 300;
+    05:31                                                                                              Train in
+                   Saarathi sends both spare shuttles to S1.
+
+                   Buses 14 and 15 reach S3 one minute apart against a planned six. The depot
+    05:34                                                                                              Bunching
+                   controller accepts “hold 15 for 3 min”; the driver confirms on the app.
+
+                   J3 queue reaches 180 m and is forecast to block P1’s gate and the medical-
+    05:36                                                                                              Queue alert
+                   camp access in 12 minutes.
+
+                   The inspector checks play D-2 (Exhibit B) and the live view, and accepts it;
+    05:48                                                                                              Play D-2
+                   boards, marshals and the ICCC update within 60 s.
+
+                   P1 is declared Full after the attendant’s check (412 of 420). Its gate closes to
+    05:52                                                                                              P1 Full
+                   new cars; the lot exit stays open.
+
+                   J3 queue falls below 60 m; P4 is at 58%. The S1 queue clears with a 9-minute
+    06:20                                                                                              Recovering
+                   longest wait.
+
+                   The inspector stands D-2 down. Saarathi files an after-action note with counts,
+    06:45                                                                                              Stand down
+                   timings and decisions for the drill review.
+
+                   Alert 12 min before spillback (target ≥ 10 min); every action approved by an officer.
+
+
+   Synthetic scenario; times, counts, codes and plays are placeholders for illustration.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                      8
+                                                                                                  PeopleWave | Saarathi Proposal
+
+
+
+
+          SECTION 5
+
+  5       Technical Architecture
+
+
+Saarathi is built from open-source components and open standards in three tiers: field devices
+at lot gates, junctions, shuttle buses and stops; edge boxes that turn camera and sensor signals
+into counts on site and keep working when the city network is congested; and a core in the
+AP State Data Centre or state cloud that fuses everything, forecasts and feeds the ICCC. Only
+counts, positions of buses and short staff reports cross the network, so bandwidth needs are
+small and the design degrades gracefully (Exhibit D).
+
+
+      Exhibit D | Saarathi Architecture (field, edge and core; cross-cutting controls on the right)
+
+
+                                        FIELD DEVICES                                                        HOSTING
+          gate and junction cameras • IR beam counters • GPS trackers on shuttles                       AP State Data Centre
+             attendant, marshal and driver apps • VMS boards • structured SMS                           or state cloud, in India
+
+
+                EDGE BOXES                                       INGEST
+                                                                                                      NO-PLATE GUARD
+              line and zone counting                       MQTT • Traccar GPS
+                                                                                                        counts only, no frames
+           frames dropped in memory                       app sync • SMS gateway
+
+
+                            API GATEWAY AND EVENT BUS                                                          RBAC
+                OIDC sign-in • device certificates • rate limits • NATS JetStream                         role + jurisdiction
+
+      CORE SERVICES (stateless containers)
+
+       OCCUPANCY                 SHUTTLE             JUNCTION             FORECAST                        ENCRYPTION
+           lots, drift            GTFS-RT              queues              1–3 h inflow                  TLS 1.3 • AES-256
+          correction              headways              plays              lot-full ETA
+
+
+
+                                             DATA                                                          AUDIT LOG
+         PostgreSQL + PostGIS • partitioned time series • Valkey cache • play library                 every play, every approval
+
+
+                                         INTEGRATION                                                    CERT-In READY
+       OpenAPI 3.1 • CloudEvents • GTFS and GTFS-Realtime • CAP 1.2 • GeoJSON                            180-day logs • NTP
+
+
+
+           ICCC              OTHER TRACKS          AGENCIES               CITY MODEL                         EXIT KIT
+       PS-10 screens          PS-01 • 04 • 09 police • APSRTC • rail      SUMO, offline                 export • IaC • source
+
+
+                   Logical architecture; component choices are open-source defaults that RMC’s IT team may substitute.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                              9
+                                                                              PeopleWave | Saarathi Proposal
+
+
+
+
+ Layer              Components (licence)
+
+ Edge vision        GStreamer (LGPL), OpenCV (Apache-2.0), ONNX Runtime (MIT) or OpenVINO
+                    (Apache-2.0); YOLOX or RT-DETR detectors (Apache-2.0) retrained on annotated
+                    pilot frames; ByteTrack (MIT) for line crossing
+ Ingest, core       Eclipse Mosquitto (EPL-2.0/EDL); Traccar (Apache-2.0); Python services; NATS
+                    JetStream (Apache-2.0); PostgreSQL (PostgreSQL) with PostGIS (GPL-2.0); Valkey
+                    (BSD-3)
+ Models, maps       scikit-learn (BSD-3), LightGBM (MIT); Eclipse SUMO (EPL-2.0 or GPL-2.0);
+                    OpenStreetMap data (ODbL); MapLibre GL JS and PMTiles (BSD-3); Martin
+                    (Apache-2.0/MIT); Keycloak (Apache-2.0)
+ Apps,              Kotlin Android apps with SQLCipher (BSD-style) under Headwind MDM
+ operations         (Apache-2.0); SvelteKit console (MIT); k3s (Apache-2.0), OpenTofu (MPL-2.0),
+                    Ansible (GPL-3.0); Prometheus, Apache Superset, OpenSearch, Trivy (Apache-2.0);
+                    Wazuh (GPL-2.0)
+
+No component requires a per-user or per-device software licence; copyleft components
+(GPL/AGPL) are used unmodified as separate services, so RMC can own and extend all
+PeopleWave-written code. Proprietary items are limited to telecom (SIMs, SMS), VMS-board
+and tracker firmware; boards are driven over documented protocols, and any tracker that
+Traccar supports can be swapped in.
+
+Sovereign deployment and graceful degradation
+Sovereign by default. Production, disaster-recovery and staging run in the AP State Data
+Centre or a state cloud in India, as RMC directs. RMC owns the tenancy, keys and administrator
+accounts; PeopleWave works through a logged, MFA-protected bastion. Capacity: the planning
+load is 10,000 vehicle movements an hour and 300 buses reporting every 10 seconds (Section 3);
+we load-test at five times that, targeting under 15 seconds from a gate crossing to the console,
+under 60 seconds to every VMS board and feed, and at least 99.5% core availability (TARGET).
+
+ Condition                   What keeps working                    Fallback
+
+ Edge box loses              Counting continues; counts buffered   Attendant SMS tally; console marks
+ backhaul                    for 72 hours and replayed             the lot “stale”
+ Camera blocked, rain        IR beam counter keeps the gate        Attendant tally every 30 min until
+ or glare                    count                                 fixed
+ GPS tracker silent          Last position aged out; headway       Driver-phone client; radio check
+                             estimated from stop marshal logs
+ Core or ICCC link           Boards hold the last approved         Police wireless; play cards; spare
+ down; power cut             message; UPS for about 2 hours        batteries
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                    10
+                                                                                                                         PeopleWave | Saarathi Proposal
+
+
+
+
+                       SECTION 6
+
+  6                    Flow Models, Forecasts & Decision Logic
+
+
+Traffic tools fail in two ways: numbers that drift away from reality, and recommendations
+nobody trusts. Saarathi therefore uses simple, explainable methods that officers can check
+against what they see, corrects them continuously with human counts, and leaves every action
+with an officer. Four pieces of logic do the work.
+1. Lot occupancy with drift correction. Occupancy is a running balance: the last value plus
+entries minus exits from the gate counters, by vehicle class and converted to car-equivalent
+spaces. Counters drift (a missed motorbike, a car that reverses out), so every attendant tally
+resets the balance towards the observed figure, weighted by how much each source has been
+right in recent audits; a gap of more than 5% between camera and IR counts raises a maintenance
+flag. Status follows a ladder with hysteresis: Open below 85%, Filling from 85%, Full at 95%
+or when the attendant declares it, and back to Filling only below 90%, so a lot does not flicker
+between full and free. Thresholds are settings that the police and RMC fix before the pilot.
+2. Inflow forecast and lot-full time. Arrivals over the next one to three hours are built from
+three parts: scheduled arrivals (special trains and APSRTC services, times their planned load
+factors and the share that heads for each Nagara), road inflow measured at the city’s entry
+approaches and shifted by current travel times, and a correction learned from pilot and drill
+days by a gradient-boosted model with day type, hour and weather as inputs. Forecasts are
+issued every 5 minutes in 15-minute bins with a 10th–90th percentile band, and each lot’s lot-full
+time is the moment its projected occupancy crosses 95% (Exhibit E). The forecast is advice; it
+never changes a board on its own.
+
+
+                 Exhibit E | Lot P1: Occupancy, Forecast and Decision Points (synthetic morning)
+
+                                                                                                                       Lot status ladder
+                                                                                                                           Open
+                                                                                                                           below 85%; listed as available
+                                actual (counters + tallies)
+                      100
+                                                                                                                           Filling
+                                                                                                                           85%; boards name the next lot
+      occupancy (%)
+
+
+
+
+                       75
+                                                              05:10 Filling: next-lot advice                               Full
+                                                                                                                           95% or attendant; gate closes to new
+                                                                                   05:55 projected Full                    cars
+                       50
+                                                                                   dashed: median forecast                 Closed
+                                                                                   shaded: p10–p90 band                    officer decision; exit stays open
+                       25
+                                                                                                                       Back to Filling only below 90%. Lead time
+                                                                                                                       here: 45 min between advice and Full.
+                        0
+                        04:00           04:30         05:00      05:30         06:00           06:30      07:00
+
+
+
+                                                Synthetic curve; thresholds are planning settings to be fixed with the police and RMC.
+
+
+
+
+3. Shuttle headway control. Shuttles run to a planned headway rather than a timetable. At each
+control stop Saarathi compares the gap to the bus ahead with the plan: if it is under 60% of plan,
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                              11
+                                                                                                                 PeopleWave | Saarathi Proposal
+
+
+
+
+it recommends holding the bus (at most three minutes, so passengers are not stranded); if a gap
+exceeds 150% of plan, it recommends releasing a spare from the nearest depot or short-turning
+a bus running in the opposite direction; if a stop queue exceeds what the next two buses can
+carry, it requests an extra bus. Exhibit F shows the effect on a time-distance chart. The depot
+controller accepts or overrides each recommendation, and the reason is logged.
+
+
+      Exhibit F | Headway Control on Shuttle Line G (time-distance view; synthetic)
+
+                            Bus 14                   Bus 15 without control               Bus 15 with accepted hold                    Buses 13, 16
+
+
+                                                                                                                      spacing restored: 4 min
+        S4 ghat
+                   planned headway 6 min; bus 14 left S1 late,
+                   so 15 caught up
+                                                                                                           bunched: 0.5 min apart
+
+                                                                                      hold 3 min
+             S3
+
+
+
+
+             S2
+
+
+
+
+      S1 station
+
+
+               05:20                 05:25                  05:30             05:35                05:40                   05:45                 05:50
+
+
+
+                                Synthetic trajectories; hold limits and thresholds are settings agreed with APSRTC.
+
+
+
+
+4. Junction queues and diversion plays. Queue reach comes from detection zones at fixed
+distances behind the stop line (occupied for more than 20 seconds means queued) or from
+marshal reports. Saarathi tracks how fast the queue is growing and estimates when it will reach
+the junction’s critical point; an alert is raised when that time drops under 15 minutes, giving a
+target lead of at least 10 minutes. Each alert carries the matching play from a library agreed with
+the police; repeated alerts for the same junction are merged into one, and a play that conflicts
+with an active pedestrian corridor or another active play is blocked with an explanation.
+Rehearsal in the city model. The SUMO network is built from OpenStreetMap and checked
+on site, demand comes from pilot counts and origin assumptions agreed with the police, and
+calibration uses the GEH statistic that traffic modellers commonly apply (target: GEH below 5
+on at least 85% of counted links). Each play is run against peak, rain and closure scenarios; only
+plays that reduce delay without moving the queue onto a pedestrian corridor or an emergency
+route go to the police for approval.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                    12
+                                                                              PeopleWave | Saarathi Proposal
+
+
+
+
+ Metric                      Definition and method                                          Pilot target
+
+ Occupancy error             Absolute gap between Saarathi and an independent                  ≤ 5%
+                             audited count, as % of capacity, sampled hourly
+ Count accuracy at           Camera count against video-reviewed ground truth, per             ≥ 95%
+ gates                       class, day and night
+ Forecast error             Mean absolute percentage error of 1-hour inflow forecasts          ≤ 20%
+                            per Nagara
+ Queue-alert lead time       Minutes from alert to the queue reaching the critical point,    ≥ 10 min
+                             for events that occur
+ False queue alerts          Alerts where the queue did not reach the critical point and       ≤ 2 per
+                             no play was used                                               junction-day
+ Headway regularity          Share of departures within ±50% of planned headway at             ≥ 80%
+                             control stops
+
+
+   What the logic will not do. No number-plate recognition, face processing or tracking of private
+   vehicles or phones; no automatic road closure, signal change or bus hold; no enforcement or
+   challans. Ground truth for every metric comes from independent counts and video review on
+   sampled days, with results published per site and per time of day, so weak spots are visible and
+   fixed before scale-up. All targets above are TARGETs.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      13
+                                                                                                                      PeopleWave | Saarathi Proposal
+
+
+
+
+          SECTION 7
+
+  7       Field Operations, Users & Accessibility
+
+
+Saarathi succeeds or fails at lot gates and junctions in late-June heat and monsoon rain, run
+by attendants, marshals and drivers who have a dozen other jobs. Every field task is therefore
+designed to take seconds, to work on a cheap handheld with gloves on and a weak signal, and
+to have a paper or radio fallback that the team already knows.
+Deployment pattern. For each Nagara: counting kits at every lot gate, an edge box and marshal
+kit at each of its junctions, VMS boards at the decision points where drivers can still choose
+a lot, a shuttle line with stops and marshals linking lots, stations and bus stands to the ghat
+approaches, and one-way pedestrian corridors for the last kilometre (Exhibit G). Positions are
+fixed with the police, RMC and APSRTC at the site survey and recorded as Pushkara Place IDs
+in the PS-09 gazetteer, so every team names the same lot and stop the same way.
+
+
+      Exhibit G | Deployment Layout (typical Nagara sector around a compartment; schematic, not to scale)
+
+      VMS                                                                                                       VMS
+                       J3                                     to ICCC and state cloud                      J4               Legend
+                                                                                                                                  Junction kit: edge
+                                                                                            NH approach                      J
+                                                                                                                                  box, 2 marshals
+                                                 Nagara edge store
+                                                 spares • batteries
+                                                                                                                                  Lot gate counter
+                                                                                                                                  (camera + IR)
+
+                               P1                                                     P2
+                                                         P3                                                                       Parking lot with
+                                                      overflow                                                                    attendant
+
+
+                                                                                                                            VMS      Approach VMS board
+                                S                                                      S
+
+                       J1                               VMS                                                J2                     Shuttle stop with
+                                                                                                                             S
+                                                                                                                                  marshal
+                                                                                    ring road (vehicles)
+                                                                                                                                  Shuttle line (GPS
+                                                         S                                                                        buses)
+
+                                                    ఘాట్ షటిల్                                                                    One-way pedestrian
+                                                                                                                                  corridor
+                                                                         walk out
+                                       walk in
+
+
+
+
+                                                                                                                                  Crossing or traffic
+                                                                                                                                  marshal
+
+
+                                                                                                                                  Junction (one of the
+                                                 Compartment n (ghat)                                                             20)
+
+
+      River Godavari
+
+
+
+
+      Schematic only; actual lots, stops, boards and corridors will be fixed with the police, RMC, APSRTC and the PS-09 GIS layer.
+
+
+
+
+Roles. The traffic inspector (police) owns junction plays for a sector and approves them; the lot
+attendant (RMC or contracted staff) confirms tallies and declares a lot Full or Closed; the stop
+marshal logs queues and helps elderly pilgrims board; the depot controller (APSRTC) accepts or
+overrides headway advice; the driver confirms holds and route changes on a one-button app;
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                     14
+                                                                                                   PeopleWave | Saarathi Proposal
+
+
+
+
+crossing marshals hold and release crossings; the ICCC supervisor watches city-wide status and
+forecasts; the PeopleWave cell provides support, spares and data quality checks.
+Training and drills. Train-the-trainer sessions for police, RMC and APSRTC master trainers; a
+60-minute hands-on module for inspectors and depot controllers, and 20-minute modules for
+attendants, marshals and drivers, in Telugu with English materials and laminated play cards.
+Joint drills with the ICCC before the pilot and three times before Pushkaralu; each drill replays
+one SUMO scenario on the live console so teams practise the plays they will use.
+Messages pilgrims can read at speed. VMS boards carry at most two short lines, alternating
+Telugu, Hindi and English, with a lot code and a coloured arrow that do not depend on language
+(Exhibit H). Lot and stop signs use the same colour as their shuttle line. The return token gives
+the lot code and line colour in large type, so a pilgrim who cannot read the script can still match
+colours on the way back.
+
+
+      Exhibit H | VMS Board, Lot Sign and Return Token (one message, three languages, one colour)
+
+      Approach VMS board: three-phase cycle, 3 s each
+
+
+                P1 నిండింది                                   P1 भर गया                                P1 FULL
+
+            P4 వైపు వెళ్ళండి                                 P4 की ओर जाएँ                            P4 1.2 km
+
+                         Telugu                                       Hindi                                  English
+
+
+       Lot sign (green line)                                                                Return token
+
+                                                                                                              Green line G
+                                  పార్కింగ్       पार्किंग            ି ରଖ
+                                                                    ଗାଡ଼ ି ବା ସ୍ଥାନ
+                                                                                                P4
+                                                                                                              stop S4
+             P4                வாகன நிறுத்தம்           ವಾಹನ ನಿಲುಗಡೆ             Parking
+
+                               ఘాట్ షటిల్     घाट शटल           Ghat shuttle: line G        తిరుగు ప్రయా ణం: ఆకుపచ్చ మార్గ ం
+
+
+
+                 Schematic board and sign layouts; final wording, colours and sizes to be approved by the police and RMC.
+
+
+
+
+Accessibility-aligned. Low-floor or ramp-equipped buses are flagged in the GTFS feed (the
+specification has a wheelchair-accessible field), so PS-04 can tell a wheelchair user which bus
+to wait for; stops have a priority queue for elderly, disabled and pregnant pilgrims; colour
+is always paired with text, codes or arrows; handheld screens are high-contrast with large
+targets for glare and gloves; drop-off bays for accessible vehicles sit closest to the corridors.
+Full WCAG conformance of the console and pilgrim-facing pages needs manual testing with
+assistive technologies and expert review, which we will commission before scale-up.
+Weather and power. IP65 enclosures, cameras on poles above flood level, UPS at every edge
+box, power banks for handhelds, rain covers for attendants’ tablets and printed play cards in
+every marshal kit.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                          15
+                                                                            PeopleWave | Saarathi Proposal
+
+
+
+
+         SECTION 8
+
+  8      Privacy, Security & Compliance
+
+
+Traffic systems can easily become surveillance systems: number-plate readers, phone tracking
+and stored video all look useful for congestion. Saarathi deliberately does none of them. The
+principle is measure flows, not people: count vehicles and pedestrians, track buses rather than
+their drivers, and keep personal data to the staff accounts needed to run the system.
+Lawful basis (design alignment, not legal advice; RMC’s legal team to confirm). Counts,
+occupancy, bus positions and forecasts are non-personal data. The personal data Saarathi
+does hold (staff names, mobile numbers and app logs of attendants, marshals and drivers) is
+processed for the State’s functions and for employment-related purposes, which align with the
+legitimate uses in s.7 of the Digital Personal Data Protection Act 2023 (Gazette); staff receive
+a short notice in Telugu at onboarding. Most substantive provisions of the DPDP Rules 2025
+take effect around May 2027, before the event (PIB; MeitY); Saarathi applies them from the
+pilot. Sector law: the Motor Vehicles Act 1988 empowers the State Government, with the local
+authority, to fix parking places and halting stations (s.117, as summarised by Indian Express);
+traffic regulation and diversions remain with the police. Saarathi only informs those decisions
+and issues no challans.
+
+ Data item                     Purpose and who can see it                         Kept until (proposed)
+
+ Camera frames at lot          Counting only, inside the edge box; never stored   Discarded in memory
+ gates and junctions           or sent; live view stays on the police CCTV        within seconds
+                               system
+ Counts, occupancy,            Operations and planning; all authorised users,     Kept as non-personal
+ queues, forecasts             aggregates to the public                           data for planning
+ Shuttle positions and         Operations; depot controllers, ICCC; positions     Raw 90 days, then
+ headways                      public through GTFS-Realtime                       hourly aggregates
+ Staff accounts and duty       Access control, rosters, accountability;           Account closure plus
+ logs                          supervisors only                                   one year, then erased
+ Approvals and audit log       Who approved which play, when, and why;            Logs ≥ 180 days,
+                               supervisors and auditors                           longer where the law
+                                                                                  requires
+
+Security controls. Role- and jurisdiction-aware access with MFA; device certificates for edge
+boxes and handhelds, kiosk mode and remote wipe; TLS 1.3 in transit and AES-256 at rest with
+keys under RMC’s control; signed messages to VMS controllers so no one can inject a board
+message; an append-only, hash-chained audit log of every approval; network segmentation of
+edge boxes; and VAPT by a CERT-In-empanelled auditor before the pilot and before scale-up.
+Logs are kept 180 days, clocks synchronise to NIC or NPL servers and incidents are reported to
+CERT-In within six hours, per its 2022 Directions (CERT-In).
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                     16
+                                                                              PeopleWave | Saarathi Proposal
+
+
+
+
+Compliance with concept-note §10
+
+
+ §10 requirement                  Saarathi position                                    Documented
+                                                                                       before deployment
+
+ Data-protection and              DPDP Act and Rules; CERT-In Directions; AP           Privacy note,
+ cybersecurity compliance         government IT norms as advised by RMC                security plan,
+                                                                                       VAPT report
+ Collection limited to            Counts by class, bus positions and staff accounts    Data inventory,
+ legitimate needs                 only; no plates, faces, phones or passenger data     retention schedule
+ No facial recognition or         No facial recognition, number-plate recognition,     Signed design
+ intrusive processing             re-identification or stored video; the edge          statement,
+ without explicit approval        software has no plate or face model installed        configuration audit
+ Open standards,                  OpenAPI 3.1, CloudEvents, GTFS and                   API documentation
+ documented APIs                  GTFS-Realtime, CAP 1.2, GeoJSON, OIDC                and sandbox
+ Data ownership                   RMC owns all data; agency feeds remain the           Data processing
+                                  agencies’; PeopleWave processes on RMC’s             agreement
+                                  instructions
+ Software and IP rights           PeopleWave retains platform IP, as the challenge     Licence agreement
+                                  terms provide; RMC gets a perpetual,
+                                  royalty-free licence for RMC and AP government
+                                  use, with source code; RMC’s plays, model and
+                                  data are RMC’s
+ Licensing                        Open-source components with named licences           Software bill of
+                                  (Section 5); no per-user or per-device fees          materials
+ Hosting and access               AP State Data Centre or state cloud in RMC’s         Hosting plan,
+                                  tenancy; role matrix, MFA, bastion-only vendor       access matrix
+                                  access, logged break-glass
+ Backups                          Encrypted daily backups, continuous log              Backup and DR
+                                  archiving, second-site copy; restore drills;         runbook
+                                  recovery point ≤ 15 min, recovery time ≤ 4 h
+                                  (TARGET)
+ Incident response                24x7 on-call through the event; CERT-In              Incident plan,
+                                  reporting within six hours; board-message            contact tree
+                                  lockout drill
+ Exit and handover                Data export in open formats,                         Exit plan
+                                  infrastructure-as-code, source code, runbooks
+                                  and credentials to RMC; certified deletion of
+                                  vendor copies
+ DPIIT recognition                To be furnished before any work order, if required   Certificate, when
+                                                                                       issued
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       17
+                                                                                   PeopleWave | Saarathi Proposal
+
+
+
+
+         SECTION 9
+
+  9      Integration, Interoperability & Sustainability
+
+
+Saarathi is one component of RMC’s command-and-control environment, not another silo.
+It speaks the Pushkara Interop Profile, a short, open, vendor-neutral profile shared by all
+PeopleWave entries, so RMC can mix solutions from any teams:
+ ■ Place IDs: one gazetteer of Pushkara Place IDs (Nagara, compartment, ghat, facility, lot,
+   stop, junction), published by PS-09 as GeoJSON or OGC API Features, with Plus Codes as a
+   fallback for ad-hoc points.
+ ■ Events: CloudEvents 1.0 JSON on a message bus or signed webhooks, typed in.gov.ap.
+   rmc.pushkaralu.<track>.<entity>.<verb>.v1; alerts for the public or agencies in CAP
+   1.2, compatible with NDMA SACHET (PIB).
+ ■ APIs: OpenAPI 3.1 REST with OAuth2/OIDC client credentials from RMC’s Keycloak; ISO
+   8601 times in IST with offset.
+ ■ Transit and sensors: GTFS and GTFS-Realtime for shuttles (PS-05); OGC SensorThings API
+   for sensor time series.
+ ■ Privacy tiers on every event (public, aggregate, operational, personal) and a health
+   endpoint and heartbeat event on every service, so the ICCC can show system status.
+
+ Event type (suffix)                Producer       Consumers           Tier           Example fields
+
+ mobility.lot.occupancy.v1          Saarathi       PS-04, 09, 10       public         place_id, occupied,
+                                                                                      capacity, status
+ mobility.lot.status.               Saarathi       PS-04, 10, VMS      public         place_id, from, to,
+ changed.v1                                                                           next_lot
+ mobility.junction.queue.           Saarathi       PS-01, 10           aggregate      place_id, reach_m,
+ v1                                                                                   eta_min
+ mobility.play.activated.           Saarathi       PS-01, 02, 04, 10   operational    play_id,
+ v1                                                                                   approved_by_role,
+                                                                                      routes
+ mobility.inflow.forecast.          Saarathi       PS-01, 06, 10       aggregate      nagara_id, bin, p10, p50,
+ v1                                                                                   p90
+ mobility.shuttle.headway.          Saarathi       PS-10, APSRTC       operational    line, stop_id,
+ v1                                                                                   headway_s, plan_s
+ crowd.zone.density.v1              PS-01          Saarathi            aggregate      zone_id, level; used to
+                                                                                      pause plays
+ sos.incident.created.v1            PS-02          Saarathi            operational    place_id, type; keeps
+                                                                                      emergency routes clear
+
+Exchanges with other tracks. PS-01 receives inflow forecasts and pedestrian counts, and
+sends density levels that pause any play pushing more people toward a Red zone; PS-02 sends
+incidents so Saarathi keeps ambulance and fire routes clear and flags them on boards; PS-04
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                           18
+                                                                      PeopleWave | Saarathi Proposal
+
+
+
+
+shows lot status, next-lot advice and shuttle arrivals to pilgrims in their language; PS-06 and
+PS-07 can schedule tanker and waste-truck runs around forecast peaks; PS-09 holds the Place
+IDs and layers for lots, stops, junctions and corridors; PS-10 shows Saarathi’s layers, alerts and
+health; PS-11 can track the delivery and installation of Saarathi’s field kits as assets.
+Agencies (each subject to approval and the agency’s preferred interface). The police traffic cell
+is the main user and approver of plays. APSRTC can share its Pushkaralu services as GTFS, or as
+spreadsheets that Saarathi converts; the Railways (Vijayawada division) can share special-train
+schedules and expected arrivals. Existing police VMS boards and CCTV can be used through
+their controllers and the ICCC; Saarathi does not take control of signals unless the police ask
+for it. The open GTFS feed can also be offered to public map and journey apps if RMC chooses.
+After Pushkaralu. RMC keeps the lot counters, VMS boards, junction kits and the city model for
+Maha Shivaratri, Karthika masam, Dasara and other gatherings, and for everyday use: parking
+guidance in the town centre, counts for signal timing, testing traffic plans for road works in
+SUMO and, if APSRTC agrees, an open GTFS feed for the city’s buses.
+Handover and exit. Throughout the twelve days a PeopleWave cell sits at the ICCC around
+the clock, with field engineers covering Nagara clusters from our Rajamahendravaram base.
+Afterwards the system passes to RMC’s IT cell under a cancellable annual maintenance arrange-
+ment. The exit kit contains the source code of PeopleWave-written components, OpenTofu and
+Ansible scripts that rebuild the system in a fresh tenancy, a data export in open formats (CSV,
+GeoJSON, GTFS, Parquet), the SUMO model and scenario library, runbooks and all credentials,
+so RMC can run, extend or re-tender Saarathi without us.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                            19
+                                                                               PeopleWave | Saarathi Proposal
+
+
+
+
+         SECTION 10
+
+ 10      Implementation Plan & Timeline
+
+
+The plan follows the concept note’s calendar and front-loads what cannot be rushed: surveys, the
+play library, schedule sharing and drills. Most software is configuration of mature open-source
+components; new code is four small services and three field apps.
+
+ Date or period           Milestone                     PeopleWave deliverable
+
+ 15 Oct 2026              Launch of the challenge       PS-05 selected; questions prepared
+ 26 Oct 2026              Clarification session         Questions on lots, junctions, VMS, CCTV access,
+                                                        shuttles, ICCC
+ 7 Nov 2026               Last date for submission      This proposal and supporting material
+ 10 Nov 2026              Pre-screening and             Documents and clarifications on request
+                          validation
+ 12 Nov 2026              Demo and pitch day            Working prototype of the core loop (below)
+ 15 Nov 2026              Results                       –
+ Nov 2026 – Jan           Develop and integrate         Lot counting, GTFS-Realtime (Nov); junction
+ 2027                                                   queues, plays, console (Dec); forecast, SUMO
+                                                        pilot model, ICCC feed, VAPT (Jan)
+ Feb 2027                 Pilot readiness               Survey; install 3 lot and 2 junction kits, 6 stops, 20
+                                                        trackers; training; two dry runs
+ 6 Mar 2027 (Maha         Live pilot, Kotilingala       Live counts, boards, shuttle feed, queue alerts,
+ Shivaratri)              model compartment             plays; daily KPI reports
+ Mar – Jun 2027           Evaluate, refine, phase       Pilot report; city-wide SUMO model; install for 30
+                          deployment                    lots, 20 junctions, 60 stops, 300 buses, 10 Nagaras;
+                                                        load test; VAPT re-test; three joint drills
+ 26 Jun – 7 Jul 2027      Twelve-day operation from     24x7 operations cell, field engineers, daily KPI
+                          the ICCC                      reports
+ Jul 2027                 De-rig and handover           Post-event report; handover to RMC IT; kits
+                                                        retained
+
+
+Pitch-day demonstration plan
+On 12 November we will run the morning of Exhibit C on real devices with synthetic data:
+(1) an edge box counts toy vehicles crossing a gate line, saving no frames; (2) an attendant
+tally corrects drift; (3) the lot turns Full and an LED board and a mock PS-04 page show “next
+lot” within 60 seconds; (4) phones with the Traccar client appear as shuttles in a live GTFS-
+Realtime feed; (5) a hold recommendation is accepted; (6) a SUMO replay raises a queue alert
+and play D-2 is approved, reaching a mock ICCC screen; (7) we cut the network and keep
+counting. We will say plainly what is prototype and what is production-ready, and leave the
+API documentation and a sandbox.
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                        20
+                                                                             PeopleWave | Saarathi Proposal
+
+
+
+
+         SECTION 11
+
+ 11      Pilot Plan & Success Metrics
+
+
+Scope. PS-05 is one of the five problem statements the concept note schedules for the live pilot
+at the Kotilingala model compartment around Maha Shivaratri, Saturday 6 March 2027 (ABP
+Live). Kotilingala ghat drew the largest numbers in 2015 (Section 3), a demanding test. We
+propose kits at three lots (one overflow) and the two feeder junctions, a shuttle line with six
+stops and 20 tracked buses, two rented VMS boards, two console workstations and feeds to
+PS-01, PS-04 and PS-10 where their pilots are live; positions are fixed at the February survey.
+Drills and baseline. Two February dry runs (one at night, one with the network cut) and
+a manual baseline on an ordinary weekend. All figures below are TARGETs; RMC finalises
+acceptance criteria before the pilot.
+
+ Measure                               Pilot target     How measured
+
+ Lot occupancy error                ≤ 5% of capacity    Hourly independent counts by an audit team
+                                                        against Saarathi values
+ Change to VMS and feeds                  ≤ 60 s        Event timestamps against board and feed logs
+ Queue alerts: lead time;            ≥ 10 min; ≤ 2 a    Alert log against observed queues, reviewed with
+ false alerts                             day           the inspector
+ Headway regularity                   ≥ 80% within      GTFS-Realtime log at control stops
+                                         ±50%
+ Longest stop wait (90th                 ≤ 15 min       Marshal logs and spot checks at stops
+ percentile)
+ Parking search time                median ≤ 10 min     Sampled drivers from approach board to parked;
+                                                        baseline compared
+ Forecast error, 1 hour               MAPE ≤ 20%        Forecast against measured inflow per 15-minute
+                                                        bin
+ Availability                         core ≥ 99.5%      Monitoring; edge boxes keep counting offline
+ Plays approved by an officer              100%         Audit log
+ Plates, faces or frames                     0          Configuration audit and storage inspection by
+ stored                                                 RMC
+
+
+   Go/no-go for scale-up. Occupancy error and VMS latency targets met; no play activated without
+   approval; no open critical or high security finding; other KPIs met or a remediation plan accepted
+   by RMC; and feedback from inspectors, attendants, marshals and depot controllers showing that
+   the plays and apps work in practice.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                   21
+                                                                      PeopleWave | Saarathi Proposal
+
+
+
+
+         SECTION 12
+
+ 12      Indicative Cost & Commercial Model
+
+
+All figures are indicative; to be refined with the department; exclude GST, and exclude
+civil works, new poles, electricity, the shuttle buses and staff salaries. Hardware comes from
+established OEMs and system integrators, with named partners confirmed before the pilot;
+unit prices are planning assumptions to be replaced by quotations.
+
+ Line item (| lakh)                                                     Pilot         Pushkaralu
+                                                                (Kotilingala)       (incremental)
+
+ Lot counting kits: 3 for the pilot; 27 more for 30 lots                4.77                 42.93
+ Junction kits: 2 for the pilot; 18 more for the 20 junctions           3.26                 29.34
+ Shuttle kits: 6 stops and 20 trackers; 54 more stops and 280           2.10                 23.40
+ more trackers
+ Approach VMS boards: 2 rented for two months (pilot); 16               1.60                 40.00
+ purchased
+ Console workstations: 2; then 4 more (traffic cell, depots,            1.60                  3.20
+ rail desk)
+ Spares pool: 2 edge boxes, 4 cameras, 10 handhelds, 20                    –                  4.20
+ trackers
+ City model in SUMO: pilot area; then whole city and                    2.50                  4.00
+ scenario library
+ Platform configuration, integration and apps (then ICCC,               7.00                 16.00
+ other tracks, agency feeds, load tests)
+ Security testing by an empanelled auditor (pass-through)               1.50                  3.00
+ State-cloud hosting: 3 months; then production, DR, staging            0.90                  2.40
+ for 4 months
+ Connectivity and SMS for trackers and routers                          0.40                  3.00
+ (pass-through)
+ Training and drills                                                    1.50                  6.00
+ On-site set-up, operations cell and 24x7 support                       2.00                 14.00
+ Subtotal                                                              29.13                191.47
+ Contingency (10%)                                                      2.91                 19.15
+ Total                                                                 32.04                210.62
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                            22
+                                                                              PeopleWave | Saarathi Proposal
+
+
+
+
+ Kit                         Contents                                                             Unit cost
+
+ Lot counting kit            2 gate cameras, edge AI box, 4G router with UPS and                 |1.59 lakh
+                             enclosure, IR beam counter pair, attendant handheld, power
+                             bank, signage
+ Junction kit                2 cameras, edge AI box, 4G router with UPS and enclosure,           |1.63 lakh
+                             2 marshal handhelds, 2 power banks, signage
+ Shuttle stop kit            Marshal handheld, power bank, stop sign with QR and line            |0.20 lakh
+                             colour
+ Bus tracker                 Plug-in GPS tracker with installation (SIM under                        |4,500
+                             connectivity)
+
+Planning prices: camera |15,000; edge AI box |65,000; router, UPS and enclosure |30,000; IR
+counter pair |12,000; handheld |14,000; power bank |2,000; signage |6,000; stop sign |4,000;
+LED VMS board |2.50 lakh (rental |40,000 a month); workstation |80,000. Pilot and scale-up
+give 30 lot kits, 20 junction kits, 60 stops, 300 trackers, 16 owned boards and 6 workstations;
+existing police boards and CCTV are used wherever available.
+Unit economics. At 8–10 crore footfall the Pushkaralu total is about 21–26 paise per pilgrim,
+all-in; pilot and Pushkaralu together come to |242.66 lakh (|2.43 crore). Boards and lot kits,
+the largest items, stay with RMC.
+Capex-light option. Renting the 16 VMS boards for two months and the 90 stop and junction
+handhelds (planning rate |2,500 a month) replaces |52.60 lakh of purchases with |17.30 lakh
+of rental, saving |35.30 lakh, or |38.83 lakh with contingency: a Pushkaralu total of |171.79
+lakh (|1.72 crore). RMC still keeps the lot and junction counting kits and the pilot kits for the
+permanent service.
+After the event. The permanent service costs about |14.00 lakh a year: hosting |3.00 lakh,
+support for four festivals and everyday parking guidance |6.00 lakh, connectivity |1.50 lakh,
+upkeep of boards and counters |2.50 lakh, training and model updates |1.00 lakh.
+Commercial model. A fixed pilot price with milestones of 40% on installation and training
+sign-off, 40% on pilot completion and 20% on acceptance of the pilot report; for scale-up, fixed-
+price services, hardware at quoted prices and pass-through connectivity, hosting and security
+testing; afterwards, a cancellable annual maintenance arrangement. Funding can combine
+RTIH pilot support, departmental budgets and CSR sponsorship of boards, as §9 of the concept
+note envisages.
+
+                          Status quo                                With Saarathi
+
+ Parking                  Lots fill unseen; drivers circle; gates   Live occupancy, early “Full”, next-lot
+                          jam                                       boards and pilgrim channels
+ Shuttles                 Buses bunch; queues seen only on site     GTFS-Realtime, headway advice, stop
+                                                                    queues, spares sent early
+ Junctions                Queues found by radio; diversions         Queue alerts ahead of spillback;
+                          improvised                                rehearsed, approved plays
+ Planning and             Whiteboards; no data for next time        Forecasts, after-action notes, a city
+ records                                                            model RMC keeps
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       23
+                                                                               PeopleWave | Saarathi Proposal
+
+
+
+
+         SECTION 13
+
+ 13      Risks & Mitigations
+
+
+
+ Risk                                  Rating      Mitigation
+
+ A wrong “space available”              High       Hysteresis and early “Full” at 95%; attendant can
+ message sends cars into a                         declare Full at any time; camera and IR cross-check;
+ full lot                                          stale data shown as stale, never as free
+ Mobile networks saturate at            High       Edge boxes count and buffer offline; VMS controllers
+ peak hours                                        hold the last approved message; SMS tallies and police
+                                                   wireless as fallback
+ A diversion play moves the             High       Plays rehearsed in SUMO and drills; conflict check
+ queue onto pedestrians or an                      against active corridors and PS-02 incidents; officer
+ emergency route                                   approval for every play
+ Count accuracy falls in rain,         Medium      IR beam backup, IR-capable cameras, night and rain
+ glare or at night                                 data in training; accuracy tracked per site; attendant
+                                                   tallies more often when flagged
+ APSRTC or Railways cannot             Medium      Accept spreadsheets and convert them; forecasts fall
+ share schedules in time                           back to approach counts and pilot profiles; agreement
+                                                   sought from the clarification session onwards
+ Shuttle trackers not fitted, or       Medium      Plug-in trackers fitted at depot in minutes; driver-phone
+ buses change at short notice                      client as backup; spares pool of 20 trackers
+ Staff do not use the apps             Medium      Two-tap tasks, Telugu screens, short modules and drills;
+ under pressure                                    floor support from the PeopleWave cell; paper tally
+                                                   cards still accepted
+ Officers ignore or over-trust         Medium      Reasons and simulated effect shown with each play;
+ recommendations                                   plays agreed in advance; after-action review of every
+                                                   accepted and rejected play
+ ICCC (PS-10) not ready, or            Medium      API sandbox from January 2027 and Saarathi’s own
+ board messages tampered                           console on an ICCC screen; signed board messages,
+ with                                              segmented network
+ Heat, rain, power cuts or             Medium      IP65 enclosures, UPS, covered stations; standard parts
+ hardware delays                                   from several OEMs ordered in January and April; rental
+                                                   fallback for boards and handhelds
+ Scope creep towards                     Low       §10 design statement; no plate or face model installed;
+ surveillance (plate reading,                      any change needs explicit legal, policy and
+ tracking)                                         departmental approval
+
+
+   Residual risk. Road capacity is fixed, and peak-day arrivals may exceed it whatever the plan;
+   Saarathi’s job then is to show it early so vehicles can be held further out. The pilot will measure
+   how much warning it actually gives.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                        24
+                                                                                 PeopleWave | Saarathi Proposal
+
+
+
+
+          SECTION 14
+
+ 14       Alignment to Evaluation Criteria
+
+
+The concept note lists the Stage 1, 2 and 3 criteria without published marks. The table maps
+every criterion to where this proposal addresses it.
+
+  Stage      Criterion                        How Saarathi addresses it                             Section
+
+      1      Eligibility and valid entity     Startup (newly incorporated LLP) and MSME,               2
+                                              Udyam UDYAM-TN-02-0433641, LLPIN
+                                              ADB-4518; DPIIT recognition to be furnished
+                                              before any work order, if required
+      1      Completeness of the              Solution, architecture, privacy, plan, pilot, cost,     2–13
+             application                      risks and entity details in one document
+      1      Relevance to the selected        Single entry for PS-05; other tracks appear only        1, 3
+             problem statement                as vendor-neutral integration points
+      1      Originality, clarity and         Designed for Pushkaralu’s §10 rules: counts              4
+             alignment with objectives        without plates or faces, officer-approved plays
+      2      Innovation and originality       Rehearsed diversion plays in an open city               4, 6
+                                              model, lot-full forecasts, headway control with
+                                              GTFS-Realtime, colour-coded return tokens
+      2      Technical feasibility            Open-source stack with named licences, edge              5
+                                              counting, sovereign hosting, load test at five
+                                              times the planning load
+      2      Problem-solution                 Every gap in Exhibit A mapped to a capability           3, 4
+             alignment
+      2      Scalability and                  Same kits from 3 lots and 2 junctions to 30 lots,       5, 9
+             interoperability                 20 junctions and 10 Nagaras; Pushkara Interop
+                                              Profile, GTFS, CAP 1.2
+      2      Expected impact                  Occupancy error, VMS latency, queue-alert lead           11
+                                              time, stop waits, parking search time; inflow to
+                                              PS-01
+      2      Implementation readiness         Pitch-day prototype, sprint plan, StartupOS             1, 10
+                                              (built and deployed, not yet formally approved)
+      2      Cost-effectiveness and           |32.0 lakh pilot, |2.11 crore Pushkaralu, 21–26          12
+             sustainability                   paise per pilgrim, capex-light option at |1.72
+                                              crore, |14.0 lakh a year afterwards
+      2      Field reliability; ease of       Degradation table, IR backup, UPS, spares;             5, 7, 9
+             maintenance                      device management, standard parts, exit kit
+      3      Clarity of solution and          Exhibits A to C: the problem, the console, a            3, 4
+             understanding of the             minute-by-minute morning
+             problem
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                          25
+                                                                               PeopleWave | Saarathi Proposal
+
+
+
+
+  Stage      Criterion                        How Saarathi addresses it                           Section
+
+     3       Demonstrated                     Seven-step live demonstration; prototype and           10
+             functionality and maturity       production parts stated plainly
+     3       Feasibility in high-footfall     Planning load of 10,000 vehicle movements an          5, 7
+             conditions                       hour and 300 buses; layout per sector; offline
+                                              edge counting
+     3       Benefits, measurable             KPI table with measurement method; go/no-go           11, 7
+             outcomes, relevance to           criteria; roles for police, RMC, APSRTC and the
+             departments                      Railways
+     3       Integration, scalability,        ICCC, PS-01/02/04/09 events, agency feeds;            9, 10
+             reliability and timeline         official calendar
+     3       Data protection, privacy,        DPDP Act and Rules, CERT-In Directions,               7, 8
+             cybersecurity, accessibility,    Motor Vehicles Act, §10 compliance table,
+             legal compliance                 accessibility-aligned design
+     3       Cost-effectiveness,              BOQ, unit economics, post-event opex,                  12
+             maintenance and                  status-quo comparison
+             sustainability
+     3       Capability to implement,         AP-local team in Rajamahendravaram;                   1, 9
+             demonstrate, support and         StartupOS; 24x7 support through the twelve
+             maintain                         days; continuity afterwards
+     3       Roadmap to the Maha              Calendar to 6 March 2027 at the Kotilingala          10, 11
+             Shivaratri pilot                 model compartment
+
+
+
+
+                                                                                   Bhargav Nanekalva
+                                                           Founder & CEO, PeopleWave Solutions LLP
+                D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East Godavari, Andhra Pradesh – 533124
+                                                    bhargav@peoplewave.org • +91-9113536167 • peoplewave.org
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       26
+                                                                                    PeopleWave | Saarathi Proposal
+
+
+
+
+         ANNEX
+
+  §
+         Sources
+
+
+ [1] East Godavari District, Godavari Pushkaralu 2027.
+     https://eastgodavari.ap.gov.in/godavari-pushkaralu-2027/
+ [2] The Hindu, AI to help manage crowd during 2027 Pushkaralu, Aug 2026. thehindu.com/. . . /article71388987
+ [3] Times of India, Rs 4,000 crore works for Pushkaralu 2027, Aug 2026.
+     timesofindia.indiatimes.com/. . . /133520365
+ [4] Times of India, 373 ghats and tent cities planned, Feb 2026. timesofindia.indiatimes.com/. . . /128822260
+ [5] Times of India, Infrastructure push across six districts, Jun 2026. timesofindia.indiatimes.com/. . . /131470438
+ [6] The Hindu, Railways to operate 60 extra train services for 2027 Pushkarams, 24 Aug 2026.
+     thehindu.com/. . . /article71385145
+ [7] New Indian Express, Andhra govt seeks Cumta’s expertise for Godavari Pushkarams, 22 May 2026.
+     newindianexpress.com/. . . /andhra-govt-seeks-cumtas-expertise
+ [8] Times of India, 20L Pushkaralu pilgrims take dip at Rajahmundry, Jul 2015.
+     timesofindia.indiatimes.com/. . . /48129538
+ [9] Times of India, RTC’s free Pushkarams service leaves city commuters high and dry, Jul 2015.
+     timesofindia.indiatimes.com/. . . /48153104
+[10] MHA, Rajya Sabha reply on the Pushkar Ghat stampede, 5 Aug 2015.
+     https://mha.gov.in/MHA1/Par2017/pdfs/par2015-pdfs/rs-050815/1827.pdf
+[11] The Hindu, Stampede at Pushkar ghat, Jul 2015. thehindu.com/. . . /article7420848
+[12] ABP Live, Maha Shivratri 2027 date. news.abplive.com/. . . /1827282
+[13] MobilityData, GTFS Realtime reference. https://gtfs.org/documentation/realtime/reference/
+[14] Eclipse Foundation, Eclipse SUMO, Simulation of Urban MObility. https://eclipse.dev/sumo/
+[15] Gazette of India, Digital Personal Data Protection Act 2023.
+     https://egazette.gov.in/WriteReadData/2023/247847.pdf
+[16] PIB, Digital Personal Data Protection Rules 2025, Nov 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
+[17] MeitY, DPDP Rules explanatory note.
+     https://www.meity.gov.in/static/uploads/2024/02/177897517eb68c21f247bc3247a2f506.pdf
+[18] Indian Express, Why that parking spot outside the house isn’t really yours (Motor Vehicles Act s.117), Aug
+     2026. indianexpress.com/. . . /10842595
+[19] CERT-In, Directions under section 70B(6), 28 Apr 2022.
+     https://cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+[20] PIB, SACHET and cell-broadcast alerts, 29 Apr 2026.
+     https://www.pib.gov.in/PressReleasePage.aspx?PRID=2256706
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             27
+

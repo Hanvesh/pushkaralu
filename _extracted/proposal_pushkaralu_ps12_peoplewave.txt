@@ -1,0 +1,1623 @@
+                                                                 TECHNICAL PROPOSAL
+
+
+
+
+                                     Darshini
+ Accessible Digital Pilgrim Experience & Heritage
+                                          Access
+
+                                                                                     Prepared for
+                                      Rajamahendravaram Municipal Corporation (RMC)
+                                                          Ratan Tata Innovation Hub (RTIH)
+                                                            Government of Andhra Pradesh
+Godavari Pushkaralu 2027 Innovation Challenge • PS-12 Digital Pilgrim Experience & Heritage Access
+
+
+
+
+                                                Submitted by: PeopleWave Solutions LLP
+                                         D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram,
+                                                        East Godavari, Andhra Pradesh – 533124
+             Bhargav Nanekalva, Founder & CEO • bhargav@peoplewave.org • +91-9113536167
+                                                  Website: peoplewave.org • Date: October 2026
+                                                                                         PeopleWave | Darshini Proposal
+
+
+
+
+              SECTION 0
+
+    0         Contents
+
+1       Why PeopleWave                                                                                                   2
+
+2       Executive Summary                                                                                                3
+
+3       Problem Statement                                                                                                4
+
+4       Solution Overview                                                                                                6
+
+5       Technical Architecture                                                                                           9
+        5.1    Sovereign deployment and graceful degradation . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+6       Content Model, Storytelling & Streaming Engine                                                                 11
+
+7       Field Operations, Users & Accessibility                                                                        14
+        7.1    Accessibility by design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+        7.2    Deployment pattern . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+8       Privacy, Security & Compliance                                                                                 17
+        8.1    Compliance with concept-note §10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+9       Integration, Interoperability & Sustainability                                                                 19
+
+10 Implementation Plan & Timeline                                                                                      20
+        10.1 Pitch-day demonstration plan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+11 Pilot Plan & Success Metrics                                                                                        21
+
+12 Indicative Cost & Commercial Model                                                                                  22
+
+13 Risks & Mitigations                                                                                                 24
+
+14 Alignment to Evaluation Criteria                                                                                    25
+
+        Sources                                                                                                        27
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                    1
+                                                                              PeopleWave | Darshini Proposal
+
+
+
+
+         SECTION 1
+
+  1      Why PeopleWave
+
+
+PeopleWave Solutions LLP is a newly incorporated start-up and registered MSME headquar-
+tered in Bommuru, Rajamahendravaram, the city that hosts Godavari Pushkaralu 2027. This is
+our single entry for PS-12, Darshini. PeopleWave submits one self-contained entry per problem
+statement, as §13(d) of the concept note allows; each can be awarded and deployed on its own,
+and all of them follow the open Pushkara Interop Profile, so they work equally with other teams’
+winning solutions. A shared platform team builds the common core once (identity, events,
+maps, notifications), each track has its own lead, and Rajamahendravaram-based hiring and
+partner integrators scale field work.
+Proven in the Andhra Pradesh government ecosystem. The PeopleWave team won the Design
+Spark Challenge 2026, the 48-hour design-led innovation programme run by the Ratan Tata
+Innovation Hub (RTIH) with APIS and the School of Design Thinking for the State of Andhra
+Pradesh, with LW-Connect, a privacy-first learning, mentorship and ecosystem platform. We
+then built that concept into StartupOS (startuposv2.peoplewave.org), a production-grade, role-
+aware innovation and learning-management platform for RTIH spanning founders, mentors,
+hub administrators, regional spoke coordinators and a state (CM Office) oversight view across
+an Amaravati hub and district spokes. StartupOS is built to production grade and deployed;
+final government sign-off is pending amid governance transitions, so we describe it honestly as
+built and deployed, not yet formally approved. It already exercises what Darshini needs:
+
+ Demonstrated in StartupOS            What it becomes in Darshini
+
+ Course and lesson authoring          Stories move from draft to fact-check to department approval before
+ with review states                   anyone hears them
+ Role- and jurisdiction-aware         Writers, translators, fact-checkers, approvers and stream operators
+ access control                       each see only their step
+ Privacy-safe aggregate views         Plays and viewer counts for RMC without accounts, cookies or
+ by role                              tracking
+ AI copilot woven into real           Draft translations and captions that a named human reviewer signs
+ workflows                            off
+
+The home advantage. Based in Rajamahendravaram, we can walk every trail with RMC,
+Endowments and Tourism officials, record local narrators, install plaques ourselves and run
+the stream and support cell through all twelve days without travel overheads. After the event
+we remain in the city, so Darshini stays with RMC as a permanent heritage guide and archive.
+
+   Scope and stance. This document covers PS-12 alone; other tracks appear only as integration points
+   through open interfaces. Sovereign hosting; sourced, department-approved content; no paid rituals,
+   advertising or tracking. We make no claims of revenue or large team size; every performance figure
+   here is a target to validate in the pilot.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       2
+                                                                                    PeopleWave | Darshini Proposal
+
+
+
+
+          SECTION 2
+
+  2       Executive Summary
+
+
+Darshini (దర్శిని, Telugu for “one who shows the view”) is an accessible, Telugu-first, open-
+source digital pilgrim experience that lets every pilgrim, including those who cannot come,
+take part and understand the place:
+ ■ Guide. Web app (no install), WhatsApp and a toll-free “dial to listen” line; seven languages.
+ ■ Plaques and trails. Touch, scan or dial plaques on three sourced heritage trails.
+
+ ■ Live. Harathi streams with captions, ISL, audio description, 2G audio-only.
+
+ ■ 360 and archive. Route previews; Pushkara Smriti (పుష్కర స్మృతి), a memory archive.
+
+ ■ Safety first. ICCC alerts interrupt every channel.
+
+Content is sourced and approved by Endowments and Tourism; no paid rituals, advertising
+or tracking. Pilot: readiness pilot on the Kotilingala trail, Maha Shivaratri (6 March 2027),
+subject to RMC approval; operation: 26 June to 7 July 2027; then a permanent heritage service.
+Cost: |21.10 lakh pilot, |97.42 lakh (|0.97 crore) Pushkaralu, about 10–12 paise per pilgrim
+(Section 12).
+
+
+             7                     ≥ 99.5%                      ≤ 60 s                            AA
+      languages on every                                      alert reaches every           WCAG 2.1 on audited
+                               stream availability TARGET
+       channel TARGET                                          screen TARGET                  screens TARGET
+
+
+
+
+ Entity Details                      Information
+
+ Entity                              PeopleWave Solutions LLP
+ Entity type (application)           Startup (newly incorporated LLP) + MSME
+ MSME / Udyam Reg. No.               UDYAM-TN-02-0433641 (Micro enterprise, Services)
+ Date of incorporation               20 August 2026 (LLPIN ADB-4518)
+ Primary contact                     Bhargav Nanekalva, Founder & CEO
+ Email / Mobile                      bhargav@peoplewave.org • +91-9113536167
+ Website                             https://peoplewave.org
+ Operating address                   D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East
+                                     Godavari, Andhra Pradesh – 533124
+ Problem statement                   PS-12, Godavari Pushkaralu 2027 Innovation Challenge (single entry
+                                     for this track)
+ DPIIT recognition                   To be furnished before any work order, if required
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             3
+                                                                      PeopleWave | Darshini Proposal
+
+
+
+
+         SECTION 3
+
+  3      Problem Statement
+
+
+The scale. Godavari Pushkaralu returns to Rajamahendravaram from 26 June to 7 July 2027
+(district administration). The State expects 8–10 crore pilgrims and has planned 4,932 works
+worth about |4,026 crore (The Hindu; TOI), with 373 ghats, 139 of them new, and tent cities
+(TOI). More than 4.8 crore devotees took the holy dip in 2015, about 60 lakh on the busiest day;
+the Government expects nearly 10 crore in 2027 and around one crore on the peak day (The
+Hindu). The district describes a festival held once every 12 years, planned on a scale comparable
+to the Maha Kumbh, with committees spanning departments that include Endowments and
+Tourism.
+A city with stories worth telling well. Rajamahendravaram is known as the cultural capital of
+Andhra Pradesh (Wikipedia). Nannaya, generally considered the Adi Kavi (first poet) of Telugu,
+began the Andhra Mahabharatam around 1025 CE under the patronage of the Eastern Chalukya
+king Rajaraja Narendra of Rajamahendravaram (Wikipedia). Kandukuri Veeresalingam, born
+in the city in 1848, championed women’s education and widow remarriage and arranged the
+first widow remarriage on 11 December 1881 (Wikipedia). Sir Arthur Cotton’s barrage at
+Dowleswaram was built from 1847 to 1852 and rebuilt between 1970 and 1982 (Wikipedia), and
+the Havelock Bridge carried trains across the river from 1900 to 1997 (Wikipedia); a walking
+track is now being laid on it (The Hindu). The Endowments Department has identified 543
+temples close to the Pushkar ghats and sanctioned the renovation of 162 (The Hindu). The State
+Government started the Godavari Nitya Harathi at Pushkar Ghat during the 2015 Pushkaram
+(The Hindu).
+What already exists, and what is missing. AP Tourism has introduced free QR-based digital
+guides in more than 130 languages at over 100 tourist locations (The Hindu). Darshini does not
+replace them: it links to them where they exist, and adds what a twelve-day mass pilgrimage
+needs on top, namely voice access for any phone, live participation for people who cannot
+travel, step-free route previews, a public memory archive and an interrupt path for safety alerts.
+Two groups matter most. The share of Indians aged 60 and above was 10.5% in 2022 and is
+projected to reach 20.8% by 2050 (UNFPA; TOI), and the Rights of Persons with Disabilities Act
+2016 requires accessible electronic media with audio description, sign language interpretation
+and captions (s.42; DEPwD). In the 2015 stampede at Pushkar Ghat most of the 27 who died
+were elderly women (MHA; NDTV). We do not claim a digital guide would have changed that.
+The narrower point is that a dignified way to take part from home or from a shaded tent city is
+a real choice for elders and disabled pilgrims, and the pilot can observe whether they use it.
+From gaps to design. Exhibit A shows six gaps in today’s experience; each, plus the concept
+note’s requirement of reliability under local conditions, maps to a Darshini capability:
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                             4
+                                                                                                                  PeopleWave | Darshini Proposal
+
+
+
+
+ Gap today                                     What Darshini does (section)
+
+ 1. People who cannot travel                   Live streams with captions, ISL and audio description; audio-only
+ are left out                                  and dial-in modes (4.3, 6.3)
+ 2. One-language, text-only                    Seven-language audio stories, tactile titles, dial-to-listen codes (4.2, 7)
+ plaques
+ 3. Unverified forwards about                  One content registry; every item shows its source and approving
+ timings and rituals                           department (4.6, 6.2)
+ 4. Networks and heavy apps                    Offline-first web app under 300 KB, pre-cached audio, SMS and voice
+ fail at the ghat                              fallbacks (4.1, 5.1)
+ 5. Everyone must stand on                     Large screens in tent cities and Nagaras, and the stream at home (4.3,
+ one set of steps to see                       7.2)
+ 6. Memories scattered; no                     Pushkara Smriti archive; aggregate, non-tracking usage reports (4.5,
+ data for planning                             6.4)
+ Safety messages must                          ICCC alerts pre-empt every Darshini channel within 60 seconds (4.7)
+ always win
+
+
+
+      Exhibit A | The Experience Today (three places, six gaps)
+
+
+      At home, far away                         5
+                                                      Everyone who wants to see the Harathi has to stand on the          Elsewhere
+                                                      same steps
+
+                                                                                                                           Forwarded many times
+
+                                                                                                                           “Harathi moved to 5 pm
+                                                                                                                           today, all ghats closed to-
+                                                                                                                     3     morrow, share”
+
+
+                                                    HERITAGE           Plaques in one language and
+                                                                   2                                                       source: unknown
+                                                                       text only: nothing to hear or
+                                                                       touch
+
+
+                                                    English only
+                                                                       Networks congest at the ghat;                       Past Pushkaralu
+                                                                   4
+                                                                       heavy apps and HD video
+                                                                       stall
+
+
+           An elder in Ganjam on a basic
+       1                                                                                                             6
+           phone, a wheelchair user in Hy-                                                                                       private albums
+           derabad: no accessible way to
+           take part
+
+                                                                           Harathi stage
+                                                                                                                         Memories stay private, and
+                                                                                                                         nobody learns what visitors
+      No captions, no sign language, no au-                                                                              wanted to know
+      dio description, nothing that works on
+      2G                                         River Godavari
+
+
+
+                                Schematic of today’s typical experience; synthetic scene, no real persons or data.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                    5
+                                                                                                                PeopleWave | Darshini Proposal
+
+
+
+
+          SECTION 4
+
+  4       Solution Overview
+
+
+Darshini is one verified content registry with many front doors. A story about Nannaya, a
+live Harathi, a 360-degree view of a step-free route or a 2015 family photograph is created once,
+checked once, approved once by the responsible department and then delivered to whichever
+door the pilgrim uses: the offline-first web app, WhatsApp, a toll-free voice line, a QR plaque,
+a large screen in a tent city or the live stream at home. Exhibit B shows three app screens;
+Exhibit C follows one synthetic evening minute by minute.
+
+   Three design rules. Safety first: an official alert from the ICCC interrupts every Darshini channel.
+   Facts first: nothing is published without a source and a named approver, and tradition is labelled as
+   tradition. People first: no account, no tracking, no advertising, no paid rituals; every screen works by
+   voice, large text and on 2G.
+
+
+
+
+      Exhibit B | The Darshini App (target state; home, story and live screens)
+
+
+       Darshini             దర్శిని                Aa+       Stop 3 of 5                            TE | EN   Live                                  LIVE
+
+
+       Choose your language                                              illustration (schematic)
+                                                                                                              అధికారిక హెచ్చరిక
+
+       తెలుగు        हिन्दी        ି ଆ
+                                  ଓଡ଼         தமிழ்                                                           Official alert • ICCC
+                                                                                                              Rain: leave by Ghat 4 steps slowly
+       ಕನ್ನಡ      मराठी          English                                                                                                           ISL
+
+
+       LOW DATA ON               AUDIO FIRST
+
+                                                             ఆదికవి నన్నయ
+         LIVE
+                              ప్రత ్యక్ష ప్రసారం             Adikavi Nannaya and the city
+
+                              గోదావరి హారతి                              1:32 / 4:10
+                              Godavari Harathi                                                                           ି ଆରମ୍ଭ ହେଉଛ
+                                                                                                               ଗୋଦାବରୀ ଆରତ          ି
+                              Pushkar Ghat                               Telugu • recorded narrator
+                              captions • ISL
+                                                             ISL VIDEO         TRANSCRIPT
+                                                                                                              Captions: Odia     Audio description: on
+
+       Heritage trails                                       AUDIO DESCRIPTION                                ISL ON       AUDIO ONLY
+
+
+            River and ghats
+            6 stops • 1.4 km                                                                                  Auto quality: 240p • 0.35 Mbps
+                                                              Sources and approval
+                                                                                                              Delay behind live: 18 s
+            Literature and reform                             3 cited sources • history, not legend
+            5 stops • 2.1 km                                  Reviewed by a historian
+                                                                                                               Listen on any phone
+                                                              Approved: Tourism Dept, v3
+            Engineering the Godavari                          APPROVED                                         Dial the toll-free guide line and press 0
+            4 stops • by road                                                                                  for the live Harathi audio
+
+
+                                                             By phone: dial the guide line, code 214
+       Guide         Live         360         Smriti                                                          12,480 watching (aggregate count)
+
+
+
+
+                            Target future-state mock; synthetic placeholders only. Alert text, counts and codes are illustrative.
+
+
+
+
+Darshini Guide: one guide, three doors
+The guide is an offline-first progressive web app opened from a QR code or a link, with no
+install and no sign-in; the first load targets under 300 KB and the trail pack for the pilgrim’s
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                      6
+                                                                       PeopleWave | Darshini Proposal
+
+
+
+
+language is cached on the phone for use without a signal (TARGET). The same content reaches
+WhatsApp (a menu of trails, stories and live links; Mana Mitra integration subject to RTGS
+approval) and a toll-free voice line: choose a language by keypad, enter the three-digit code
+printed on any plaque and listen, or press 0 for the live Harathi audio. Seven languages from
+day one: Telugu, Hindi, English, Odia, Tamil, Kannada and Marathi. (Serves Problem-Solution
+Alignment; Expected Impact.)
+
+Darshini Plaques and heritage trails
+Weatherproof plaques at heritage points and ghats carry a QR code, a short code for the voice
+line, a Plus Code, a tactile raised title with Braille and the seven-language “dial to listen” line
+(Exhibit G). Three walkable or drivable trails start the collection: River and ghats (Pushkar
+Ghat, Kotilingala Ghat, the Harathi), Literature and reform (Nannaya and Rajaraja Narendra,
+Veeresalingam and the reform movement) and Engineering the Godavari (Sir Arthur Cotton’s
+barrage, the Havelock Bridge and its successors). Temple stories are written with and approved
+by the Endowments Department. Where AP Tourism’s QR guides already cover a site, the
+Darshini plaque links to them instead of duplicating them. (Serves Innovation & Originality;
+Problem-Solution Alignment.)
+
+Darshini Live: virtual participation for those who cannot come
+Approved programmes such as the Godavari Harathi are streamed with human-made captions,
+an ISL interpreter window, audio description of what is happening at the ghat, and an audio-
+only mode that adapts down to 48 kbps for 2G phones (Section 6.3). The same audio feeds the
+voice line, so a grandmother with a basic phone can listen live. Large Darshini Point screens in
+tent cities and Nagaras let elders and families watch seated and in shade. Camera positions are
+agreed with RMC, the police and Endowments: wide shots of the stage and river, never close
+views of bathing pilgrims. (Serves Expected Impact; Innovation & Originality.)
+
+Darshini 360: virtual ghats and step-free route previews
+360-degree panoramas of key ghats and heritage points open in an open-source viewer with
+text alternatives and audio description for each scene. A practical twist: route previews show
+the step-free path, ramps, rest points and accessible toilets from a parking area or tent city to
+a ghat, using facility points from the PS-09 GIS layer, so wheelchair users and families with
+elders can plan before they set out. (Serves Problem-Solution Alignment; Expected Impact.)
+
+Pushkara Smriti: a community memory archive
+Pilgrims and residents can contribute photographs, audio recollections and short notes about
+past and present Pushkaralu through the app, WhatsApp or a help desk. Each upload carries
+the contributor’s explicit consent and chosen licence (for example CC BY or CC BY-NC), is
+checked by a trained moderator, stripped of location metadata, and published with Dublin Core
+descriptions and IIIF images in an open-source archive (Section 6.1). Faces of identifiable people
+other than the contributor are published only with their consent or blurred by a moderator.
+The result is a public digital heritage collection that RMC owns. (Serves Innovation & Originality;
+Sustainability.)
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                              7
+                                                                                                 PeopleWave | Darshini Proposal
+
+
+
+
+Content Studio: verified, respectful and neutral
+Every item passes a published workflow: research with sources, writing in plain language,
+fact-check, translation and native-speaker review, recording or synthesis, accessibility checks
+and approval by the responsible department (Endowments for temple and ritual content,
+Tourism for heritage, RMC for civic content). Each item shows its sources, its approver and
+its version. Historical claims and devotional traditions are labelled differently (“records show”
+versus “tradition holds”), no tradition is ranked above another, and Darshini carries no donation
+requests, ritual bookings or advertising; where a department offers an official service, Darshini
+links to that department’s own channel. (Serves Data protection and compliance; Expected Impact.)
+
+Safety first: alerts pre-empt everything
+Darshini subscribes to CAP 1.2 alerts from the ICCC (PS-10) and to official notices from the
+pilgrim information track (PS-04). An alert for an area overlays the stream and the app, pauses
+audio guides, interrupts the voice line with a recorded message and switches Darshini Point
+screens to the alert in seven languages within 60 seconds (TARGET). Darshini never writes alerts
+itself; it only carries approved ones. (Serves Scalability & Interoperability; Expected Impact.)
+
+
+      Exhibit C | One Evening Harathi (synthetic Day 3, Pushkar Ghat and beyond)
+
+                    The evening programme card, approved by Endowments at 17:10, goes out on
+     17:30                                                                                                Content
+                    the app, WhatsApp and the voice line in seven languages.
+
+                    The stream kit at Pushkar Ghat goes on air in test mode over fibre with a four-
+     18:05                                                                                                Stream kit
+                    SIM bonded backup; the ICCC system board shows Darshini Live green.
+
+                    The Harathi begins. A live captioner types Telugu captions, an ISL interpreter
+     18:30                                                                                                Live
+                    signs, and approved programme text drives Hindi, Odia and other captions.
+
+                    In Ganjam, Odisha, a grandmother’s 2G phone falls to 48 kbps audio-only with
+     18:34                                                                                                Audio only
+                    Odia audio description; her son, on a basic phone, dials in and presses 0.
+
+                    Elders resting in a tent city watch on a Darshini Point screen with a hearing loop,
+     18:41                                                                                                Screens
+                    instead of walking to the crowded steps.
+
+                    ICCC CAP alert for heavy rain: within 40 s a seven-language banner covers
+     18:47                                                                                                CAP alert
+                    every stream, screen and app; audio guides pause.
+
+                    The fibre link drops. The encoder fails over to bonded cellular; viewers see a
+     18:52                                                                                                Failover
+                    three-second stall and the stream continues.
+
+                    The Harathi ends. The recording is archived with its programme card; captioners
+     19:20                                                                                                Archive
+                    begin correcting the transcript for the replay.
+
+                    By 10:00 the replay has corrected captions in seven languages; moderators
+    Day 4                                                                                                 Replay
+                    clear 214 consented Smriti uploads.
+
+                    One programme, every door: the steps, a tent city, a smartphone, a basic phone far away.
+
+
+   Synthetic scenario; times, places, counts and alert text are placeholders for illustration.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                        8
+                                                                                                     PeopleWave | Darshini Proposal
+
+
+
+
+           SECTION 5
+
+  5        Technical Architecture
+
+
+Darshini is built from mature open-source components and open standards in three tiers:
+channels and field kit (phones, plaques, screens and stream kits at the ghats); edge caches in
+each Nagara that keep screens, trail packs and the voice line working when the city network
+is congested; and a core in the AP State Data Centre or state cloud that holds the content
+registry, the archive and the stream origin and connects to the ICCC. Only four thin services
+are PeopleWave-built; everything else is configured, not coded (Exhibit D).
+
+
+      Exhibit D | Darshini Architecture (channels, edge and core; cross-cutting controls on the right)
+
+
+                                               CHANNELS                                                        HOSTING
+         offline-first web app • WhatsApp • toll-free voice line • QR and code plaques                    AP State Data Centre
+               Darshini Point screens • live player • 360 viewer • archive website                        or state cloud, in India
+
+
+        STREAM KITS AT GHATS                                     NAGARA EDGE CACHE
+                                                                                                                 RBAC
+         cameras • ISL camera • mixer                                trail packs • HLS cache
+                                                                                                           editorial roles + MFA
+        SRT encoder • fibre + bonded 4G                                screens • alert relay
+
+
+                                   GATEWAY AND DELIVERY                                                     ENCRYPTION
+         reverse proxy and cache • HLS origin • CDN option • rate limits • no cookies                      TLS 1.3 • AES-256
+
+      CORE SERVICES (containers; PeopleWave-built services marked *)
+
+        STUDIO                  LIVE*            ARCHIVE               VOICE*          ALERTS*               AUDIT LOG
+        CMS and               ingest, HLS,        items, IIIF,       IVR, codes,        CAP in,          every approval, chained
+        approvals              captions                consent           audio        overlay out
+
+
+
+                                                       DATA                                                 MONITORING
+       PostgreSQL + PostGIS • object store (media) • search index • event bus • cache                   streams • uptime • health
+
+
+                                             INTEGRATION*                                                 CERT-In READY
+               OpenAPI 3.1 • CloudEvents • CAP 1.2 • IIIF • OAI-PMH • Place IDs                            180-day logs • NTP
+
+
+             ICCC                OTHER TRACKS               DEPARTMENTS              BHASHINI                  EXIT KIT
+       PS-10 alerts, health        PS-01, 04, 05, 09        Endowments, Tourism     MT • TTS • ASR        export • IaC • source
+
+
+                     Logical architecture; component choices are open-source defaults that RMC’s IT team may substitute.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                9
+                                                                                   PeopleWave | Darshini Proposal
+
+
+
+
+ Layer                 Components (open source or open standard; licence)
+ Apps and              SvelteKit progressive web app (MIT) with a service worker that caches public content only;
+ players               hls.js player (Apache-2.0); MapLibre GL JS (BSD-3) with PMTiles offline tiles (BSD-3) and
+                       OpenStreetMap data (ODbL, attributed); Pannellum 360 viewer (MIT); Mirador IIIF viewer
+                       (Apache-2.0)
+ Content and           Wagtail CMS (BSD-3) with moderation workflows; Omeka S (GPL-3.0, unmodified) with
+ archive               IIIF Server and Presentation modules; Dublin Core metadata; OpenSearch (Apache-2.0) for
+                       search in seven languages
+ Live streaming        OBS Studio (GPL-2.0) or a hardware encoder at the ghat; SRT transport (open protocol);
+                       MediaMTX ingest (MIT); FFmpeg (LGPL-2.1 build) to an HLS ladder; WebVTT captions
+                       (W3C); NGINX (BSD-2) caches at origin and in each Nagara
+ Voice                 Asterisk IVR (GPL-2.0, unmodified) behind a toll-free number
+ Language              BHASHINI translation and speech services; self-hosted fallbacks AI4Bharat IndicTrans2
+                       (MIT model checkpoints) and Indic Parler-TTS (Apache-2.0); native-speaker review of all
+                       output
+ Platform              PostgreSQL (PostgreSQL licence) + PostGIS (GPL-2.0); SeaweedFS object storage
+                       (Apache-2.0); NATS JetStream (Apache-2.0); Valkey cache (BSD-3); Keycloak (Apache-2.0)
+                       for staff sign-in; k3s (Apache-2.0); OpenTofu (MPL-2.0) and Ansible (GPL-3.0); Prometheus
+                       (Apache-2.0) and Grafana (AGPL-3.0, self-hosted unmodified); Wazuh (GPL-2.0); Trivy
+                       (Apache-2.0)
+ Proprietary,          WhatsApp Business Platform, telecom toll-free and SMS, an optional commercial CDN and
+ labelled              simulcast to official RMC or Tourism social channels; each has an open fallback (web app,
+                       voice line, sovereign HLS origin)
+
+
+
+Sovereign deployment and graceful degradation
+Sovereign by default. Production, DR and staging run in the AP State Data Centre or a state
+cloud in India, as RMC directs. RMC owns the tenancy, keys, domain, toll-free number and
+administrator accounts; PeopleWave works through an RMC-approved bastion with MFA, and
+every session is logged. Capacity: public content is static and cacheable, so the web app and
+archive scale through caches rather than servers. The stream origin is sized for a planning peak
+of 20,000 concurrent viewers at 0.5 Mbit/s (10 Gbit/s via the CDN option); larger audiences
+use the simulcast. We load-test at twice that peak and target at least 99.5% stream availability
+during scheduled programmes (TARGET).
+
+ Condition                  What keeps working                          Fallback
+ Ghat network               Cached trail packs and audio on phones      Voice line on the ordinary phone network
+ congested
+ Stream uplink fails        Bonded cellular takes over from fibre       Audio-only phone bridge; slate, replay
+                            within seconds                              within the hour
+ Core or state cloud        Nagara caches serve screens, trail packs    Screens loop pre-loaded content
+ unreachable                and HLS segments
+ CDN or viewers above       Ladder trims to low rungs and               Simulcast on official channels absorbs the
+ plan                       audio-only                                  surplus
+ BHASHINI slow or           All published audio and text are            Self-hosted models for drafts
+ down                       pre-rendered
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                            10
+                                                                                      PeopleWave | Darshini Proposal
+
+
+
+
+           SECTION 6
+
+  6        Content Model, Storytelling & Streaming Engine
+
+
+Heritage content can go wrong in public: a wrong date on a plaque, a careless phrase about a
+ritual, a machine-translated sacred verse read aloud to lakhs. Three engines make Darshini
+trustworthy: a content model that records where every claim comes from, a storytelling
+pipeline with human gates, and a streaming chain built to degrade gracefully. A fourth rule
+runs through all three: personalisation without tracking.
+
+Content model: one item, many renditions
+Every story, programme card, 360 scene and archive object is one record with Dublin Core
+metadata (the 15-element standard used by libraries and archives) plus a small Darshini
+extension. Renditions (text in seven languages, narration, synthesised audio, transcript, audio
+description, ISL video, captions, IIIF image manifest) hang off the same record, so one correction
+updates every channel. Images and audio are served through IIIF, the open standard used by
+many cultural institutions, so the archive can be reused by any IIIF viewer and harvested over
+OAI-PMH.
+
+ Field group              What it holds (example)
+ Dublin Core core         Title, creator, subject, description, date, type, format, identifier, language, rights
+                          (“Adikavi Nannaya and the city”, story, CC BY 4.0)
+ Place                    Pushkara Place ID from PS-09 and a Plus Code (“RJY-HER-014”)
+ Claim type               Records show (history), tradition holds (belief), civic (facilities, timings); shown to users
+ Sources                  At least one citable source per factual claim, with page or URL; “source pending”
+                          blocks publication
+ Approval                 Approving department and officer role, version, approved-at time, valid-until date for
+                          time-bound items
+ Accessibility            Flags for transcript, audio description, ISL clip, captions, alt text; publication blocked if
+                          mandatory ones are missing
+ Safety hold              Set automatically while a CAP alert is active for the item’s place; audio and screens
+                          pause
+
+
+
+Storytelling pipeline with human gates
+Exhibit E shows the path every item takes. Machines help at the drafting steps (translation
+drafts, synthetic voices, caption drafts); people decide at every gate. A story has a 150-word
+core text, a two-to-four-minute audio version and a one-line summary for the voice-line menu.
+Twelve key stories get recorded human narration in all seven languages; the rest use reviewed
+synthetic speech, which can be regenerated in minutes when the text changes. Anyone can
+report an error from the item page or the voice line; the fact-checker responds within 24 hours
+(TARGET), and a correction re-enters the pipeline at step 3.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                 11
+                                                                                                                                 PeopleWave | Darshini Proposal
+
+
+
+
+      Exhibit E | From Source to Every Channel (storytelling pipeline and its gates)
+
+                      error reported by a user or reviewer: back to fact-check within 24 h
+
+
+
+
+            1 Research                                       2 Write
+                                                                                                  3 Fact-check                                 4 Translate
+             sources logged,                             150-word core, au-           G                                           G
+                                                                                             every claim against a source               machine draft, native review
+             claim types set                           dio script, menu line
+
+
+               researcher                                      writer                          historian or subject expert               native speaker per language
+
+
+
+
+                                                           7 Approve                         6 Accessibility check                             5 Produce
+              8 Publish
+                                            G         Endowments, Tourism             G         captions, alt text, con-                    narration or TTS, ISL
+      every channel, versioned, IIIF
+                                                          or RMC sign-off                        trast, plain language                     clip, audio description
+
+
+           platform (automatic)                          department officer                      accessibility reviewer                     studio, ISL interpreter
+
+
+
+
+      Record RJY-HER-014 • version 3                                                                              G
+                                                                                                                           Gate: a named person must pass the item; the
+                                                                                                                           platform blocks skipping
+      dc:title           Adikavi Nannaya and the city
+      dc:language        te, hi, en, or, ta, kn, mr
+      dc:rights          CC BY 4.0 (text); RMC (audio)                                                                     Checks that can send work back
+      claim type         records show
+      sources            3, with page references
+      approved by        Tourism Dept, 12 Jun 2027                                                                         Department approval: nothing goes public with-
+      accessibility      transcript, AD, ISL, captions                                                                     out it
+
+
+
+
+                                                  Workflow schematic; roles and record values are illustrative.
+
+
+
+
+Streaming chain and adaptive ladder
+Each ghat kit sends one SRT stream (resilient to packet loss) over fibre with a bonded-cellular
+backup to the ingest server in the state cloud, which packages an HLS ladder from 48 kbit/s
+audio-only to 720p (Exhibit F). Six-second segments give a delay of roughly 18–30 seconds
+behind live, acceptable for a ritual and much more robust than low-latency modes. Players
+pick the rung their network can sustain; the “low data” setting caps them at 240p. Captions
+are made by people: a live captioner writes Telugu, and the other languages show approved
+programme text (the order of the ritual, the meaning of each stage, safety reminders) cued
+by an operator. We deliberately do not show live machine translation of chanted verses. The
+replay receives corrected captions in all seven languages within 24 hours (TARGET). The audio
+rung also feeds the voice line through a phone bridge, and every Nagara cache holds recent
+segments so tent-city screens do not depend on the city backbone.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                                       12
+                                                                                                                            PeopleWave | Darshini Proposal
+
+
+
+
+                      Exhibit F | Adaptive Ladder and Delivery Path (one stream, from 2G phone to big screen)
+
+
+
+
+                                                                                                                Ghat stream kit
+                                                                                                                cameras, ISL camera, mixer, encoder
+
+                             3,000
+                                                                                                                SRT over fibre + bonded 4G
+                                                                                       2,500                    loss-tolerant transport
+
+                                                               “low data”
+                                                                  cap
+    kbit/s (video + audio)
+
+
+
+
+                                                                                                                Ingest and packager
+                             2,000
+                                                                                                                MediaMTX, FFmpeg ladder, WebVTT
+
+
+
+                                                                               1,200                            Origin cache in state cloud
+                                                                                                                NGINX; CDN option above plan
+                             1,000    2G and
+                                     voice line                         700
+                                                                                                                Nagara caches and players
+                                                             350                                                screens, web app, phone bridge
+                                                  200
+                                        48                                                                     Planning peak: 20,000 viewers at 0.5 Mbit/s average =
+                                0                                                                              10 Gbit/s
+
+                                      Audio       144p       240p       360p   480p    720p
+
+
+
+                                                    Bit rates are planning values to be tuned in load tests; not measured results.
+
+
+
+
+Personalisation without tracking
+Darshini remembers a pilgrim’s language, text size, audio-first and low-data choices and trail
+progress on the phone only. “Near you” suggestions are computed on the device from the
+public catalogue and the phone’s location, which is never sent to us. There are no accounts
+for visitors, no cookies, no advertising identifiers and no third-party scripts. RMC still gets
+the numbers it needs: edge caches count plays, listens and viewers per item per hour, discard
+IP addresses after the count, and suppress any figure below ten in reports. WhatsApp and
+voice-line counts come from aggregate provider reports.
+
+How we will evaluate quality
+
+ Metric                                                  Definition                                                                                Pilot target
+ Factual accuracy                                        Published claims found wrong by audit or user report, corrected                         100% corrected
+                                                         within 24 h
+ Translation quality                                     Native-speaker rating of a sample per language, 1 to 5                                         ≥ 4.5
+ Caption accuracy                                        Word accuracy of live Telugu captions on sampled minutes;                                ≥ 95% / 100%
+                                                         replays corrected
+ Accessibility                                           Critical WCAG 2.1 AA failures on audited screens; tasks                                     0 / ≥ 90%
+                                                         completed by disabled testers
+ Stream health                                           Availability in scheduled programmes; rebuffering ratio on the                          ≥ 99.5% / ≤ 2%
+                                                         240p rung
+ First load                                              Transfer size of the web app’s first load on a cold cache                                    ≤ 300 KB
+
+All values are TARGETs set before the pilot and judged on its data.
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                                  13
+                                                                                                                PeopleWave | Darshini Proposal
+
+
+
+
+         SECTION 7
+
+  7      Field Operations, Users & Accessibility
+
+
+Darshini’s field footprint is light, but it lives outdoors in late June: monsoon rain, heat, glare on
+screens, congested networks and very large crowds. It also has to serve people who are tired,
+unfamiliar with the city and, often, not readers of any script on a signboard. The field design
+therefore starts from four things that do not need a smartphone: a plaque you can touch, a
+phone number you can dial, a screen you can watch seated, and a person at a help desk who
+can play the same story.
+Plaques, specified for the river. Aluminium composite or stainless plates with UV-stable print,
+a raised tactile title and Braille, a high-contrast layout readable at arm’s length, and a mounting
+height and approach agreed with RMC for wheelchair users (planning value 900–1,200 mm
+to the centre). Each carries a QR code to the web app, a three-digit code for the voice line, a
+Pushkara Place ID and a Plus Code, and a seven-language “dial to listen” strip (Exhibit G).
+Plaques on temple premises are placed only with the Endowments Department’s consent.
+Smaller QR panels at compartment entrances and Nagaras point to the live stream, the trails
+and the PS-04 information channels.
+
+
+      Exhibit G | The Darshini Plaque (touch it, scan it, or dial it)
+
+                                                                                                 What each element is for
+         కోటిలింగాల ఘాట్                                                                             Tactile title and Braille, so blind visitors can find
+                                                                                                 1
+                                                                                                     and confirm the place
+         KOTILINGALA GHAT                                               raised title + Braille
+
+                                                                                                     QR code opens the web app at this story in the
+                                                                                                 2
+                                                                                                     phone’s language
+                                   Scan to read, listen or watch in seven
+                                   languages
+                                                                                                     Three-digit code for the voice line: works on any
+                                                                                                 3
+                                   no app, no sign-in, works offline after first visit               phone, no data needed
+
+                                               Dial to listen • toll-free guide line
+                                                                                                     Place ID and Plus Code: same identifiers as the
+                                     ☎         code 101                    press 0: live
+                                                                                                 4
+                                                                                                     GIS atlas and the SOS service
+
+
+                                                                                                     Seven-language strip, high-contrast print, glare-
+                                                                                                 5
+                                                                                                     free finish
+         Place ID RJY-GHT-007 • Plus Code (placeholder) • RMC • Tourism • Endowments
+
+
+                                                           सुनने के लिए डायल करें                    Mounting height and level approach agreed with
+            వినడానికి డయల్ చేయండి                                                                6
+                                                                                                     RMC for wheelchair users
+            ୁ ଣ
+            ଶ        ଁ ଡାଏଲ କରନ୍ତୁ
+              ି ବା ପାଇ                                கேட்க டயல் செய்யவும்
+                                                                                                     Department logos show who approved the con-
+                                                                                                 7
+             ಕೇಳಲು ಡಯಲ್ ಮಾಡಿ                               ऐकण्यासाठी डायल करा                       tent
+
+                                      Dial to listen
+
+
+
+                   Schematic plaque; codes and IDs are placeholders and the QR pattern is decorative, not scannable.
+
+
+
+
+Roles. Darshini adds no burden to police or sanitation teams; its people are content and media
+staff.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                        14
+                                                                             PeopleWave | Darshini Proposal
+
+
+
+
+ Role (provided by)            Responsibilities
+
+ Content editor (RMC           Owns the content calendar, programme cards and trail content; publishes
+ or Tourism)                   approved items
+ Department approvers          Approve items in their domain from a phone, with version history and
+ (Endowments,                  comments
+ Tourism, RMC)
+ Stream crew per kit           Two camera operators, one director, one engineer; follows camera-position
+ (PeopleWave and               rules
+ partner)
+ Live captioner and ISL        Telugu live captions; two ISL interpreters per programme, alternating
+ interpreters
+ (empanelled)
+ Archive moderators            Check consent, remove location data, blur third-party faces, publish or
+ (PeopleWave, trained          decline
+ RMC staff)
+ Darshini Point                Switches the screen on and off, hands out headphones, points visitors to
+ attendant (volunteer)         the voice line
+ PeopleWave operations         Monitors streams, caches and the voice line 24x7; handles fixes and spares
+ cell (ICCC)
+
+Training. A 60-minute module for editors and approvers on the workflow and claim labels; a
+2-hour stream rehearsal per kit crew including failover and alert overlay; a 45-minute module
+for moderators on consent and redaction; a 20-minute briefing for Darshini Point volunteers.
+Materials are in Telugu and English, and two full dress rehearsals precede the pilot.
+
+Accessibility by design
+Darshini is built to WCAG 2.1 AA, the accessibility guidance of GIGW 3.0, which NIC formulated
+with STQC and CERT-In (GIGW), and IS 17802, and to the RPwD Act’s expectations for audio
+description, sign language and captions. Concretely: every story has a transcript and an audio
+version; every image and 360 scene has a text alternative and audio description; every video and
+stream has captions and an ISL window, using vocabulary from the ISLRTC dictionary of some
+10,000 terms (The Hindu); text can be enlarged to 200% without loss; colour is never the only
+signal; all controls work by keyboard and screen reader; the voice line serves people who cannot
+read or see; Darshini Point screens have induction loops and captioned audio. Full conformance
+needs manual testing with assistive technologies and expert review: we will commission an
+independent audit and run task tests with blind, deaf, low-vision, wheelchair-using and elderly
+testers, recruited with help from organisations of persons with disabilities, before the pilot and
+again before scale-up.
+
+Deployment pattern
+The pilot footprint is a short trail at Kotilingala Ghat, built for the 2015 Pushkaram and de-
+scribed at the time as the longest bathing ghat in the country at about 1.2 km, near the historic
+Kotilingeswara Swami temple (The Hindu). Exhibit H shows the pattern that repeats at scale:
+plaques along the trail, wide-angle camera positions above the crowd, an ISL booth beside the
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                     15
+                                                                                                                      PeopleWave | Darshini Proposal
+
+
+
+
+stage, a step-free route from parking, and a Darshini Point screen with its edge cache in the
+nearest Nagara.
+
+
+      Exhibit H | Deployment Layout (Kotilingala trail; schematic, not to scale)
+
+                                                                           to state cloud
+                                                                                                                             Legend
+                                 Nagara tent city                          దర్శిని
+                                                                                                                                  Darshini plaque on
+                                                                                                                             1
+                                                                                                                                  the trail
+
+                                                                  edge
+                                                                  cache                                                           Heritage trail
+                                       Darshini Point
+                                                                                                          temple
+             Parking                                                                                   (Endowments)
+                                                                                                 6                                Step-free route, rest
+                                                                                                                                  points
+
+                                                                                                                                  Wide-angle camera,
+                                                                                                     ghat road                    no close-ups of
+                                                                                                                                  bathers
+
+
+                                                                                                                                  ISL interpreter booth
+                        1          2                    3              4              5
+                            C1                                                              C2
+
+                                                                                                                                  Darshini Point screen
+
+
+
+                                                                                                                                  Nagara edge cache
+                                           event stage (if approved)        ISL
+
+                                                                                                                                  QR panel at
+                                          Kotilingala Ghat (about 1.2 km)                                                         entrances
+
+
+
+       River Godavari
+
+
+
+
+      Schematic only; plaque, camera and screen positions will be fixed with RMC, the police, Endowments and the PS-09 GIS layer.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                     16
+                                                                                     PeopleWave | Darshini Proposal
+
+
+
+
+         SECTION 8
+
+  8      Privacy, Security & Compliance
+
+
+Darshini is mostly public content, which makes privacy easier but not automatic: streams show
+crowds, the archive holds people’s memories and photographs, and the WhatsApp and voice
+channels see phone numbers. The principle is: visitors stay anonymous, contributors stay in
+control, and nothing is collected that a guide does not need.
+Lawful basis (design alignment, not legal advice; RMC’s legal team to confirm). Using the
+guide needs no personal data at all. Archive contributions rest on the contributor’s free, specific
+and informed consent, given after a notice in their own language and withdrawable at any time,
+as the Digital Personal Data Protection Act 2023 requires (s.6; Gazette). Because consent for a
+child needs verifiable parental consent (s.9), Darshini does not accept uploads from anyone
+who declares an age under 18 and asks a parent to contribute instead. The DPDP Rules 2025
+add notice, security and breach-intimation duties (PIB; MeitY); Darshini applies them from the
+pilot. For streams of public programmes, the basis for recording and archiving is for RMC’s
+legal team to confirm; the design keeps people unidentifiable by default with wide shots, no
+close-ups of bathers, “live broadcast area” signage and a takedown route.
+
+ Data item                     Purpose and who can see it                                  Kept until (proposed)
+ Visitor preferences, trail    Personalisation; stored only on the visitor’s phone         Until the visitor clears it
+ progress
+ Phone numbers on              Reply in the session; held by the provider, hashed in       Session data 30 days;
+ WhatsApp and the voice        our logs                                                    aggregates kept
+ line
+ Archive contribution          Public heritage collection after moderation                 As licensed; removed
+ (media, note, chosen                                                                      on withdrawal
+ licence)
+ Contributor contact and       Proof of consent, withdrawal, queries; moderators only      While the item is
+ consent record                                                                            published, then 1 year
+ Stream recordings             Replay and heritage record; wide shots only                 Replay 1 year; archive
+                                                                                           selection as RMC
+                                                                                           decides
+ Staff accounts and            Accountability for every published item                     Account life plus audit
+ approval history                                                                          period
+ Aggregate counts and          RMC reports (non-personal); security audit                  Aggregates kept; logs ≥
+ security logs                                                                             180 days
+
+Security. Staff sign in through Keycloak with MFA and roles per step of the workflow; public
+sites are static and served read-only from caches; uploads are scanned and quarantined until
+moderated; location metadata is stripped from every image; TLS 1.3 and AES-256 at rest with
+keys under RMC’s control; an append-only, hash-chained audit log records every approval
+and takedown; and VAPT by a CERT-In-empanelled auditor, with the “safe to host” certificate
+GIGW 3.0 expects, precedes the pilot and scale-up. Logs are kept 180 days, clocks synchronise
+to NIC or NPL servers and incidents are reported to CERT-In within six hours, per its 2022
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                               17
+                                                                                     PeopleWave | Darshini Proposal
+
+
+
+
+Directions (CERT-In). Stream keys rotate per programme and the ingest accepts only the RMC
+kits’ certificates, so nobody can inject a feed.
+Sector rules. Rights in narration, music, photographs and recorded rituals are cleared under
+the Copyright Act 1957 with written releases from narrators, interpreters and organisers; temple
+and ritual content follows Endowments’ guidance; Darshini offers no paid services, donations
+or bookings, and any official service is reached through the department’s own channel.
+
+Compliance with concept-note §10
+
+
+ §10 requirement                  Darshini position                                            Documented
+                                                                                               before deployment
+ Data-protection and              DPDP Act and Rules; CERT-In Directions; GIGW 3.0             Privacy notice,
+ cybersecurity compliance         including its cybersecurity chapter                          security plan, VAPT
+                                                                                               report
+ Collection limited to            No visitor accounts or tracking; consent-based archive;      Data inventory,
+ legitimate needs                 hashed numbers; published retention schedule                 retention schedule
+ No facial recognition or         No facial recognition, face analytics or viewer profiling;   Signed design
+ intrusive processing without     cameras film the stage and river in wide shots; faces in     statement,
+ explicit approval                uploads are reviewed by people, never matched                camera-position plan
+ Open standards,                  OpenAPI 3.1, CloudEvents, CAP 1.2, IIIF, Dublin Core,        API documentation
+ documented APIs                  OAI-PMH, HLS, WebVTT, GeoJSON                                and sandbox
+ Data ownership                   RMC owns all data, content, recordings and the               Data processing
+                                  archive; PeopleWave processes on RMC’s instructions          agreement
+ Software and IP rights           PeopleWave retains platform IP, as the challenge terms       Licence and content
+                                  provide; RMC gets a perpetual, royalty-free licence for      agreements
+                                  RMC and AP government use; content commissioned
+                                  for Darshini is RMC’s
+ Licensing                        Open-source components only, named with licences in          Software bill of
+                                  Section 5; copyleft parts run unmodified                     materials
+ Hosting and access               AP State Data Centre or state cloud in RMC’s tenancy;        Hosting plan, access
+                                  role matrix, MFA, bastion-only vendor access                 matrix
+ Backups                          Encrypted daily backups of database and media,               Backup and DR
+                                  second-site copy, monthly restore drills; recovery point     runbook
+                                  ≤ 24 h for content, recovery time ≤ 4 h (TARGET)
+ Incident response                24x7 on-call through the event; CERT-In reporting            Incident plan, contact
+                                  within six hours; breach intimation as the DPDP Rules        tree
+                                  require; content takedown within 2 hours (TARGET)
+ Exit and handover                Full export (database, media, IIIF manifests,                Exit plan
+                                  metadata), infrastructure as code, source handover or
+                                  escrow, runbooks and credentials to RMC
+ DPIIT recognition                To be furnished before any work order, if required           Certificate, when
+                                                                                               issued
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                 18
+                                                                                  PeopleWave | Darshini Proposal
+
+
+
+
+         SECTION 9
+
+  9      Integration, Interoperability & Sustainability
+
+
+The Pushkara Interop Profile. All twelve PeopleWave entries speak one open, vendor-neutral
+profile, so RMC can mix them with any team’s solutions: Place IDs from one gazetteer (Nagara,
+compartment, ghat, facility; published by PS-09 as GeoJSON and OGC API Features, with
+Plus Codes for ad-hoc points); events as CloudEvents 1.0 JSON on a message bus or signed
+webhooks, typed in.gov.ap.rmc.pushkaralu.<track>.<entity>.<verb>.v1; alerts for the
+public or agencies in CAP 1.2, compatible with NDMA SACHET (PIB); APIs in OpenAPI 3.1
+with OAuth2/OIDC client credentials through RMC’s Keycloak and ISO 8601 times in IST;
+privacy tiers on every event (public, aggregate, operational, personal); and health through
+a /health endpoint and a heartbeat event for the ICCC. Darshini adds IIIF for media and
+OAI-PMH so archives can harvest Pushkara Smriti.
+
+ Event type (prefix                    Consumers        Tier          Example payload fields
+ ...pushkaralu.)
+ heritage.item.published.v1            PS-04, PS-09     public        item_id, place_id, languages, version,
+                                                                      approver
+ heritage.stream.status.v1             PS-10, PS-04     aggregate     programme_id, state, viewer band, rung
+                                                                      health
+ heritage.usage.hourly.v1              PS-10            aggregate     place_id, plays, listens, viewers (under 10
+                                                                      suppressed)
+ heritage.service.heartbeat.v1         PS-10            operational   service, status, latency, cache freshness
+
+
+
+Exchanges with other tracks. PS-10: CAP alerts in; stream status, health, usage and a video-
+wall feed out. PS-04: official notices in; programme cards and the voice-line menu out. PS-09:
+Place IDs, accessible facilities and step-free routes in; heritage layer out. PS-01: zone status in
+(“busy now, watch live”). PS-05: GTFS for trail directions. PS-02: SOS link and location codes
+on every screen. Departments and channels (each subject to approval): Endowments and
+Tourism approve content and can reuse it through the API; AP Tourism’s QR guides are linked
+from overlapping plaques; Mana Mitra, the State’s WhatsApp governance service run by RTGS
+on 9552300009 (The Hindu), could carry the Darshini menu; official RMC or Tourism social
+channels can simulcast streams.
+Open source, no lock-in. No component requires a per-user or per-device software licence;
+copyleft components (GPL/AGPL) are used unmodified as separate services, so RMC can own
+and extend all PeopleWave-written code.
+Post-event use and handover. Darshini stays as the city’s permanent heritage guide and
+archive: plaques remain, kits stream festivals, and Pushkara Smriti seeds the 2039 Pushkaralu
+collection. The exit kit: full export (database, media, IIIF, Dublin Core), OpenTofu and Ansible
+code, source handover or escrow, runbooks and two weeks of joint operation with RMC’s IT
+cell (Section 12).
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             19
+                                                                                       PeopleWave | Darshini Proposal
+
+
+
+
+         SECTION 10
+
+ 10      Implementation Plan & Timeline
+
+
+The plan follows the concept note’s calendar and front-loads what cannot be rushed: research,
+approvals, narration and accessibility tests. The software is mostly configuration, so content,
+not code, sets the pace.
+
+ Date or period           Milestone                     PeopleWave deliverable
+ 15 Oct 2026              Launch of the challenge       PS-12 selected; questions prepared
+ 26 Oct 2026              Clarification session         Approvers, streaming rights, camera positions, toll-free
+                                                        number
+ 7 Nov 2026               Last date for                 This proposal and supporting material
+                          submission
+ 10 Nov 2026              Pre-screening and             Documents and clarifications on request
+                          validation
+ 12 Nov 2026              Demo and pitch day            Working prototype of the core loop (below)
+ 15 Nov 2026              Results                       –
+
+ Nov 2026 – Jan 2027      Develop and integrate         Studio, web app, voice line (Nov); streams, captions, alert
+                                                        overlay (Dec); archive, 360, sandboxes, VAPT (Jan); 12
+                                                        stories in approval
+ Feb 2027                 Readiness                     Plaques on the Kotilingala trail, accessibility audit, two dress
+                                                        rehearsals
+ Maha Shivaratri, 6       Readiness pilot (not in       Trail, guide, voice line, one approved stream; subject to RMC
+ Mar 2027                 the live-pilot list)          approval
+ Mar – Jun 2027           Evaluate, refine, phase       Pilot report; 28 more stories, 34 more 360 scenes; three kits
+                          deployment                    and nine screens procured; load test; VAPT re-test; ICCC
+                                                        drills
+ 26 Jun – 7 Jul 2027      Twelve-day operation          Daily streams, 24x7 operations cell at the ICCC, daily reports
+ Jul – Aug 2027           Handover                      Post-event report, archive curation, handover to RMC IT
+
+
+
+Pitch-day demonstration plan
+On 12 November we will run Exhibit C in miniature on real devices with synthetic content:
+(1) take a story from draft through fact-check and a mock department approval, and watch it
+appear on the web app, WhatsApp and the voice line in Telugu and Odia; (2) scan a plaque
+and play the story with transcript and ISL clip; (3) dial in from a basic phone; (4) stream a
+short live programme from a camera in the room with human captions, an ISL window and the
+adaptive ladder, then throttle the network to 2G and show audio-only; (5) fire a CAP test alert
+and show it interrupt every channel; (6) upload a consented photograph and moderate it into
+the IIIF archive; (7) pull the cable on the encoder and show failover. We will state which parts
+are prototype and leave API documentation and a sandbox.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                   20
+                                                                                  PeopleWave | Darshini Proposal
+
+
+
+
+         SECTION 11
+
+ 11      Pilot Plan & Success Metrics
+
+
+Scope, stated honestly. PS-12 is not one of the five problem statements the concept note
+schedules for the live pilot at the Kotilingala model compartment around Maha Shivaratri,
+Saturday 6 March 2027 (ABP Live). We therefore propose a limited readiness pilot on the
+Kotilingala trail in the same window, subject to RMC approval: six plaques, twelve stories
+in seven languages, web app, WhatsApp and voice line, six 360 scenes, one Darshini Point
+screen, and one stream of a programme approved by RMC and Endowments (for example the
+Godavari Harathi, if held and the organisers agree). It needs no police or sanitation staff and
+only receives alerts. A phased validation follows from March to June: weekly test streams, task
+tests with disabled and elderly users, and a load test of the stream chain at twice the planning
+peak.
+Baseline. We first record current signage languages, existing digital guides and stream accessi-
+bility. All figures below are TARGETs; RMC finalises acceptance criteria before the pilot.
+
+ Measure                              Pilot target        How measured
+ Languages on every channel                 7             Content audit of web app, WhatsApp, voice line and
+                                                          plaques
+ Accessibility of audited          0 critical WCAG 2.1    Independent audit; task tests with disabled testers
+ screens                               AA failures
+ Stream availability in                 ≥ 99.5%           Monitoring of the origin and a test player on 2G
+ programme time
+ Alert overlay on every                   ≤ 60 s          Timed CAP test alerts during rehearsals and the pilot
+ channel
+ Items with source and                    100%            Automatic check on publication; spot audit
+ approver shown
+ Factual errors corrected           100% within 24 h      Error-report log and fact-checker timestamps
+ Plays and listens                 Baseline; ≥ 1 lakh     Aggregate edge and provider counts, no tracking
+                                   across channels in
+                                      Pushkaralu
+ Voice-line share of listens             ≥ 20%            Provider call reports against web plays
+ Archive items curated              ≥ 200 in pilot        Moderation log, published items
+                                  window; ≥ 1,000 by
+                                      Aug 2027
+ Post-event tourism use            Trail plays continue   Monthly aggregate report to RMC and Tourism
+                                    in Aug–Dec 2027
+
+
+
+   Go/no-go for scale-up. No factual or religious-content complaint left unresolved; zero critical
+   accessibility failures; no open critical or high security finding; alert overlay proven on every
+   channel; and written sign-off from Endowments and Tourism on the content workflow.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                           21
+                                                                        PeopleWave | Darshini Proposal
+
+
+
+
+         SECTION 12
+
+ 12      Indicative Cost & Commercial Model
+
+
+All figures are indicative; to be refined with the department; exclude GST, and exclude civil
+works, electricity, venue fees and the salaries of RMC, Endowments and Tourism staff. Hardware
+is sourced from established OEMs and system integrators to PeopleWave’s specification, with
+named partners confirmed before the pilot; unit prices are planning assumptions to be replaced
+by quotations. There are no software licence fees.
+
+ Line item (| lakh)                                                       Pilot         Pushkaralu
+                                                                  (Kotilingala)       (incremental)
+
+ Content: research, writing, translation and native review,               3.40                 12.00
+ narration, ISL clips, audio description (12 stories; then 28
+ more, human narration of 12 key stories in seven languages,
+ 20 ISL items)
+ Plaques at |8,000 and QR panels at |3,000 (6 and 20; then 54             1.08                  6.66
+ and 78)
+ 360 capture and step-free route previews (6 scenes; then 34)             0.60                  3.00
+ Live stream kits at |3.60 lakh (1; then 3)                               3.60                 10.80
+ Live crew, captioners and ISL interpreters for twelve days, up              –                  9.00
+ to three programmes a day
+ Darshini Point screens at |0.80 lakh (1; then 9)                         0.80                  7.20
+ Platform configuration, localisation and integration                     5.00                 12.00
+ (sandboxes; then production PS-04/09/10, load tests)
+ Independent accessibility audit and task tests with disabled             1.00                  2.00
+ users
+ Security testing by an empanelled auditor (pass-through)                 1.50                  2.50
+ State-cloud hosting: 3 months for the pilot; production, DR              0.60                  2.40
+ and staging for 4 months
+ Voice line, WhatsApp and SMS usage (pass-through)                        0.40                  4.00
+ CDN and stream burst capacity (pass-through, planning                       –                  6.00
+ allowance)
+ Archive moderation and curation, three months                               –                  3.00
+ Training, rehearsals, on-site set-up, pilot crew and 24x7                1.20                  8.00
+ operations cell
+ Subtotal                                                                19.18                 88.56
+ Contingency (10%)                                                        1.92                  8.86
+ Total                                                                   21.10                 97.42
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                              22
+                                                                              PeopleWave | Darshini Proposal
+
+
+
+
+ Kit                        Contents                                                            Unit cost
+
+ Live stream kit            Two 4K-capable camcorders with tripods, ISL camera,                 |3.60 lakh
+                            hardware SRT encoder, bonded 4-SIM router, audio mixer
+                            and microphones, 1 kVA UPS, rain covers, cabling
+ Darshini Point             43-inch high-brightness display, mini-PC with offline cache,        |0.80 lakh
+                            speakers and induction loop, enclosure, UPS
+ Heritage plaque            Aluminium composite or stainless plate, UV print, tactile title         |8,000
+                            and Braille, mount
+ QR panel                   Weatherproof printed panel for compartment entrances and                |3,000
+                            Nagaras
+
+Pilot and scale-up together give four stream kits, ten Darshini Points, sixty plaques, 98 QR
+panels, forty 360 scenes and forty stories. The CDN line is an allowance for burst capacity
+during programme hours (the planning peak of Section 5.1); the simulcast on official channels
+carries larger audiences at no cost to RMC.
+Unit economics. At 8–10 crore footfall the Pushkaralu figure is about 10–12 paise per pilgrim;
+pilot and Pushkaralu together come to |118.52 lakh (|1.19 crore). Each of the forty stories costs
+about |38,500 to produce in seven languages with audio, and remains in use after the event.
+Capex-light option. Renting the three additional stream kits (planning rate |40,000 per kit a
+month) and nine screens (|15,000 a month) for two months replaces |18.00 lakh of purchases
+with |5.10 lakh of rental, saving |12.90 lakh, or |14.19 lakh with contingency: a Pushkaralu
+total of |83.23 lakh (|0.83 crore). RMC still keeps the pilot kit and screen for the permanent
+service.
+After the event. The permanent heritage guide and archive costs about |11.90 lakh a year:
+hosting |2.40 lakh, maintenance and support including up to six festival streams |4.00 lakh,
+new stories and content updates |3.00 lakh, voice-line and streaming usage |1.50 lakh, and
+archive moderation |1.00 lakh.
+Commercial model. A fixed price for the pilot, with suggested milestones of 40% on installation
+and training sign-off, 40% on pilot completion and 20% on acceptance of the pilot report; for
+scale-up, a fixed price for services with hardware, usage, hosting and security testing passed
+through at actuals; afterwards, a cancellable annual maintenance arrangement. Funding can
+combine RTIH pilot support, RMC, Endowments and Tourism budgets and CSR sponsorship of
+stories or screens (credited, never advertised in the content), as §9 of the concept note envisages.
+
+                          Status quo                                With Darshini
+
+ Taking part from         Unrelated social-media streams, no        Official streams with captions, ISL,
+ afar                     captions or ISL                           audio description and dial-in
+ Heritage on site         Text plaques, often in one language       Touch, scan or dial; seven languages;
+                                                                    sourced and approved
+ Trust                    Forwards of unknown origin                Every item shows its source, approver
+                                                                    and version; alerts always win
+ Legacy                   Private albums, no visitor data           A public IIIF archive and aggregate
+                                                                    usage reports for Tourism
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      23
+                                                                                    PeopleWave | Darshini Proposal
+
+
+
+
+         SECTION 13
+
+ 13      Risks & Mitigations
+
+
+
+ Risk                                  Rating      Mitigation
+ Content offends a community            High       Endowments approval for all temple and ritual content;
+ or misstates a tradition                          “records show” versus “tradition holds” labels; historian
+                                                   review; error reports answered within 24 hours; takedown
+                                                   within 2 hours
+ A safety message is drowned            High       CAP alerts pre-empt every channel automatically; Darshini
+ out by Darshini content                           never authors alerts; overlay timed in every rehearsal; screens
+                                                   and streams can be blanked from the ICCC
+ Stream fails during a key             Medium      Fibre plus bonded cellular; spare kit at the ICCC; audio-only
+ programme                                         phone bridge; holding slate and replay within the hour
+ Viewers far above plan overload       Medium      Static, cached delivery; ladder trimmed to low rungs;
+ the origin                                        simulcast on official channels; load test at twice the planning
+                                                   peak
+ Cameras capture bathers or            Medium      Camera-position plan agreed with RMC, police and
+ identifiable people                               Endowments; wide shots only; director trained; “live
+ inappropriately                                   broadcast area” signage; takedown route
+ Machine translation or                Medium      Native-speaker review before publication; human narration
+ synthetic voice errors                            for key stories; no live machine translation of chanted verses
+ Department approvals arrive           Medium      Approval from a phone; content calendar agreed in
+ late                                              November; pre-approved templates for programme cards;
+                                                   minimum viable set of 12 stories for the pilot
+ Archive receives unlawful or          Medium      Quarantine until moderated; consent and licence captured at
+ non-consented material                            upload; no uploads from minors; location data stripped;
+                                                   third-party faces blurred
+ Accessibility gaps found late         Medium      Independent audit before the pilot; task tests with disabled
+                                                   users; fixes before scale-up; voice line as a universal fallback
+ Rights in music, narration or           Low       Written releases from narrators, interpreters and organisers;
+ images unclear                                    CC licences chosen by contributors; rights field in every record
+ Plaques damaged, stolen or              Low       Robust plates and mounts; spares; codes also on the web app;
+ obscured by crowds                                the voice line does not need the plaque in view
+ BHASHINI slow or unavailable            Low       All published audio and text pre-rendered; self-hosted
+                                                   IndicTrans2 and Indic Parler-TTS for drafting
+
+
+
+   Residual risk. Darshini can count plays, listens and viewers, but not how many people chose a
+   stream over a trip to the ghat. The pilot will use a short, optional question on the web app and
+   voice line (“are you watching from home, a tent city or the ghat?”) to estimate this, and we will
+   report it as an estimate, not a measured crowd effect.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                 24
+                                                                                 PeopleWave | Darshini Proposal
+
+
+
+
+          SECTION 14
+
+ 14       Alignment to Evaluation Criteria
+
+
+The concept note lists the Stage 1, 2 and 3 criteria without published marks. The table maps
+every criterion to where this proposal addresses it.
+
+  Stage      Criterion                        How Darshini addresses it                             Section
+
+      1      Eligibility and valid entity     Startup (newly incorporated LLP) and MSME,               2
+                                              Udyam UDYAM-TN-02-0433641, LLPIN
+                                              ADB-4518; DPIIT recognition to be furnished
+                                              before any work order, if required
+      1      Completeness of the              Solution, architecture, privacy, plan, pilot, cost,     2–13
+             application                      risks and entity details in one document
+      1      Relevance to the selected        Single entry for PS-12; other tracks appear only        1, 3
+             problem statement                as vendor-neutral integration points
+      1      Originality, clarity and         Digital guide, virtual participation and heritage        4
+             alignment with objectives        access designed around §10: no tracking, no
+                                              facial recognition, department-approved
+                                              content
+      2      Innovation and originality       Touch-scan-dial plaques; human-captioned                4, 6
+                                              streams with ISL and audio description; dial-in
+                                              live audio; step-free route previews; consented
+                                              IIIF archive; alerts pre-empt every channel
+      2      Technical feasibility            Mature open-source stack, four thin custom               5
+                                              services, cached static delivery, sovereign
+                                              hosting, load test at twice the planning peak
+      2      Problem-solution                 Every gap in Exhibit A mapped to a capability           3, 4
+             alignment
+      2      Scalability and                  Same pattern from one trail to the city;                5, 9
+             interoperability                 Pushkara Interop Profile, CAP 1.2, IIIF,
+                                              OAI-PMH, OpenAPI
+      2      Expected impact                  Seven languages, accessible streams, voice               11
+                                              access for basic phones, a public archive and
+                                              tourism data
+      2      Implementation readiness         Pitch-day prototype, configuration-first plan,          1, 10
+                                              StartupOS (built and deployed, not yet formally
+                                              approved)
+      2      Cost-effectiveness and           |21.1 lakh pilot, |0.97 crore Pushkaralu, 10–12          12
+             sustainability                   paise per pilgrim, capex-light option at |0.83
+                                              crore, |11.9 lakh a year afterwards
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         25
+                                                                               PeopleWave | Darshini Proposal
+
+
+
+
+  Stage      Criterion                        How Darshini addresses it                           Section
+
+     2       Field reliability; ease of       Degradation ladder, bonded uplinks, Nagara           5, 7, 9
+             maintenance                      caches, voice-line fallback; standard parts,
+                                              configuration as data
+     3       Clarity of solution and          Exhibits A to C: today’s experience, the app,         3, 4
+             understanding of the             one evening minute by minute
+             problem
+     3       Demonstrated                     Seven-step live demonstration; prototype and           10
+             functionality and maturity       production parts stated plainly
+     3       Feasibility in high-footfall     Planning peak of 20,000 concurrent viewers on         5, 7
+             conditions                       the sovereign path; works on 2G and basic
+                                              phones; deployment pattern per trail
+     3       Benefits, measurable             KPI table with measurement method; go/no-go           11, 7
+             outcomes, relevance to           criteria; roles for RMC, Endowments and
+             departments                      Tourism
+     3       Integration, scalability,        ICCC, PS-01/02/04/05/09 interfaces;                   9, 10
+             reliability and timeline         departments’ channels; official calendar
+     3       Data protection, privacy,        DPDP Act and Rules, CERT-In Directions,               7, 8
+             cybersecurity, accessibility,    GIGW 3.0, RPwD Act, WCAG 2.1 AA, §10
+             legal compliance                 compliance table
+     3       Cost-effectiveness,              BOQ, unit economics, post-event opex,                  12
+             maintenance and                  status-quo comparison
+             sustainability
+     3       Capability to implement,         Rajamahendravaram-based team; StartupOS;              1, 9
+             demonstrate, support and         24x7 support through the twelve days;
+             maintain                         permanent heritage service afterwards
+     3       Roadmap to the Maha              Readiness pilot on the Kotilingala trail around 6    10, 11
+             Shivaratri window                March 2027, subject to RMC approval, then
+                                              phased validation
+
+
+
+
+                                                                                    Bhargav Nanekalva
+                                                           Founder & CEO, PeopleWave Solutions LLP
+                D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East Godavari, Andhra Pradesh – 533124
+                                                    bhargav@peoplewave.org • +91-9113536167 • peoplewave.org
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                        26
+                                                                               PeopleWave | Darshini Proposal
+
+
+
+
+         ANNEX
+
+  §
+         Sources
+
+
+ [1] East Godavari District, Godavari Pushkaralu 2027.
+     https://eastgodavari.ap.gov.in/godavari-pushkaralu-2027/
+ [2] The Hindu, AI to help manage crowd during 2027 Pushkaralu, Aug 2026. thehindu.com/. . . /article71388987
+ [3] Times of India, Rs 4,000 crore works for Pushkaralu 2027, Aug 2026.
+     timesofindia.indiatimes.com/. . . /133520365
+ [4] Times of India, 373 ghats and tent cities planned, Feb 2026. timesofindia.indiatimes.com/. . . /128822260
+ [5] The Hindu, Government plans |580-crore push for Godavari Pushkaram works, 11 Jul 2026.
+     thehindu.com/. . . /article71210348
+ [6] The Hindu, 162 temples to be renovated at pushkar ghats, 20 Jun 2026. thehindu.com/. . . /article71125996
+ [7] The Hindu, Devotees throng Rajahmundry to witness Godavari Nitya Harathi, 11 Oct 2021.
+     thehindu.com/. . . /article36935365
+ [8] The Hindu, Tourism projects worth |428 crore near completion, 11 Oct 2026.
+     thehindu.com/. . . /article71571437
+ [9] The Hindu, All-time classics to liven up Godavari banks (Kotilingala Ghat), 23 Dec 2015.
+     thehindu.com/. . . /article8019641
+[10] Wikipedia, Rajamahendravaram. https://en.wikipedia.org/wiki/Rajahmundry
+[11] Wikipedia, Nannayya (citing Sahitya Akademi and OUP references).
+     https://en.wikipedia.org/wiki/Nannaya
+[12] Wikipedia, Kandukuri Veeresalingam. https://en.wikipedia.org/wiki/Kandukuri_Veeresalingam
+[13] Wikipedia, Dowleswaram Barrage. https://en.wikipedia.org/wiki/Dowleswaram_Barrage
+[14] Wikipedia, Old Godavari Bridge (Havelock Bridge). https://en.wikipedia.org/wiki/Havelock_Bridge
+[15] UNFPA India, India Ageing Report 2023 coverage, Sep 2023.
+     https://india.unfpa.org/en/news/india-ageing-elderly-make-20-population-2050-unfpa-report
+[16] Times of India, UNFPA report highlights rapidity of ageing, Sep 2023.
+     timesofindia.indiatimes.com/. . . /103997143
+[17] DEPwD, Acts: Rights of Persons with Disabilities Act 2016. https://depwd.gov.in/en/acts/
+[18] MHA, Rajya Sabha reply on the Pushkar Ghat stampede, 5 Aug 2015.
+     https://mha.gov.in/MHA1/Par2017/pdfs/par2015-pdfs/rs-050815/1827.pdf
+[19] NDTV, Stampede at Godavari Pushkaralu, Jul 2015. ndtv.com/. . . /781220
+[20] NIC, Guidelines for Indian Government Websites and Apps (GIGW 3.0), Introduction.
+     https://guidelines.india.gov.in/introduction/
+[21] The Hindu, ISL online course and 10,000-term dictionary launched, 24 Sep 2023.
+     thehindu.com/. . . /article67338798
+[22] The Hindu, Mana Mitra WhatsApp governance launched, 30 Jan 2025. thehindu.com/. . . /article69160197
+[23] ABP Live, Maha Shivratri 2027 date. news.abplive.com/. . . /1827282
+[24] Gazette of India, Digital Personal Data Protection Act 2023.
+     https://egazette.gov.in/WriteReadData/2023/247847.pdf
+[25] PIB, Digital Personal Data Protection Rules 2025, Nov 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
+[26] MeitY, DPDP Rules explanatory note.
+     https://www.meity.gov.in/static/uploads/2024/02/177897517eb68c21f247bc3247a2f506.pdf
+[27] CERT-In, Directions under section 70B(6), 28 Apr 2022.
+     https://cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+[28] PIB, SACHET and cell-broadcast alerts, 29 Apr 2026.
+     https://www.pib.gov.in/PressReleasePage.aspx?PRID=2256706
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      27
+

@@ -1,0 +1,1538 @@
+                                                                        TECHNICAL PROPOSAL
+
+
+
+
+                        JanaPravaha
+           Privacy-Preserving Crowd Density & Congestion
+                                          Early Warning
+
+
+                                                                                            Prepared for
+                                               Rajamahendravaram Municipal Corporation (RMC)
+                                                                  Ratan Tata Innovation Hub (RTIH)
+                                                                    Government of Andhra Pradesh
+Godavari Pushkaralu 2027 Innovation Challenge • PS-01 Real-Time Crowd Monitoring & Congestion Management
+
+
+
+
+                                                        Submitted by: PeopleWave Solutions LLP
+                                                  D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram,
+                                                                East Godavari, Andhra Pradesh – 533124
+                       Bhargav Nanekalva, Founder & CEO • bhargav@peoplewave.org • +91-9113536167
+                                                          Website: peoplewave.org • Date: October 2026
+                                                                                     PeopleWave | JanaPravaha Proposal
+
+
+
+
+              SECTION 0
+
+    0         Contents
+
+1       Why PeopleWave                                                                                                     2
+
+2       Executive Summary                                                                                                  3
+
+3       Problem Statement                                                                                                  4
+
+4       Solution Overview                                                                                                  6
+        4.1    Edge Counter: video in, numbers out . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.2    Zone Ledger: persons per square metre, not “looks heavy” . . . . . . . . . . . . . . . . . . . . . 7
+        4.3    Early Warning: minutes before Red . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.4    Release Valve: when to open a holding area. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.5    Sector Tally and fallbacks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+        4.6    Advisories and ICCC integration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+        4.7    Resilience and post-event continuity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5       Technical Architecture                                                                                             9
+        5.1    Sovereign deployment and graceful degradation . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+6       Density Estimation, Forecasting & Alert Logic                                                                    11
+
+7       Field Operations, Users & Accessibility                                                                          14
+
+8       Privacy, Security & Compliance                                                                                   16
+        8.1    Compliance with concept-note §10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+9       Integration, Interoperability & Sustainability                                                                   18
+
+10 Implementation Plan & Timeline                                                                                        20
+        10.1 Pitch-day demonstration plan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+11 Pilot Plan & Success Metrics                                                                                          21
+
+12 Indicative Cost & Commercial Model                                                                                    22
+
+13 Risks & Mitigations                                                                                                   24
+
+14 Alignment to Evaluation Criteria                                                                                      25
+
+        Sources                                                                                                          27
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                      1
+                                                                         PeopleWave | JanaPravaha Proposal
+
+
+
+
+         SECTION 1
+
+  1      Why PeopleWave
+
+
+PeopleWave Solutions LLP is a newly incorporated start-up and registered MSME headquar-
+tered in Bommuru, Rajamahendravaram, the city that hosts Godavari Pushkaralu 2027. This
+is our single entry for PS-01, JanaPravaha. PeopleWave submits one self-contained entry per
+problem statement, as §13(d) of the concept note allows; each can be awarded and deployed
+on its own, and all of them follow the open Pushkara Interop Profile, so they work equally
+with other teams’ winning solutions. Our edge is not scale; it is fit, proximity and a record of
+building government-grade software here.
+Proven in the Andhra Pradesh government ecosystem. The PeopleWave team won the Design
+Spark Challenge 2026, the 48-hour design-led innovation programme run by the Ratan Tata
+Innovation Hub (RTIH) with APIS and the School of Design Thinking for the State of Andhra
+Pradesh, with LW-Connect, a privacy-first learning, mentorship and ecosystem platform. We
+then built that concept into StartupOS (startuposv2.peoplewave.org), a production-grade, role-
+aware innovation and learning-management platform for RTIH spanning founders, mentors,
+hub administrators, regional spoke coordinators and a state (CM Office) oversight view across
+an Amaravati hub and district spokes. StartupOS is built to production grade and deployed;
+final government sign-off is pending amid governance transitions, so we describe it honestly as
+built and deployed, not yet formally approved. It already exercises the engineering JanaPravaha
+needs:
+
+ Demonstrated in StartupOS            What it becomes in JanaPravaha
+
+ Role- and jurisdiction-aware         Sector officers see and act on their own zones; the ICCC sees every
+ access control                       zone; only authorised police roles can open a live camera view
+ Hub-and-spoke                        10 Nagara hubs and 34 compartment edge clusters that each keep
+ multi-tenancy                        counting and alerting on their own
+ AI copilot woven into real           Forecasts and recommended SOP actions that an officer approves,
+ workflows                            modifies or rejects
+
+The home advantage. Based in Rajamahendravaram, we can calibrate cameras, count crowds
+in drills, train officers in Telugu and run a 24x7 cell through all twelve days without travel
+overheads, and stay on afterwards. Capacity: a shared platform team builds the common core
+once (identity, events, maps, notifications) and each track has its own lead; Rajamahendravaram-
+based hiring and partner integrators scale field work.
+
+   Stance. Sovereign hosting, no facial recognition, human-in-the-loop decisions. No claims of revenue
+   or team size; every performance figure here is a target to validate in the pilot.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       2
+                                                                            PeopleWave | JanaPravaha Proposal
+
+
+
+
+            SECTION 2
+
+  2         Executive Summary
+
+
+JanaPravaha (జనప్రవాహం, Telugu for “flow of people”) is a privacy-preserving crowd density
+and congestion early-warning system for Godavari Pushkaralu 2027. It turns existing police
+and RMC cameras into numbers officers can act on:
+ ■ Count. Edge boxes output only counts, density and flow; no faces, no identities, no stored
+   video.
+ ■ Measure. Persons per square metre per zone, from the mapped usable area (PS-09).
+
+ ■ Forecast. 10–30 minutes ahead from inflow, arrivals (PS-05) and bathing timings: “time to
+   Red”.
+ ■ Act, with a human. A four-level ladder tied to police SOPs (meter, divert, open exits); an
+   officer approves every action; advisories in seven languages.
+
+It keeps working when cameras or networks fail and feeds the ICCC (PS-10) through open
+events. Pilot: Kotilingala model compartment, Maha Shivaratri (6 March 2027); scale-up: 68
+compartments, 20 junctions, 10 Nagaras, 26 June to 7 July 2027; then a permanent RMC capability.
+Cost: |31.0 lakh pilot, |2.31 crore Pushkaralu (|1.21 crore with rented edge hardware), 23–29
+paise per pilgrim (Section 12).
+
+
+
+         ≤ 15%                    ≥ 10 min                      ≤ 15 s                            0
+                                    median warning                                        faces, identities or
+     zone count error against                              camera to console, 95th
+                                     before a zone                                        video frames stored
+     manual counts TARGET                                     percentile TARGET
+                                 reaches Red TARGET                                        by JanaPravaha
+
+
+
+
+ Entity Details                      Information
+
+ Entity                              PeopleWave Solutions LLP
+ Entity type (application)           Startup (newly incorporated LLP) + MSME
+ MSME / Udyam Reg. No.               UDYAM-TN-02-0433641 (Micro enterprise, Services)
+ Date of incorporation               20 August 2026 (LLPIN ADB-4518)
+ Primary contact                     Bhargav Nanekalva, Founder & CEO
+ Email / Mobile                      bhargav@peoplewave.org • +91-9113536167
+ Website                             https://peoplewave.org
+ Operating address                   D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East
+                                     Godavari, Andhra Pradesh – 533124
+ Problem statement                   PS-01, Godavari Pushkaralu 2027 Innovation Challenge (single entry
+                                     for this track)
+ DPIIT recognition                   To be furnished before any work order, if required
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                            3
+                                                                          PeopleWave | JanaPravaha Proposal
+
+
+
+
+         SECTION 3
+
+  3      Problem Statement
+
+
+The scale. Godavari Pushkaralu returns to Rajamahendravaram from 26 June to 7 July 2027
+(district administration). The State expects 8–10 crore devotees, almost double the 4.86 crore
+who took a holy dip in 2015, and has identified 4,932 works worth about |4,026 crore (The
+Hindu; TOI). Ghat counts have grown as plans evolve: 373 ghats with tent cities (TOI), 525
+ghats across six districts on 212 km of river (TOI), and, in the August 2026 review, 440 bathing
+ghats (259 existing, 181 new). At the centre of that review is an AI-enabled crowd management
+system to monitor the movement and density of devotees and anticipate congestion, supported
+by CCTV at entry and exit points and drone monitoring (The Hindu). The district plans buffer
+zones, traffic management and AI for crowd control (district administration). PS-01 is that
+capability.
+Density, not headcount, is what hurts people. On 14 July 2015, the opening day of the last
+Maha Pushkaralu, a stampede at Pushkar Ghat in Rajahmundry killed 27 pilgrims and injured
+31 (MHA, Rajya Sabha; The Hindu); most victims were elderly women (NDTV). At Maha
+Kumbh 2025, which deployed some 2,750 AI-based CCTV cameras, drones and tethered drones
+(PIB), a crowd built up on the Akhara Marg before the auspicious bathing time on 29 January;
+barricades collapsed under the pressure and 30 devotees died (The Hindu). We draw no
+conclusions about the causes of either tragedy, and we do not claim that any system would
+have prevented them. The design lesson we take is narrower: cameras alone do not make a
+crowd safe. Officers need a number per zone, a threshold agreed in advance, enough warning
+to act upstream and an action they are authorised to take.
+From gaps to design. Exhibit A shows how crowding is managed at a typical ghat today.
+Each gap, plus the concept note’s requirement of reliability under local conditions, maps to a
+JanaPravaha capability:
+
+ Gap today                           What JanaPravaha does (section)
+
+ 1. Video walls without              Edge Counter turns feeds into counts and flows; the console shows
+ numbers                             numbers and levels (4.1, 6)
+ 2. “Looks heavy” over the           Density per zone from mapped usable area; one agreed four-level
+ radio                               ladder (4.2)
+ 3. Surges arrive                    10–30 minute forecast using gate flows and PS-05 arrivals; “time to
+ unannounced                         Red” (4.3)
+ 4. Holding areas released by        Release Valve recommends when and how fast to release, from
+ guesswork                           downstream density (4.4)
+ 5. A quieter ghat nobody            Diversion advisories on PA, signs and PS-04 in seven languages (4.6,
+ knows about                         7)
+ 6. Late, one-language              Officer-approved templates; every alert and action logged for review
+ messages; no record                (4.6, 9)
+ Cameras fail at night, in rain      Confidence flags, Sector Tally app, drone sweeps, SMS (4.5, 5.1)
+ or in power cuts
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       4
+                                                                                                             PeopleWave | JanaPravaha Proposal
+
+
+
+
+   Planning load (assumption, not a forecast). 10 crore visits over 12 days average about 83 lakh a
+   day across all ghats, with auspicious days far higher. We size JanaPravaha by what it watches, not
+   by people: up to 8 density streams per compartment, 4 per junction and 8 per Nagara holding
+   area, about 700 streams in all, and roughly 2,000 zones updated every 10 seconds. That is about
+   200 small messages a second at the core, a modest load; the heavy work happens at the edge, next
+   to the cameras.
+
+
+
+      Exhibit A | Crowding at a Ghat Today (one morning surge, six gaps)
+
+
+          A special train and buses un-                                                                   Control room today
+      3
+          load together; nobody upstream
+          warns the ghat
+                                                                 special train, 40 buses
+
+
+                                    నిరీక్షణ ప్రా ంతం Holding area
+                                                                                                      1
+      4   Holding gate opened by                                     2    “Steps look heavy”: no
+          guesswork; no view of                                           count, no area, no safe
+          the steps below                                                 capacity
+
+
+                                                gate                                                       48 feeds, 2 operators: pictures, but no numbers,
+                                                                                                           levels or trend
+
+                                                                         ghat road
+
+                                                                                                           Radio log
+      Ghat 3                                                                               Ghat 5
+                                                                                                            05:08 S3: steps look heavy
+                                                                     5    Ghat 5 is half empty, but
+                                                                          pilgrims at Ghat 3 do not         05:15 H2: release now? (no reply)
+                                                                          know
+                                                                                                            05:21 S3: very heavy, stop entry
+
+                                                                                                            ✗ the warning comes when it is already late
+
+
+
+
+                                                                                                                        PA advisory in one language, 20 min-
+                                                                                                      6
+                                                                                                                        utes late; nothing kept for next year
+                                                                              River Godavari
+
+
+
+                        Schematic of a typical present-day workflow; synthetic scene, no real persons, places or data.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                           5
+                                                                                                      PeopleWave | JanaPravaha Proposal
+
+
+
+
+          SECTION 4
+
+  4       Solution Overview
+
+
+JanaPravaha is a live density map with a forecast, wired to the SOPs officers already use.
+Edge boxes next to the cameras turn video into counts within a second and throw the frames
+away; a zone ledger divides each count by the mapped usable area to give persons per square
+metre; a short-term forecast says how many minutes each zone has before it turns Red; and
+every threshold opens a recommended action (meter, divert, open exits, announce) that an
+accountable officer approves. Exhibit B shows the console; Exhibit C follows one synthetic
+surge minute by minute.
+
+   Three design rules. Count crowds, not people: no face is detected for identity, no person is identified
+   or followed across cameras, and no video is stored by JanaPravaha, in line with §10 of the concept note.
+   An officer decides: software recommends, people approve every closure, diversion and announcement.
+   Keep counting when cameras fail: manual tallies, drone sweeps and SMS feed the same zone ledger.
+
+
+
+
+      Exhibit B | The JanaPravaha Crowd Console (target state; 05:11 in Exhibit C)
+
+
+       JanaPravaha                    జనప్రవాహం                  Kotilingala compartment • Sector officer S-2 • 05:11                     TE | EN
+
+
+
+       Live zones కోటిలింగాల ఘాట్                            updated 4 s ago     Alert A-0517 • Zone S3
+          Green < 2           Amber 2–4           Red 4–5     Black > 5
+                                                                                 Ghat steps • now 2.6/m2 (3,120 in 1,200 m2 usable)
+                                                                  persons/m2
+                                                                                  AMBER, RISING                 RED IN 14 MIN
+
+                                                                                  Red 4.0
+
+                         H2 holding                  3.1     H1 holding
+
+
+                                                                          0.6
+                                                                                                now                   +14 min forecast P50–P90
+
+                      G2 140/min ↓                          G5 35/min            Recommended under SOP C-2 • officer decides
+            E2 exit
+                                                                                 1 Meter holding area H2 to 60 persons/min
+                                                                                 2 Advisory “use Ghat 5”: PA zone 2, VMS, PS-04
+                                                                                 3 Open exit lane E2; police line at S3
+              R1 ghat road 1.8
+
+                                                                                  Approve             Modify              Escalate
+            S1                   S2           S3                  G5
+
+            1.7                2.1            2.6                 0.9            Zones                          cameras 15 of 16 OK • tally 1 due
+                                                                                   Zone                       /m2     Trend       To Red
+                                                                                   S3 steps                   2.6         ↑           14 min
+                                                                                   S2 steps                   2.1         ↑           26 min
+                                                                                   H2 holding                 3.1         →           queue
+        River Godavari                                                             G5 Ghat 5                  0.9         ↓           –
+
+
+
+
+   Target future-state mock; synthetic zones, counts and times. Colour is always paired with a number and a label.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                               6
+                                                                   PeopleWave | JanaPravaha Proposal
+
+
+
+
+Edge Counter: video in, numbers out
+A small edge computer serves each pair of adjacent compartments, each junction and each
+Nagara holding area. It reads the existing police and RMC CCTV, PTZ and tethered-drone
+streams over the local network, plus a few gap-filling cameras we mount where coverage is thin,
+at two frames a second. For every frame it estimates how many people stand in each mapped
+zone and how many cross each virtual gate line in each direction, then discards the frame from
+memory. Only counts, density cells and flows leave the box. An authorised officer who needs
+to see the scene opens the camera in the police video management system, not in JanaPravaha.
+(Serves Innovation & Originality; Technical Feasibility.)
+
+Zone Ledger: persons per square metre, not “looks heavy”
+Zones are the polygons of the PS-09 GIS layer (ghat step blocks, platforms, approach roads,
+holding areas, junction arms), each with a surveyed usable area that excludes barricades, stalls
+and water. Density is count divided by usable area, refreshed every 10 seconds and placed
+on a four-level ladder (Green, Amber, Red, Black) whose planning thresholds the police and
+RMC fix before the pilot (Section 6). One number, one colour, one agreed meaning replaces
+adjectives on the radio. (Serves Problem-Solution Alignment; Expected Impact.)
+
+Early Warning: minutes before Red
+For each zone JanaPravaha forecasts density 10, 20 and 30 minutes ahead from the upstream
+gate flows, the measured outflow of the ghat, the bathing calendar (auspicious timings drive
+surges) and expected arrivals of trains, buses and parking inflows from PS-05. The console
+shows “time to Red” rather than a raw prediction, so the officer can act while there is still room
+upstream. The models are deliberately simple and explainable: a flow-balance model with a
+learned correction, calibrated on drill and pilot data. (Serves Innovation & Originality; Expected
+Impact.)
+
+Release Valve: when to open a holding area
+Holding areas in the Nagaras and on the approaches are the main control lever: they absorb
+surges away from the water. Release Valve recommends when to open each holding gate and at
+what rate, so that the steps below fill only as fast as bathers leave them. It shows the arithmetic
+(downstream density, measured outflow, walking time) so that the marshal and the officer can
+see why. (Serves Innovation & Originality; Problem-Solution Alignment.)
+
+Sector Tally and fallbacks
+Cameras fog, lights fail and power drops. When a zone’s confidence falls, JanaPravaha asks the
+sector officer for a Sector Tally: a 20-second estimate on a handheld app (count a marked 5 m by
+5 m square, or pick a reference photo that looks most alike), which feeds the same ledger and
+doubles as a check on the model. Drone sweeps by licensed operators cover areas without fixed
+cameras; a structured SMS (S3 3 UP) works when data networks saturate. (Serves Technical
+Feasibility; reliability under local conditions.)
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                             7
+                                                                                                  PeopleWave | JanaPravaha Proposal
+
+
+
+
+Advisories and ICCC integration
+Each level change opens the matching SOP card with pre-filled actions. Approved advisories go
+out as CAP 1.2 messages to the PA zone, variable message signs and PS-04 information channels
+in Telugu, Hindi, English, Odia, Tamil, Kannada and Marathi, from human-written templates;
+crowd-safety announcements always take priority on the PA. Zone densities, forecasts, alerts
+and decisions flow to the ICCC (PS-10) as open events; a Red zone can open an incident in
+PS-02. If the ICCC platform is late, the JanaPravaha console runs on an ICCC screen. (Serves
+Scalability & Interoperability.)
+
+Resilience and post-event continuity
+Each edge box keeps counting, alerting and showing its zones on the Nagara hub console when
+the backhaul fails, and forwards its buffered events when links return. After Pushkaralu the
+retained kits move to the places that still need them, such as Kotilingala and Pushkar ghats,
+Maha Shivaratri and Karthika masam gatherings and busy city junctions, under RMC’s control
+(Section 9). (Serves Implementation Readiness; Sustainability.)
+
+
+      Exhibit C | Forty-Nine Minutes on a Festival Morning (synthetic surge, Kotilingala ghat)
+
+                   The PS-05 feed reports a special train and 40 buses due by 05:05.
+    04:52                                                                                                     PS-05 arrivals
+                   JanaPravaha raises the inflow forecast for the Kotilingala approach.
+
+                   Gate line G2 counts 140 persons a minute into holding area H2, which fills to
+    05:06                                                                                                     Gate flow
+                   3.1 persons/m2 as planned for a waiting crowd.
+
+                   Zone S3 on the ghat steps reaches 2.6 persons/m2 (Amber) and the forecast
+    05:10                                                                                                     Early warning
+                   puts it at Red in 14 minutes. The sector officer and the ICCC are alerted.
+
+                   The sector officer opens SOP C-2 (Exhibit B), approves metering H2 to 60 a
+    05:11                                                                                                     Officer decides
+                   minute and opening exit lane E2, and adds Odia to the advisory.
+
+                   A CAP advisory, “Ghat 3 is busy, please use Ghat 5”, goes to PA zone 2, two
+    05:12                                                                                                     CAP advisory
+                   VMS boards and the PS-04 channels in four languages.
+
+                   Inflow to S3 falls from 120 to 70 a minute; gate line G5 shows pilgrims turning
+    05:18                                                                                                     Flow shifts
+                   towards Ghat 5, which rises from 0.9 to 1.6 persons/m2.
+
+                   S3 peaks at 3.4 persons/m2, below Red. Rain mists camera C-07; its confidence
+    05:24                                                                                                     Tally check
+                   drops and a Sector Tally of 3.3 confirms the estimate.
+
+                   S3 is back to 2.4. Release Valve recommends reopening H2 at 30 a minute,
+    05:33                                                                                                     Release Valve
+                   rising as the steps clear; the officer approves.
+
+                   The alert closes. Timings, approvals and densities go to the ICCC (PS-10) as
+    05:41                                                                                                     Closed
+                   an after-action record for the day’s review.
+
+                   14 minutes of warning; peak 3.4 persons/m2. Target: median warning ≥ 10 min before Red.
+
+
+   Synthetic scenario; times, counts and densities are placeholders for illustration, not a prediction.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                            8
+                                                                                               PeopleWave | JanaPravaha Proposal
+
+
+
+
+          SECTION 5
+
+  5       Technical Architecture
+
+
+JanaPravaha is built from open-source components and open standards in three tiers: edge
+nodes next to the cameras, which do all video processing and keep only numbers; a Nagara
+hub that runs a local console and drives holding gates, PA and signs when the city network
+is congested; and a core in the AP State Data Centre or state cloud that holds the zone ledger,
+forecasts and alerts for the whole event and feeds the ICCC. Video never travels to the core,
+and each tier can run alone for a period (Exhibit D).
+
+
+      Exhibit D | JanaPravaha Architecture (edge and core; controls on the right)
+
+
+                                             SOURCES                                                         HOSTING
+             police and RMC CCTV • PTZ • gap-filling cameras • tethered drones                          AP State Data Centre
+              Sector Tally app • structured SMS • PS-05 arrivals • PS-09 zones                          or state cloud, in India
+
+
+                EDGE NODES                                   NAGARA HUB
+                                                                                                       PRIVACY GUARD
+          decode in memory • density                     local console • event buffer
+                                                                                                      no frame leaves the edge
+          gate lines • frames discarded               PA and VMS bridge • SMS modem
+
+
+                            EVENT BUS AND API GATEWAY                                                           RBAC
+          NATS JetStream leaf nodes • OIDC sign-in • device certificates • rate limits                     role + jurisdiction
+
+      CORE SERVICES (stateless containers)
+
+           ZONE                 FORECAST               ALERTS              RELEASE                        ENCRYPTION
+          LEDGER                  10–30 min           ladder • SOP          VALVE                         TLS 1.3 • AES-256
+        count ÷ area             time to Red            escalation        holding gates
+
+
+
+                                               DATA                                                         AUDIT LOG
+            PostgreSQL + PostGIS • zone time series • live state cache • audit log                       chained • heartbeats
+
+
+                                         INTEGRATION                                                    CERT-In READY
+      CloudEvents 1.0 • CAP 1.2 • OpenAPI 3.1 REST • OGC API Features • GeoJSON                          180-day logs • NTP
+
+
+
+           ICCC              OTHER TRACKS             PA • VMS             POLICE VMS                         EXIT KIT
+       PS-10 screens        PS-02 • 04 • 05 • 09   signs, speakers      live-view links only             export • IaC • source
+
+
+                   Logical architecture; component choices are open-source defaults that RMC’s IT team may substitute.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                              9
+                                                                      PeopleWave | JanaPravaha Proposal
+
+
+
+
+ Layer               Components (open source or open standard; licence)
+
+ Edge nodes          Fanless PCs with an AI accelerator; GStreamer (LGPL-2.1) decodes in memory;
+                     OpenCV (Apache-2.0); ONNX Runtime (MIT) with OpenVINO (Apache-2.0);
+                     models fine-tuned from DM-Count (MIT) and YOLOX (Apache-2.0). Accelerator
+                     driver is OEM firmware (proprietary), with a CPU fallback
+ Events              NATS JetStream (Apache-2.0) leaf nodes buffer at every node and hub; Mosquitto
+                     (EPL-2.0) MQTT for VMS controllers; MediaMTX (MIT) relays drone streams
+ Core                Python services on FastAPI (MIT); PostgreSQL (PostgreSQL licence) with PostGIS
+                     (GPL-2.0); Valkey (BSD-3); LightGBM (MIT) forecast correction
+ Console and         SvelteKit PWA (MIT), MapLibre GL JS (BSD-3), offline PMTiles (BSD-3) over
+ app                 OpenStreetMap (ODbL); Kotlin Android tally app with SQLCipher (BSD-style)
+                     under Headwind MDM (Apache-2.0)
+ Identity and        Keycloak (Apache-2.0) OIDC with role and jurisdiction claims, as in StartupOS;
+ ops                 k3s (Apache-2.0), OpenTofu (MPL-2.0), Ansible (GPL-3.0), Prometheus
+                     (Apache-2.0), Grafana (AGPL-3.0, unmodified), Wazuh (GPL-2.0), Trivy
+                     (Apache-2.0), CVAT (MIT)
+ Telecom             DLT-registered SMS via RMC’s provider (proprietary service); GSM modem at
+                     each hub as fallback
+
+
+Sovereign deployment and graceful degradation
+Sovereign by default. Production, disaster recovery and staging run in the AP State Data
+Centre or a state cloud in India, as RMC directs. RMC owns the tenancy, keys and administrator
+accounts; PeopleWave works through an RMC-approved, logged bastion with MFA. Edge nodes
+sit behind the camera network’s firewall and open only outbound, certificate-authenticated
+connections. Capacity: we load-test at five times the peak of about 700 streams and 2,000 zones,
+targeting latency under 15 s (95th percentile) and 99.5% core availability (TARGET).
+
+ Condition                   What keeps working                   Fallback
+
+ Hub loses backhaul          Edge nodes and hub console keep      Events buffered; SMS summary to
+                             counting and alerting                the ICCC
+ Camera fails or fogs       Overlapping cameras; zone marked      Sector Tally; PTZ or drone sweep
+                            “low confidence”
+ Edge node fails            Hot spare at the hub in 30 min        Sector Tally and radio meanwhile
+                            (TARGET)
+ Power cut                   UPS on every node and hub, about 2   Generator circuit at hubs
+                             h
+ Networks congested          Hub console, PA and signs on the     Structured SMS; police radio
+                             local network
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                 10
+                                                                           PeopleWave | JanaPravaha Proposal
+
+
+
+
+          SECTION 6
+
+  6       Density Estimation, Forecasting & Alert Logic
+
+
+Crowd counting is the part of any crowd system most likely to be over-claimed, so this section
+states how JanaPravaha estimates density, how it forecasts, when it alerts and how we will
+measure it. Each step is plain and explainable; models count, rules decide what to recommend
+and an officer decides what happens.
+From pixels to persons per square metre (Exhibit E). A homography computed from surveyed
+ground points (PS-09 drone orthophotos) maps each pixel to ground metres, so a distant person
+counts as much as a near one. At low density a detector fine-tuned from YOLOX (Apache-2.0)
+finds people; above about one person per square metre, where people overlap, a density-map
+network fine-tuned from DM-Count (MIT) estimates people per pixel. Estimates land on a
+1 m ground grid, where overlapping cameras are resolved by viewing angle and confidence;
+a zone’s density is the sum of its cells divided by its usable area. Quality checks (blur, glare,
+darkness, tamper, frozen frames) set a confidence flag, and gate lines count crossings with
+appearance-free track identifiers that reset every 60 seconds.
+Licences checked, not assumed. We exclude P2PNet, whose licence restricts use to academic
+research (licence), and the AGPL-3.0 Ultralytics YOLO family. Public crowd datasets are
+typically research-only, so we use them only to benchmark; production models are fine-tuned
+on our own drill and pilot frames, annotated in CVAT.
+Calibration against people. Each camera gets a correction factor from paired counts (marked
+5 m squares counted by staff, annotated drone stills), re-fitted daily; a camera whose error stays
+above 20% for three checks is flagged for re-survey. Results are reported by density band, light,
+weather and camera height, so weak conditions show up early.
+
+The level-of-service ladder
+Thresholds belong to the police and RMC, not to us. The values below are planning thresholds
+for moving crowds, to be set by the police and calibrated in the pilot; standing or seated crowds
+may warrant different values.
+
+ Level            Per m2        Recommended SOP actions (configurable)                   Approves
+
+  Green               <2        Routine monitoring; holding areas open at planned        –
+                                rates
+  Amber               2–4       Meter the upstream holding area; advisory to use a       Sector officer
+                                quieter ghat; ready exit lanes and police line
+  Red                 4–5       Stop inflow into the zone; divert; open exit lanes;      Sector officer
+                                announce; field units to the zone                        and ICCC duty
+                                                                                         officer
+  Black               >5        All inflow stopped; emergency SOP; incident opened       ICCC and police
+                                in PS-02; medical and rescue on standby                  commander
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                     11
+                                                                                                               PeopleWave | JanaPravaha Proposal
+
+
+
+
+Three pre-warnings fire before a level changes: forecast time to Red of 20 minutes or less; a rise
+of 0.5 persons/m2 or more within five minutes; and counter-flow on a gate line, which often
+signals a blockage ahead.
+
+
+      Exhibit E | From Frame to Zone Density (eight steps; the frame is discarded after step 3)
+
+
+                                               2 MASK AND                            3 MODEL BY REGIME                       4 GROUND CELLS
+     1 FRAME IN MEMORY                         PERSPECTIVE
+       RTSP stream, 2 frames a                                                          sparse: YOLOX detector               1 m grid; overlaps resolved
+                                               zone mask; homography
+      second; never written to disk                                                  dense: DM-Count density map              by angle and confidence
+                                            from surveyed ground points
+
+               ✗ frame dropped from memory here, typically within one second; only numbers continue
+
+
+
+
+          8 EVENT OUT                          7 GATE LINES                               6 SMOOTH
+                                                                                         AND QUALIFY                           5 ZONE COUNT
+        zone and gate events ev-               in and out per minute;                                                            sum of cells ÷ us-
+                                                                                        30 s window; blur, glare,
+         ery 10 s, CloudEvents                  IDs reset every 60 s                                                            able area from PS-09
+                                                                                           dark, tamper flags
+
+
+
+
+      Camera view (perspective)                                                       Ground plane, persons per 1 m cell
+
+
+
+
+                                                                        homography
+
+
+
+
+                                                 zone S3
+                                                                                      Zone S3: cells sum to 3,120 persons; usable area 1,200 m2; density 2.6
+                                                                                      persons/m2
+
+
+
+                              Schematic pipeline with synthetic values; cell shading is illustrative, not model output.
+
+
+
+
+Short-term forecast and time to Red
+The forecast is a flow balance: people now, plus upstream gate inflow (delayed by walking
+time) and PS-05 arrivals, minus the measured bathing outflow. A LightGBM (MIT) correction
+learns the residual from time of day, the bathing calendar and recent errors. “Time to Red” is
+the first horizon at which the P90 forecast crosses Red (Exhibit F).
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                          12
+                                                                                                              PeopleWave | JanaPravaha Proposal
+
+
+
+
+      Exhibit F | Time to Red (zone S3 on a synthetic festival morning)
+
+                                          05:10 alert:
+                    6
+                                         Red in 14 min
+                                                                                                                                          Black
+                    5
+                                                                                                                                          Red
+                    4
+       persons/m2
+
+
+
+
+                                                                                  peak 3.4
+
+                    3                                                                                                                     Amber
+
+
+                    2
+                                                                                     P90 would reach
+                    1                          05:11 metering                        Red at 05:24                                         Green
+                                               and diversion approved
+                    0
+                    05:00   05:05      05:10        05:15         05:20           05:25          05:30          05:35         05:40   05:45
+
+                                          measured density              forecast at 05:10 without action, P50 (band to P90)
+
+
+
+                               Synthetic series matching Exhibit C; illustrates the method, not a measured result.
+
+
+
+
+Alert logic, de-duplication and Release Valve
+Alerts that officers trust. A zone enters a level after 60 seconds above its threshold and leaves
+only 10% below it, so boundary values do not flap. One alert stays open per zone; neighbours
+rising together merge into one cluster alert. Low confidence triggers a tally instead of an alert;
+unacknowledged alerts escalate to the ICCC after 60 seconds.
+Release Valve. For a holding area feeding a downstream zone, the recommended release rate is
+
+                                                             (D∗ − D̂) A
+                                        r = µ +                          ,                   0 ≤ r ≤ rmax ,
+                                                                 τ
+where µ is the measured outflow of the zone (bathers leaving), D∗ the target density (for
+example 2.5 persons/m2), D̂ the forecast density when released people would arrive, A the
+usable area and τ the control horizon. With µ = 90 a minute, D̂ = 3.0, A = 1,200 m2 and τ = 10
+minutes, r = 90 − 60 = 30 a minute: release, but slowly, as in Exhibit C; the officer approves.
+Accuracy, lead-time and latency targets and their measurement are in Section 11. The engine
+never identifies, re-identifies or follows people, stores appearance features or video, or closes a
+gate or makes an announcement by itself.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                             13
+                                                                                                             PeopleWave | JanaPravaha Proposal
+
+
+
+
+           SECTION 7
+
+  7        Field Operations, Users & Accessibility
+
+
+Crowd monitoring succeeds or fails in the field: on where cameras hang, on whether a sector
+officer trusts the number on the screen, and on whether a pilgrim from Odisha understands
+the sign that sends her to the next ghat. JanaPravaha is designed around the people who use it,
+from the camera pole to the PA speaker.
+Survey and placement. With RMC, the police and the PS-09 team we walk each compartment,
+list the existing and planned cameras, and choose up to eight per compartment for density:
+high, steep views of the steps (ideally 8–12 m mounting height, looking down at 30–60 degrees,
+planning guidance), wide views of approaches, and one camera on each holding gate. Where
+coverage is thin we add gap-filling cameras on existing poles. Each camera is calibrated in
+about 30 minutes against four or more surveyed ground points painted on the steps, and its
+zone mask is drawn on the PS-09 layer.
+Built for June on the riverbank. Edge nodes are fanless, in IP65 enclosures with surge protection
+and a UPS, mounted out of reach and out of flood level; cameras are IP66 with heaters or hoods
+against condensation in the monsoon; all kits use standard parts from more than one OEM,
+with spares at every hub (Exhibit G).
+
+
+      Exhibit G | Kotilingala Model Compartment (schematic layout, not to scale)
+
+                         to state cloud and ICCC
+                                                                                                                        Legend
+                                                                                                                             Edge node (one per
+        Nagara hub                                                                                                      E
+                                                                                                                             two compartments)
+        console • event buffer                                                    tethered drone
+        PA and VMS bridge                                                                                                    Nagara hub with local
+                                                                                                                             console
+
+                                                                                                                             Density camera and
+                                                                                                                             view
+                        నిరీక్షణ ప్రా ంతం             H2 holding area                                   H1 holding
+                                                                                                                             Virtual gate line
+
+
+           E1                                                                E2                                              Holding area
+                                                                                              G5
+                                                                                                                             Variable message
+                                            gate G2
+                                                                                                                             sign
+                                                          Edge node
+                                                                                                                             PA speaker zone
+                                                            ghat road (R1)
+                                                                                                                             Sector officer with
+                                                                                                                             tally app
+                                 Ghat 3 • model compartment                                   Ghat 5
+                                                                                                                             Marked 5 m square
+                                                                                                                             for tallies
+                 S1                           S2                        S3                         G5
+
+                                                                                                                             Exit lane
+
+
+                                                                                                                             Zone from PS-09
+
+
+                                                                                                                             Drone sweep
+       River Godavari
+
+
+
+
+      Schematic only; actual camera, gate, sign and edge-node positions will be fixed with RMC, the police and the PS-09 GIS layer.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                14
+                                                                                                 PeopleWave | JanaPravaha Proposal
+
+
+
+
+Who does what. JanaPravaha recommends; people decide. Roles are set in Keycloak to mirror
+the police chain of command.
+
+ Role                                  Sees and does                                                                             Training
+
+ Sector officer                        Own zones and SOP cards; approves Amber actions;                                          60 min, SOP
+ (police)                              enters tallies                                                                            cards
+ Holding-area                          Release instructions and gate counts on a handheld                                        30 min
+ marshal
+ ICCC duty officer                     All zones; co-approves Red; issues advisories; escalates                                  2 h plus drills
+ Police commander                      Black-level decisions; after-action review                                                Briefing, drills
+ PeopleWave cell                       System health, calibration, spares; no operational                                        Runbooks
+                                       decisions
+
+Training and drills. Train-the-trainer sessions in Telugu with English materials; laminated
+SOP cards; joint drills before the pilot and three times before Pushkaralu, one at night and one
+with the network cut, each producing manual counts that calibrate the models.
+Accessibility-aligned design. Console colour is always paired with a number, a level name
+and a shape; large type and high-contrast themes suit glare and night shifts. Every advisory
+exists as sign text, PA speech and PS-04 messages, so deaf, blind and low-literacy pilgrims all
+have a route, and can name step-free routes and accessible ghats. We design to WCAG 2.1 AA
+and IS 17802; full conformance needs manual testing with assistive technologies and expert
+review, which we will commission before scale-up. Advisory texts are written and checked by
+people in each language; the console fills only slots such as ghat number and direction, keeping
+machine translation off the loudspeakers (Exhibit H).
+
+
+       Exhibit H | Advisories Pilgrims Can Follow (sign, board and PA template)
+
+     Variable message sign on the approach                                              Holding-area board
+
+
+          ఘాట్ 3 రద్దీ గా ఉంది                                                            దయచేసి ఇక్కడ వేచి ఉండండి
+
+          ఘాట్ 5 ఉపయోగించండి
+                                                                      →                   कृपया यहाँ प्रतीक्षा करें
+
+                                                                                              ି ଏଠାରେ ଅପେକ୍ଷା କରନ୍ତୁ
+                                                                                          ଦୟାକର
+          GHAT 3 BUSY • USE GHAT 5                                        200 m           Please wait here
+                                                                                          Gate opens in stages • water and shade inside
+
+
+     Second line rotates every 6 seconds:
+                                                                                         PA template C-2 • PA zone 2
+       घाट 3 पर भीड़ है • घाट 5 का उपयोग करें
+                                                                                         భక్తు లకు విజ్ఞప్తి: ఘాట్ 3 రద్దీ గా ఉంది. దయచేసి ఘాట్ 5 ఉపయోగించండి.
+
+               ି ଡ଼ • ଘାଟ 5 ବ୍ୟବହାର କରନ୍ତୁ
+       ଘାଟ 3ରେ ଭ
+                                                                                         “Attention please: Ghat 3 is crowded. Please use
+       படித்துறை 3 நெரிசல் • படித்துறை 5 செல்லவும்
+                                                                                         Ghat 5 , 200 m to your right .”
+       ಘಾಟ್ 3 ದಟ್ಟಣೆ • ಘಾಟ್ 5 ಬಳಸಿ
+                                                                                           APPROVED 05:11 • S-2
+
+       घाट 3 वर गर्दी • घाट 5 वापरा
+
+
+              Mock-ups; translations to be reviewed by native speakers before use. Boxed words are slots filled by the console.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                                                                            15
+                                                                          PeopleWave | JanaPravaha Proposal
+
+
+
+
+         SECTION 8
+
+  8      Privacy, Security & Compliance
+
+
+JanaPravaha’s principle: count crowds, not people; keep numbers, not pictures; let people,
+not software, decide.
+Lawful basis (design alignment, not legal advice; RMC’s legal team to confirm). The cameras
+belong to the police and RMC, which operate them under their own authority and policies.
+JanaPravaha processes their frames on RMC’s instructions, transiently and in memory at the
+edge, to protect pilgrims in a mass gathering; this aligns with the legitimate uses in s.7 of the
+Digital Personal Data Protection Act 2023 for measures to ensure safety or provide assistance
+during a disaster or breakdown of public order (Gazette), and with the DPDP Rules 2025,
+whose substantive provisions take effect around May 2027, before the event (PIB; MeitY). What
+leaves the edge is aggregate and non-personal: counts per zone and gate. The one exception, a
+limited capture of clips to train and check the models, is separately approved, minimised and
+deleted on a schedule (table below).
+
+ Data item                     Purpose and who can see it                         Kept until (proposed)
+
+ Video frames                  Counting at the edge; nobody, they are never       Dropped from memory,
+                               written to disk                                    typically within one
+                                                                                  second
+ Gate-line track               Direction of crossing; no appearance features;     Reset every 60 seconds
+ identifiers                   edge only
+ Calibration clips (drills     Annotation and accuracy checks; faces blurred      Deleted on model
+ and pilot only, with          before any annotator sees them; named              acceptance, at most 90
+ written approval)             PeopleWave and RMC staff                           days after the event
+ Zone counts, densities,       Operations, ICCC, other tracks, planning           Kept as RMC’s
+ flows, forecasts              (non-personal)                                     planning archive
+ Alerts, approvals and         Accountability and after-action review;            At least one year
+ tallies (with officer ID)     supervisors, ICCC
+ Security and access           Audit and incident response; RMC IT and            ≥ 180 days (CERT-In),
+ logs                          auditors                                           ≥ 1 year where Rule
+                                                                                  8(3) applies
+
+Security. Role-based access with MFA; edge nodes with secure boot where supported, disk
+encryption, device certificates and outbound-only connections; TLS 1.3 and AES-256 with keys
+under RMC’s control; a hash-chained audit log of every alert, approval, threshold change and
+live-view link; scanned, signed images; and VAPT by a CERT-In-empanelled auditor before
+the pilot and scale-up. Logs are kept 180 days, clocks synchronise to NIC or NPL servers
+and incidents are reported to CERT-In within six hours, per its 2022 Directions (CERT-In).
+Threshold and SOP changes need two approvers and are versioned, because a wrong threshold
+is a safety risk.
+Drones and cameras. Drones are flown only by licensed remote pilots under the Drone Rules
+2021, which provide for remote pilot licences and a Digital Sky map of green, yellow and
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      16
+                                                                           PeopleWave | JanaPravaha Proposal
+
+
+
+
+red zones (PIB); the operator confirms the zone and any permission per site. Drone video is
+handled exactly like CCTV, and gap-filling cameras join the owner’s video system.
+
+Compliance with concept-note §10
+
+
+ §10 requirement                  JanaPravaha position                                 Documented
+                                                                                       before deployment
+
+ Data-protection and              DPDP Act and Rules; CERT-In Directions; IT Act       Privacy note,
+ cybersecurity compliance         2000; AP government IT norms as advised by           security plan,
+                                  RMC                                                  VAPT report
+ Collection limited to            Counts and flows only; frames in memory; no          Data inventory,
+ legitimate needs                 appearance features; calibration clips only with     retention schedule
+                                  approval
+ Privacy-preserving crowd         No facial recognition, face templates,               Signed design
+ monitoring; no facial            identification, re-identification or cross-camera    statement,
+ recognition or intrusive         tracking; no recording; live views stay in the       configuration audit
+ processing without               police system
+ explicit approval
+ Open standards,                  CloudEvents, CAP 1.2, OpenAPI 3.1, OGC API           API documentation
+ documented APIs                  Features, GeoJSON, OIDC (Section 9)                  and sandbox
+ Data ownership                   RMC owns all data, including counts, models          Data processing
+                                  fine-tuned on its data and calibration sets;         agreement
+                                  PeopleWave processes on RMC’s instructions
+ Software and IP rights           PeopleWave retains platform IP, as the challenge     Licence agreement
+                                  terms provide; RMC gets a perpetual, royalty-free
+                                  licence for RMC and AP government use;
+                                  configurations, thresholds and data are RMC’s
+ Licensing                        Open-source components, licences named               Software bill of
+                                  (Section 5); no per-camera or per-user licence       materials
+ Hosting and access               State Data Centre or state cloud in RMC’s            Hosting plan,
+                                  tenancy; MFA, bastion-only vendor access             access matrix
+ Backups                          Encrypted daily backups, second-site copy;           Backup and DR
+                                  recovery point ≤ 15 min, recovery time ≤ 4 h         runbook
+                                  (TARGET)
+ Incident response                24x7 on-call; CERT-In reporting within six hours;    Incident plan
+                                  DPDP breach intimation
+ Exit and handover                Open-format export, infrastructure as code,          Exit plan
+                                  source handover or escrow, model weights,
+                                  runbooks (Section 9)
+ DPIIT recognition                To be furnished before any work order, if required   Certificate, when
+                                                                                       issued
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       17
+                                                                            PeopleWave | JanaPravaha Proposal
+
+
+
+
+         SECTION 9
+
+  9      Integration, Interoperability & Sustainability
+
+
+JanaPravaha is one part of RMC’s command-and-control environment, not another silo. It speaks
+the Pushkara Interop Profile, a short, open, vendor-neutral profile shared by all PeopleWave
+entries and open to any team, so RMC can combine the winning solutions of different teams
+without custom glue:
+ ■ Place IDs: one gazetteer of Pushkara Place IDs (Nagara, compartment, ghat, zone, gate,
+   junction), published by PS-09 as GeoJSON and OGC API Features, with Plus Codes as a
+   fallback for ad-hoc points. Every JanaPravaha zone is a Place ID.
+ ■ Events: CloudEvents 1.0 JSON envelopes on a message bus or signed webhooks, with types
+   such as in.gov.ap.rmc.pushkaralu.crowd.zone.density.v1.
+ ■ Alerts: CAP 1.2 for any alert meant for the public or other agencies, compatible with NDMA’s
+   SACHET (PIB).
+ ■ APIs: OpenAPI 3.1 REST, OAuth2/OIDC client credentials through RMC’s Keycloak, JSON,
+   ISO 8601 times in IST with offset.
+ ■ Privacy tiers on every event (public, aggregate, operational, personal); JanaPravaha
+   emits no personal events at all.
+ ■ Health: every service exposes /health and a heartbeat event, so the ICCC can show system
+   status.
+
+ Event type (suffix of             Consumers       Tier          Example payload fields
+ ...pushkaralu.)
+ crowd.zone.density.v1             PS-10, PS-05    aggregate     placeId, count, densityPerM2, level,
+                                                                 confidence, observedAt
+ crowd.zone.forecast.v1            PS-10, PS-05    aggregate     placeId, horizonMin, p50, p90, minutesToRed
+ crowd.gate.flow.v1                PS-10, PS-05    aggregate     gateId, inPerMin, outPerMin, counterFlow
+ crowd.alert.raised.v1 /           PS-10, PS-02    operational   alertId, zones, level, sopId,
+ .acknowledged.v1                                                recommendedActions, ackBy
+ crowd.ghat.status.v1              PS-04, PS-09    public        placeId, status (open, busy, use alternative),
+                                                                 alternativePlaceId
+ crowd.advisory.issued.v1          PS-04, PA,      public        identifier, area (Place IDs), languages,
+ (CAP 1.2)                         VMS                           approvedBy
+ crowd.sensor.health.v1            PS-10           operational   cameraId, status, confidence, lastFrameAt
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             18
+                                                                          PeopleWave | JanaPravaha Proposal
+
+
+
+
+ Track                       What JanaPravaha exchanges (all through the profile, with any team’s
+                             solution)
+
+ PS-09 GIS                  Zones, gates, holding areas and usable areas in; camera and edge-node
+                            positions out
+ PS-10 ICCC                  Density layer, forecasts, alerts, approvals and health out; acknowledgements
+                             and ICCC decisions in
+ PS-05 Mobility              Train, bus and parking arrival forecasts in; approach flows and ghat status
+                             out, for diversions
+ PS-02 Emergency            Red and Black clusters open draft incidents; incidents in a zone raise its alert
+                            priority
+ PS-04 Information           Ghat status and approved advisories out, for “least crowded ghat” answers
+                             in many languages
+ PS-03 Reunification         Aggregate separation hotspots in, to place help desks and announcements;
+                             nothing personal
+ PS-08 Water quality         Ghat closure advisories in, so diversions avoid a closed ghat
+
+Open source, owned by RMC. Every software component is open source or an open standard,
+with its licence named in Section 5. No component requires a per-user or per-device software
+licence; copyleft components (GPL/AGPL) are used unmodified as separate services, so RMC
+can own and extend all PeopleWave-written code.
+Operations and maintenance. Through the twelve days a PeopleWave cell sits at the ICCC
+around the clock, with field engineers covering Nagara clusters from our Rajamahendravaram
+base and hot spares at every hub; a daily stand-up reviews KPIs and calibration; changes are
+frozen except security fixes and threshold changes approved by the police.
+After the event. RMC keeps the hub kits, the pilot kits and the spares, and redeploys edge
+nodes where crowds return: Kotilingala and Pushkar ghats, Maha Shivaratri and Karthika
+masam, festival processions and the busiest city junctions. The same counts give RMC evidence
+for planning ghat widths, holding areas and staffing for the next Pushkaralu. Annual cost is in
+Section 12.
+Handover and exit kit. RMC receives, at any time on request and in full at contract end: all data
+in open formats (CSV, GeoJSON, Parquet); infrastructure as code (OpenTofu and Ansible) to
+rebuild the system in its own tenancy; the source of PeopleWave-written services, by handover
+or escrow; fine-tuned model weights with the training recipe and calibration reports; runbooks,
+SOP configurations and admin credentials; and certified deletion of vendor copies.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      19
+                                                                            PeopleWave | JanaPravaha Proposal
+
+
+
+
+         SECTION 10
+
+ 10      Implementation Plan & Timeline
+
+
+The plan follows the concept note’s calendar, keeps the build small (four core services, thresh-
+olds and SOPs as configuration) and front-loads what cannot be rushed: surveys, calibration,
+threshold agreement and drills. Video, models, messaging, maps and identity come from
+mature open-source projects, and every edge node boots from one Ansible-built image, so a
+new compartment is a survey, a mount and a configuration file.
+
+ Date or period            Milestone                    PeopleWave deliverable
+
+ 15 Oct 2026               Launch of the                PS-01 selected; questions prepared
+                           challenge
+ 26 Oct 2026               Clarification session        Camera access, ICCC interface, holding areas, SOPs
+ 7 Nov 2026                Last date for                This proposal and supporting material
+                           submission
+ 10 Nov 2026               Pre-screening                Documents and clarifications on request
+ 12 Nov 2026               Demo and pitch day           Working prototype of the core loop (below)
+ 15 Nov 2026               Results                      –
+ Nov 2026 – Jan 2027       Develop and integrate        Edge pipeline, ledger, console (Nov); forecast,
+                                                        alerts, tally (Dec); Release Valve, CAP, ICCC events,
+                                                        VAPT (Jan)
+ Feb 2027                  Pilot readiness              Survey with PS-09; calibration; threshold workshop
+                                                        with police; training; two dry runs
+ Maha Shivaratri, 6        Live pilot, Kotilingala      Edge cluster, two junction kits, hub, ICCC feed,
+ Mar 2027                  model compartment            daily KPI reports
+ Mar – Jun 2027            Evaluate, refine, phase      Pilot report; fine-tuning; phased installation across
+                           deployment                   68 compartments, 20 junctions, 10 Nagaras; load
+                                                        test; VAPT re-test; three joint drills
+ 26 Jun – 7 Jul 2027       Twelve-day operation         24x7 cell, field engineers, daily calibration and KPIs
+                           from the ICCC
+ Jul 2027                  De-rig and handover          Post-event report; kits redeployed; handover to
+                                                        RMC IT; deletion per schedule
+
+
+Pitch-day demonstration plan
+On 12 November we will run the loop of Exhibit C on a real edge box with synthetic or
+permission-cleared footage: (1) live counts, no video saved; (2) draw a zone and see its density;
+(3) replay a surge with time to Red; (4) approve an SOP card and send a Telugu and Hindi
+CAP advisory to a mock sign; (5) compute a release rate; (6) cover a camera and enter a tally;
+(7) cut the backhaul and keep alerting on the hub. We will say plainly what is prototype.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                        20
+                                                                          PeopleWave | JanaPravaha Proposal
+
+
+
+
+         SECTION 11
+
+ 11      Pilot Plan & Success Metrics
+
+
+Scope. PS-01 is one of the five problem statements the concept note schedules for the live pilot
+at the Kotilingala model compartment around Maha Shivaratri, Saturday 6 March 2027 (ABP
+Live). We propose one edge cluster node (up to 16 streams, including six gap-filling cameras),
+two junction kits, one Nagara hub kit at a holding area, two console workstations, ten Sector
+Tally handhelds and four drone-days, with feeds to the ICCC and the other live-pilot tracks
+where ready. Positions, zones and thresholds are fixed with RMC and the police in February.
+Drills and baseline. Two February dry runs (one at night, one with the backhaul cut); during
+the pilot, marked-square counts every 15 minutes, gate clicker counts and drone stills at peaks
+give the ground truth. All figures below are TARGETs; RMC finalises acceptance criteria before
+the pilot.
+
+ Measure                               Pilot target      How measured
+
+ Zone count error                         ≤ 15%          Mean absolute percentage error against
+                                                         marked-square counts and drone stills
+ Gate-line count error                    ≤ 10%          Hand-clicker counts at gates over 5-minute
+                                                         windows
+ Warning lead time                  median ≥ 10 min      First time-to-Red warning to Red onset, from
+                                                         event logs
+ Missed Red onsets                       ≤ 1 in 10       Red onsets without an earlier warning, from
+                                                         event logs
+ False Red alerts                         ≤ 20%          Alerts the sector officer marks “not confirmed”
+                                                         on the ground
+ Camera-to-console latency          ≤ 15 s (95th pct.)   Time-stamped test patterns through the pipeline
+ Alert acknowledgement                median ≤ 60 s      Alert and acknowledgement timestamps
+ Approval-to-advisory time           median ≤ 2 min      Approval timestamp to PA and sign confirmation
+ Zones with a valid estimate              ≥ 95%          Share of zone-minutes, from confidence flags
+ Availability                         core ≥ 99.5%       Monitoring; edge and hub keep working offline
+ Frames stored outside                       0           Configuration audit and disk inspection by RMC
+ approved calibration                                    IT
+ Officer usefulness rating               ≥ 4 of 5        Short survey of sector officers and ICCC staff
+                                                         after each shift
+
+
+   Go/no-go for scale-up. No frame stored outside the approved calibration capture; no open critical
+   or high security finding; count error and warning lead time met, or a remediation plan accepted by
+   RMC; and police and ICCC feedback showing that the thresholds and SOP cards work in practice.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                      21
+                                                                       PeopleWave | JanaPravaha Proposal
+
+
+
+
+         SECTION 12
+
+ 12      Indicative Cost & Commercial Model
+
+
+All figures are indicative; to be refined with the department; exclude GST, and exclude the
+existing and planned police and RMC CCTV network, poles, civil works, electricity, the ICCC
+video wall and the salaries of police, RMC and volunteer staff. Hardware is sourced from
+established OEMs and system integrators to PeopleWave’s specification, with named partners
+confirmed before the pilot; unit prices are planning assumptions to be replaced by quotations.
+
+ Line item (| lakh)                                                          Pilot          Pushkaralu
+                                                                     (Kotilingala)        (incremental)
+
+ Edge kits (cluster/junction/hub): pilot 1/2/1; scale-up                      7.09               110.61
+ 33/18/9
+ Gap-filling density cameras (6; 80)                                          1.32                17.60
+ Tally handhelds (10; 60) and workstations (2; 8)                             2.60                13.20
+ Spares: 2 edge nodes, 6 cameras, 6 handhelds                                   –                  4.96
+ Drone sweeps (4 drone-days; 4 drones for 14 days)                            1.00                14.00
+ Configuration, model fine-tuning, integration, load tests                    8.00                18.00
+ Calibration capture, annotation, counting surveys                            1.50                 4.00
+ Security testing, empanelled auditor (pass-through)                          1.50                 3.00
+ State-cloud hosting (3 months; 4 months with DR)                             0.90                 2.40
+ Connectivity and alert SMS (pass-through)                                    0.30                 2.00
+ Training and drills                                                          1.50                 6.00
+ Set-up, operations cell and 24x7 support                                     2.50                14.00
+ Subtotal                                                                   28.21                209.77
+ Contingency (10%)                                                            2.82                20.98
+ Total                                                                      31.03                230.75
+
+
+ Kit                         Contents                                                         Unit cost
+
+ Cluster edge kit (two       Edge AI node for up to 16 streams, IP65 enclosure with PoE      |1.95 lakh
+ compartments)               switch and surge protection, online UPS, dual-SIM router
+ Junction kit                Compact edge node for 4 streams, enclosure with PoE             |1.42 lakh
+                             switch and UPS, router, one density camera
+ Nagara hub kit              Hub server, console workstation with two displays, UPS,         |2.30 lakh
+                             network and PA/VMS interface
+ Density camera              4 MP IP66 wide-angle camera with bracket and cabling, on        |0.22 lakh
+                             an existing pole
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                 22
+                                                                        PeopleWave | JanaPravaha Proposal
+
+
+
+
+Planning prices: edge AI node |1,40,000; enclosure, PoE and surge protection |30,000; UPS
+|15,000 (hub |25,000); router |10,000; compact edge node |80,000; hub server |1,20,000; work-
+station with two displays |60,000; hub network and PA/VMS interface |25,000; rugged handheld
+|14,000; drone sweep |25,000 per drone-day. In total: 34 cluster kits (68 compartments), 20
+junction kits, 10 Nagara hubs, 86 cameras and 70 handhelds.
+Unit economics. At 8–10 crore footfall the Pushkaralu budget is about 23–29 paise per pilgrim,
+or |3.4 lakh per compartment including the junction and Nagara share; pilot and Pushkaralu
+together come to |261.78 lakh (|2.62 crore). About 70% of the Pushkaralu subtotal is edge
+hardware, the price of processing video next to the camera so that only numbers travel; all of it
+stays with RMC.
+Capex-light option. Renting the scale-up cluster and junction kits, cameras and handhelds for
+two months (planning rates per month: |12,000 per cluster kit, |8,000 per junction kit, |1,500
+per camera and |2,500 per handheld) replaces |115.91 lakh of purchases with |16.20 lakh of
+rental, saving |99.71 lakh, or |109.68 lakh with contingency: a Pushkaralu total of |121.07 lakh
+(|1.21 crore), about 12–15 paise per pilgrim. RMC still keeps the pilot kits, the ten hub kits, the
+spares and the workstations for permanent use.
+After the event. Keeping JanaPravaha as a permanent capability costs about |12.0 lakh a
+year: hosting |2.5 lakh, maintenance and support for up to four festival deployments |6.0 lakh,
+seasonal recalibration of models |1.5 lakh, connectivity |1.0 lakh and refresher training |1.0
+lakh.
+Commercial model. A fixed pilot price with suggested milestones of 40% on installation and
+training sign-off, 40% on pilot completion and 20% on acceptance of the pilot report; the same
+40/40/20 for scale-up (installation and drills, end of the twelve days, post-event report), with
+hardware at quoted prices and drones, connectivity, hosting and security testing at actuals;
+then a cancellable annual maintenance arrangement. Funding can combine RTIH pilot support,
+RMC and departmental budgets and CSR sponsorship, as §9 of the concept note envisages.
+
+                          Status quo                              With JanaPravaha
+
+ Seeing the crowd         Video walls watched by eye; radio       Density per zone every 10 s, on one
+                          reports                                 ladder
+ Acting early             Action when a zone already looks full   Time to Red, minutes ahead, with an
+                                                                  SOP card
+ Holding areas and        Released by judgement; one-language     Computed release rate; multilingual
+ pilgrims                 PA                                      advisories
+ Privacy and record       Ad-hoc video access; little data kept   No video kept; full audit trail and
+                                                                  planning data
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                   23
+                                                                            PeopleWave | JanaPravaha Proposal
+
+
+
+
+         SECTION 13
+
+ 13      Risks & Mitigations
+
+
+
+ Risk                                  Rating      Mitigation
+
+ Over-reliance: staff trust the         High       JanaPravaha is advisory; field reports and Sector Tallies
+ screen over what they see, or                     can raise a level at any time; confidence shown on every
+ a wrong number delays                             number; drills practise acting on ground reports
+ action
+ Counting error in very dense           High       Density-map models for dense regimes; calibration
+ crowds, at night or in rain                       against manual counts by condition; low-confidence
+                                                   flags trigger tallies and drone sweeps; thresholds set
+                                                   with a margin
+ Camera coverage gaps or               Medium      Survey with PS-09 in February and April; gap-filling
+ poor viewing angles                               cameras on existing poles; PTZ presets and drones for
+                                                   blind spots
+ Access to police and RMC              Medium      Raised at the clarification session; read-only RTSP
+ camera streams is delayed                         access agreed in writing before installation; gap-filling
+                                                   cameras keep the pilot viable
+ Alert fatigue from false or           Medium      Hysteresis, dwell time, cluster merging, per-zone
+ flapping alerts                                   thresholds tuned in drills; false-alert rate tracked as a
+                                                   KPI
+ Privacy concern or misuse of          Medium      No frames stored, no faces, no identities; live views stay
+ camera feeds                                      in the police system; signed design statement; RMC
+                                                   audit of edge configuration
+ Forecast misses a sudden              Medium      Rate-of-rise and counter-flow pre-warnings react to
+ surge (an incident, a                             measurements, not only to forecasts; field reports go
+ rumour)                                           straight to the ICCC
+ Networks saturate; heat,              Medium      Local-network edge and hubs, buffered events, SMS;
+ rain, power cuts or hardware                      IP65 kits, UPS, hot spares; standard parts from several
+ delays                                            OEMs; rental fallback
+ ICCC (PS-10) or GIS (PS-09)           Medium      Published API and sandbox from January 2027;
+ platform not ready in time                        JanaPravaha console on an ICCC screen; zones drawn in
+                                                   our own editor and exported later
+ Advisories ignored or                   Low       Human-written templates in seven languages, tested in
+ misunderstood                                     drills; signs, PA and PS-04 together; two-person
+                                                   approval for any threshold change
+
+
+   Residual risk. No crowd system removes crowd risk; outcomes depend on holding areas, barri-
+   cades, exits and trained people acting on the warning. We will measure warnings and actions, not
+   claim outcomes the pilot cannot show.
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                          24
+                                                                            PeopleWave | JanaPravaha Proposal
+
+
+
+
+          SECTION 14
+
+ 14       Alignment to Evaluation Criteria
+
+
+The concept note lists the Stage 1, 2 and 3 criteria without published marks. The table maps
+every criterion to where this proposal addresses it.
+
+  Stage      Criterion                        How JanaPravaha addresses it                          Section
+
+      1      Eligibility and valid entity     Startup (newly incorporated LLP) and MSME,              2
+                                              Udyam UDYAM-TN-02-0433641, LLPIN
+                                              ADB-4518; DPIIT recognition to be furnished
+                                              before any work order, if required
+      1      Completeness of the              Solution, architecture, privacy, plan, pilot, cost,    2–13
+             application                      risks and entity details in one document
+      1      Relevance to the selected        Single entry for PS-01; other tracks appear only       1, 3
+             problem statement                as vendor-neutral integration points
+      1      Originality, clarity and         Designed for Pushkaralu’s §10 rules: counts not         4
+             alignment with objectives        people, no stored video, officer-approved
+                                              actions
+      2      Innovation and originality       Time to Red per zone, Release Valve for holding        4, 6
+                                              areas, frame-discarding edge pipeline, tallies
+                                              that double as calibration
+      2      Technical feasibility            Open-source stack with licences checked, edge          5, 6
+                                              processing, sovereign hosting, load test at five
+                                              times the planning peak
+      2      Problem-solution                 Every gap in Exhibit A mapped to a capability          3, 4
+             alignment
+      2      Scalability and                  Same kit pattern from one compartment to 68            5, 9
+             interoperability                 compartments, 20 junctions and 10 Nagaras;
+                                              Pushkara Interop Profile, CloudEvents, CAP 1.2,
+                                              OpenAPI
+      2      Expected impact                  Warning lead time, count accuracy,                      11
+                                              approval-to-advisory time, ghat diversion,
+                                              after-action data
+      2      Implementation readiness         Pitch-day prototype on a real edge box, sprint         1, 10
+                                              plan, StartupOS (built and deployed, not yet
+                                              formally approved)
+      2      Cost-effectiveness and           |31.0 lakh pilot, |2.31 crore Pushkaralu, 23–29         12
+             sustainability                   paise per pilgrim, |1.21 crore capex-light option,
+                                              |12.0 lakh a year afterwards
+      2      Field reliability in crowds;     Degradation table, Sector Tally, drones,              5, 7, 9
+             ease of maintenance              hardened kits and hot spares; one image for all
+                                              edge nodes
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                         25
+                                                                           PeopleWave | JanaPravaha Proposal
+
+
+
+
+  Stage      Criterion                        How JanaPravaha addresses it                       Section
+
+     3       Clarity of solution and          Exhibits A to C: the problem, the console, a          3, 4
+             understanding of the             minute-by-minute surge
+             problem
+     3       Demonstrated                     Seven-step live demonstration; prototype and          10
+             functionality and maturity       production parts stated plainly
+     3       Feasibility in high-footfall     About 700 streams and 2,000 zones sized; video        3, 5
+             conditions                       handled at the edge; offline hubs
+     3       Benefits, measurable             KPI table with measurement method; go/no-go          11, 7
+             outcomes, relevance to           criteria; roles for police, RMC and the ICCC
+             departments
+     3       Integration, scalability,        ICCC, PS-02/04/05/09 interfaces through the          9, 10
+             reliability and timeline         profile; official calendar
+     3       Data protection, privacy,        DPDP Act and Rules, CERT-In Directions,               7, 8
+             cybersecurity, accessibility,    Drone Rules 2021, §10 compliance table,
+             legal compliance                 accessibility-aligned design
+     3       Cost-effectiveness,              BOQ, unit economics, post-event opex,                 12
+             maintenance and                  status-quo comparison
+             sustainability
+     3       Capability to implement,         AP-local team in Rajamahendravaram;                   1, 9
+             demonstrate, support and         StartupOS; 24x7 support through the twelve
+             maintain                         days; continuity afterwards
+     3       Roadmap to the Maha              Calendar to 6 March 2027 at the Kotilingala          10, 11
+             Shivaratri pilot                 model compartment
+
+
+
+
+                                                                                   Bhargav Nanekalva
+                                                           Founder & CEO, PeopleWave Solutions LLP
+                D.No 3-128, Kamisetti, Bommuru, Rajamahendravaram, East Godavari, Andhra Pradesh – 533124
+                                                    bhargav@peoplewave.org • +91-9113536167 • peoplewave.org
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                       26
+                                                                               PeopleWave | JanaPravaha Proposal
+
+
+
+
+         ANNEX
+
+  §
+         Sources
+
+
+ [1] East Godavari District, Godavari Pushkaralu 2027.
+     https://eastgodavari.ap.gov.in/godavari-pushkaralu-2027/
+ [2] The Hindu, AI to help manage crowd during 2027 Pushkaralu, Aug 2026. thehindu.com/. . . /article71388987
+ [3] Times of India, Rs 4,000 crore works for Pushkaralu 2027, Aug 2026.
+     timesofindia.indiatimes.com/. . . /133520365
+ [4] Times of India, 373 ghats and tent cities planned, Feb 2026. timesofindia.indiatimes.com/. . . /128822260
+ [5] Times of India, Infrastructure push across six districts, Jun 2026. timesofindia.indiatimes.com/. . . /131470438
+ [6] MHA, Rajya Sabha reply on the Pushkar Ghat stampede, 5 Aug 2015.
+     https://mha.gov.in/MHA1/Par2017/pdfs/par2015-pdfs/rs-050815/1827.pdf
+ [7] The Hindu, Stampede at Pushkar ghat, Jul 2015. thehindu.com/. . . /article7420848
+ [8] NDTV, Stampede at Godavari Pushkaralu, Jul 2015. ndtv.com/. . . /781220
+ [9] PIB, Maha Kumbh 2025 backgrounder, Feb 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/feb/doc2025226509201.pdf
+[10] The Hindu, Stampede at Maha Kumbh on Mauni Amavasya, 29 Jan 2025. thehindu.com/. . . /article69153202
+[11] ABP Live, Maha Shivratri 2027 date. news.abplive.com/. . . /1827282
+[12] Tencent Youtu Research, CrowdCounting-P2PNet licence (academic research use only).
+     https://raw.githubusercontent.com/TencentYoutuResearch/CrowdCounting-P2PNet/main/LICENSE
+[13] Gazette of India, Digital Personal Data Protection Act 2023.
+     https://egazette.gov.in/WriteReadData/2023/247847.pdf
+[14] PIB, Digital Personal Data Protection Rules 2025, Nov 2025. https:
+     //static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
+[15] MeitY, DPDP Rules explanatory note.
+     https://www.meity.gov.in/static/uploads/2024/02/177897517eb68c21f247bc3247a2f506.pdf
+[16] CERT-In, Directions under section 70B(6), 28 Apr 2022.
+     https://cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+[17] PIB, Drone Rules 2021, key features, 26 Aug 2021.
+     https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1749154&lang=2&reg=3
+[18] PIB, SACHET integrated alert system based on CAP, and cell broadcast, 29 Apr 2026.
+     https://www.pib.gov.in/PressReleasePage.aspx?PRID=2256706
+
+
+
+
+© 2026 PeopleWave • Rajamahendravaram, Andhra Pradesh                                                             27
+
